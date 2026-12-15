@@ -1,0 +1,11 @@
+# Decision log
+
+2026-12-14 — Start with dependency-free HTML/CSS/JavaScript. This makes the first prototype easy to run and inspect without build tools or supply-chain dependencies. Revisit components/framework when real integrations justify it.
+
+2026-12-14 — Static PWA frontend + small server-side API + managed SQL database for live MVP. Suggested next stack: TypeScript/Vite frontend, Cloudflare Pages/Workers and D1, subject to current free-tier/terms verification before deployment. Static delivery is inexpensive; server-side adapters protect keys; SQL keeps households, votes and event provenance understandable. No paid plan authorized. Expected prototype operating cost $0; production pricing is not yet verified or promised.
+
+2026-12-14 — Rule-based ranking first: hard constraints (dates/budget/travel) then explicit interest weights, freshness and household likes. Record explanations. Avoid paid LLM calls and opaque recommendations until feedback demonstrates value.
+
+2026-12-14 — Source adapter boundary: each adapter emits id, sourceId, sourceURL, title, description, venue, lat/lon, start/end/timezone, cost range/currency/fees, categories, indoor status, GF evidence, fetchedAt, status and license metadata. Deduplicate by normalized title/venue/start with human review for conflicts. Keep last successful fetch and expiry; never present stale inventory as verified.
+
+2026-12-14 — Household sharing needs authenticated accounts and server-enforced household access; local votes demonstrate UX only. Calendar OAuth tokens must be encrypted server-side, revocable and excluded from logs. Calendar integration deferred until shortlist value is established.
