@@ -15,3 +15,5 @@
 2026-12-15 — Isolate weather behind a Netlify function and remove service-worker fetch interception while investigating browser interaction stalls. No paid plan added. Upstream requests time out after six seconds; client after eight.
 
 2026-12-15 — One editorial dataset for cards and Top 5, with distinct IDs from demo events. Unknown prices stay unknown. Exclude mismatched booking links. No automated scraping introduced.
+
+2026-12-15 — GPT web search uses a server-only key, private household code, source URL validation, six-hour shared cache and atomic monthly estimated-usage reservations. Paid search stays off until secure configuration. Card information is inline; Google Maps links use the documented api=1 search format.

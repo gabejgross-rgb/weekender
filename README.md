@@ -19,3 +19,6 @@ Weather now uses a same-origin Netlify function with bounded client/server timeo
 
 ## Real discoveries
 Fictional inventory replaced with 11 researched listings for Dec 19–20, reviewed Dec 15. `events.js` is the editorial source of truth for cards and Top 5. Unknown prices are excluded when a budget is selected. Travel is an editorial estimate, not routing data. Dates filter actual occurrences. Demo saves are removed without reassigning them to real events. GF flags remain unverified. Food imports remain local; no Google list entries extracted. No scheduled event refresh yet.
+
+## Live search and card update
+Top 5 now includes venue and home base. Full event information, booking/source and Google Maps directions links live on cards; the detail dialog is removed. Saved-food link has a Copy link fallback; its target list access is unverified. Live web search UI and server endpoint are built but require secure activation; see SEARCH_SETUP.md. $5/month target approved, no real API call made.

@@ -1,1 +1,12 @@
-{"name":"weekend-radar","version":"0.1.0","private":true,"scripts":{"start":"node server.cjs","test":"node --test"}}
+{
+  "name": "weekend-radar",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.7"
+  }
+}

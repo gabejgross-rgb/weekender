@@ -16,3 +16,6 @@ Estimates are planning ranges, depend on source access and feedback, and are not
 
 - [x] Replace fictional cards with dated, source-linked discoveries and shared Top 5 inventory.
 - [ ] Refresh editorial inventory before each weekend; widen music, comedy and nature coverage.
+
+- [x] Inline details and map links; venue/location in Top 5; protected live-search implementation with fake-provider tests.
+- [ ] Securely configure key/code, verify Blobs in production, and test one approved paid search within $5/month.
