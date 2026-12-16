@@ -16,3 +16,6 @@ Top 5 for each base is a manually researched December 19–20 snapshot, separate
 
 ## Responsiveness repair
 Weather now uses a same-origin Netlify function with bounded client/server timeouts. Controls initialize before weather starts. Removed duplicate rendering on change and replaced the old offline service worker with a recovery worker that does not intercept requests. Offline mode is temporarily suspended.
+
+## Real discoveries
+Fictional inventory replaced with 11 researched listings for Dec 19–20, reviewed Dec 15. `events.js` is the editorial source of truth for cards and Top 5. Unknown prices are excluded when a budget is selected. Travel is an editorial estimate, not routing data. Dates filter actual occurrences. Demo saves are removed without reassigning them to real events. GF flags remain unverified. Food imports remain local; no Google list entries extracted. No scheduled event refresh yet.

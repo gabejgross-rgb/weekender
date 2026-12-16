@@ -13,3 +13,6 @@ Estimates are planning ranges, depend on source access and feedback, and are not
 - [x] Two researched Top 5 lists for Dec 19–20; nested Food GF control; automatic weather and historical fallback; local saved-food CSV import.
 - [ ] Import actual Google Maps restaurant entries after authorized access/export; automatic list sync unavailable.
 - [ ] Scheduled source refresh and full iPhone testing.
+
+- [x] Replace fictional cards with dated, source-linked discoveries and shared Top 5 inventory.
+- [ ] Refresh editorial inventory before each weekend; widen music, comedy and nature coverage.

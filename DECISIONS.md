@@ -13,3 +13,5 @@
 2026-12-14 — Open-Meteo noncommercial free endpoints for automatic weather; no keys. Explicit ten-year monthly reanalysis average when forecast missing. Do not substitute invented weather. Saved Maps list has no documented supported personal-list API; use direct list link plus local CSV import. Private imported places never bundled in public deployment.
 
 2026-12-15 — Isolate weather behind a Netlify function and remove service-worker fetch interception while investigating browser interaction stalls. No paid plan added. Upstream requests time out after six seconds; client after eight.
+
+2026-12-15 — One editorial dataset for cards and Top 5, with distinct IDs from demo events. Unknown prices stay unknown. Exclude mismatched booking links. No automated scraping introduced.

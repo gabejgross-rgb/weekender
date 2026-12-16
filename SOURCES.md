@@ -22,3 +22,9 @@ Weather: evaluate US National Weather Service official API and its usage require
 
 ## New sources
 Astoria Live weekly roundup https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th and Sullivan Catskills December calendar https://sullivancatskills.com/sullivan-catskills-event-calendar/month/2026-12/ supply concise curated titles/dates with links, not bulk scraped feeds. Admission and opening hours may remain unknown. Weather https://open-meteo.com/en/docs and https://open-meteo.com/en/docs/historical-weather-api — noncommercial free use, attribution displayed; no SLA. Google Maps list linked by user; browser access denied, no entries extracted.
+
+## Real discovery inventory · reviewed 2026-12-15
+Astoria Live Dec 14–20 newsletter supplies four dated local listings; MoMI individual screening pages supply Dec 19 and 20 screenings and adult admission plus online fees. Sullivan Catskills dated Dec 19 calendar and individual event pages supply five regional listings. Concise editorial summaries with source links; no booking availability check or feed automation. Midwinter Respite excluded because its outgoing booking link resolved to a different event. Weather remains independently under investigation.
+
+## Real discovery inventory · reviewed 2026-12-15
+Astoria Live Dec 14–20 newsletter supplies four dated local listings; MoMI individual screening pages supply Dec 19 and 20 screenings and adult admission plus online fees. Sullivan Catskills dated Dec 19 calendar and individual event pages supply five regional listings. Concise editorial summaries with source links; no booking availability check or feed automation. Midwinter Respite excluded because its outgoing booking link resolved to a different event. Weather remains independently under investigation.
