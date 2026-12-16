@@ -9,3 +9,5 @@
 2026-12-14 — Source adapter boundary: each adapter emits id, sourceId, sourceURL, title, description, venue, lat/lon, start/end/timezone, cost range/currency/fees, categories, indoor status, GF evidence, fetchedAt, status and license metadata. Deduplicate by normalized title/venue/start with human review for conflicts. Keep last successful fetch and expiry; never present stale inventory as verified.
 
 2026-12-14 — Household sharing needs authenticated accounts and server-enforced household access; local votes demonstrate UX only. Calendar OAuth tokens must be encrypted server-side, revocable and excluded from logs. Calendar integration deferred until shortlist value is established.
+
+2026-12-14 — Open-Meteo noncommercial free endpoints for automatic weather; no keys. Explicit ten-year monthly reanalysis average when forecast missing. Do not substitute invented weather. Saved Maps list has no documented supported personal-list API; use direct list link plus local CSV import. Private imported places never bundled in public deployment.

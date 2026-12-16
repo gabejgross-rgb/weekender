@@ -19,3 +19,6 @@ Research verified published documentation, not successful authenticated API call
 
 ## Adjacent integrations to investigate
 Weather: evaluate US National Weather Service official API and its usage requirements before implementation; no subscription proposed. Calendar: verify Google Calendar OAuth scopes, verification requirements and quotas before implementation. Dining: manually attach documented GF notes and confirmation dates; no restaurant scraping or safety inference. Routing: use approximate distances initially, not pretend drive-time accuracy.
+
+## New sources
+Astoria Live weekly roundup https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th and Sullivan Catskills December calendar https://sullivancatskills.com/sullivan-catskills-event-calendar/month/2026-12/ supply concise curated titles/dates with links, not bulk scraped feeds. Admission and opening hours may remain unknown. Weather https://open-meteo.com/en/docs and https://open-meteo.com/en/docs/historical-weather-api — noncommercial free use, attribution displayed; no SLA. Google Maps list linked by user; browser access denied, no entries extracted.

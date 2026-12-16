@@ -9,3 +9,7 @@
 - [ ] Later: additional licensed feeds, festival collections, itinerary building and reminders. Paid services require Gabe's approval.
 
 Estimates are planning ranges, depend on source access and feedback, and are not delivery commitments.
+
+- [x] Two researched Top 5 lists for Dec 19–20; nested Food GF control; automatic weather and historical fallback; local saved-food CSV import.
+- [ ] Import actual Google Maps restaurant entries after authorized access/export; automatic list sync unavailable.
+- [ ] Scheduled source refresh and full iPhone testing.
