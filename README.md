@@ -13,3 +13,6 @@ Switch Astoria/Glen Spey; filter category, day, price per person, approximate tr
 
 ## December 14 update
 Top 5 for each base is a manually researched December 19–20 snapshot, separate from fictional discovery cards. Other dates show no reviewed picks. Weather requests Open-Meteo forecasts for selected dates and falls back to computed 2016–2025 same-month averages from reanalysis; these are ten-year monthly statistics, not official 30-year normals or date-specific forecasts. Provider failures show unavailable; requests time out and responses cache in session for one hour. Food has the GF filter and a local Google Takeout CSV import (Title/Name, Note, URL); imports stay on that browser. Google list linked but unread due to denied browser permission; no automatic sync. Only import a restaurant list; category inference absent.
+
+## Responsiveness repair
+Weather now uses a same-origin Netlify function with bounded client/server timeouts. Controls initialize before weather starts. Removed duplicate rendering on change and replaced the old offline service worker with a recovery worker that does not intercept requests. Offline mode is temporarily suspended.
