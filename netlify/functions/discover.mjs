@@ -1,3 +1,4 @@
+import { matchesCode, validSession, sameOrigin } from '../lib/session.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
 const urlOK=value=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|127\.|10\.|192\.168\.|\[)/.test(u.hostname)}catch{return false}};
@@ -8,7 +9,8 @@ const schema={type:'object',additionalProperties:false,required:['events'],prope
 export function createHandler({env=process.env,fetcher=fetch,storeFactory}={}){return async(req)=>{
 if(req.method!=='POST')return json({error:'Use the search button to request discoveries.'},405);
 if(env.LIVE_SEARCH_ENABLED!=='true'||!env.OPENAI_API_KEY||!env.RADAR_SEARCH_CODE)return json({error:'Live search is built but not activated. The owner needs to add the server API key and private search code. No paid request was made.'},503);
-const a=Buffer.from(req.headers.get('x-radar-code')||''),b=Buffer.from(env.RADAR_SEARCH_CODE);if(a.length!==b.length||!timingSafeEqual(a,b))return json({error:'Enter the household search code.'},401);
+if(!sameOrigin(req))return json({error:'Use the search button on this website.'},403);
+if(!validSession(req,env.RADAR_SEARCH_CODE)&&!matchesCode(req.headers.get('x-radar-code')||'',env.RADAR_SEARCH_CODE))return json({error:'Enter the household search code.'},401);
 if(Number(req.headers.get('content-length'))>4096)return json({error:'Request too large.'},413);
 let q;try{const raw=await req.text();if(raw.length>4096)return json({error:'Request too large.'},413);q=validateInput(JSON.parse(raw))}catch(e){return json({error:e.message},400)}
 let store;try{store=storeFactory?await storeFactory(): (await import('@netlify/blobs')).getStore({name:'weekend-radar-search',consistency:'strong'})}catch{return json({error:'Search allowance storage is unavailable. No paid request was made.'},503)}

@@ -22,3 +22,6 @@ Fictional inventory replaced with 11 researched listings for Dec 19–20, review
 
 ## Live search and card update
 Top 5 now includes venue and home base. Full event information, booking/source and Google Maps directions links live on cards; the detail dialog is removed. Saved-food link has a Copy link fallback; its target list access is unverified. Live web search UI and server endpoint are built but require secure activation; see SEARCH_SETUP.md. $5/month target approved, no real API call made.
+
+## Remember this device
+Household access can persist for 30 days with a signed Secure, HttpOnly, SameSite cookie. The code is not saved in localStorage. Uncheck Remember for a browser-session cookie; Forget clears it on that device. Changing RADAR_SEARCH_CODE revokes existing sessions.
