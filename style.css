@@ -104,3 +104,27 @@ input{max-width:100%}
 #matches article{border-top:1px solid var(--line);padding:14px 0}
 #matches .venue{margin:4px 0}
 #matches a{font-size:14px}
+
+#weather>label{font-size:14px}
+.weatherTitle{margin:14px 0 8px;font-weight:650}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.days article{background:linear-gradient(125deg,#dceee9,#f2f6ed);padding:18px 22px;border-radius:16px}
+.days .line{font-size:18px;flex-wrap:wrap;gap:4px}
+.days span{font-size:30px;line-height:1}
+.sky,.rain,.degrees{color:#385f63;font-size:14px}
+.degrees{margin:10px 0;display:flex;gap:5px;align-items:baseline;flex-wrap:wrap}
+.degrees b{font:34px Georgia;color:var(--ink)}
+.degrees b:first-child{color:#ae451e;margin-right:0}
+.degrees b+b{margin-left:14px}
+.rain{border-top:1px solid #bfd6ce;padding-top:9px}
+.weatherCredit{margin-top:12px;flex-wrap:wrap}
+@media(max-width:660px){
+.days{gap:8px}
+.days article{padding:13px}
+.days .line{font-size:15px}
+.days span{font-size:24px;order:-1;width:100%;margin-bottom:4px}
+.degrees{display:grid;grid-template-columns:auto 1fr;gap:0 5px}
+.degrees b+b{margin:0}
+.degrees b{font-size:29px}
+}
+.days span{filter:drop-shadow(0 1px 1px #17495a77)}

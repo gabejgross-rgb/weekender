@@ -14,6 +14,6 @@ test('successful forecast waits for an explicit refresh',async()=>{
  const load=vm.runInNewContext(source.slice(source.indexOf('async function loadWeather('),source.indexOf('const weatherPanel='))+';loadWeather',context)
  await load()
  assert.equal(requests,1)
- assert.match(panel.innerHTML,/31–43/)
+ assert.match(panel.innerHTML,/43°.*high.*31°.*low/)
  assert.equal(button.onclick,load)
 })

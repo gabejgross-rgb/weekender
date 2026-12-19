@@ -8,7 +8,61 @@ document.addEventListener('change',e=>{if(e.target.dataset.foodGf){const p=foodP
 let weatherVersion=0;const coordinates={Astoria:[40.7644,-73.9235],'Glen Spey':[41.477,-74.815]};
 const isoDate=d=>d.toISOString().slice(0,10);function selectedDates(){const a=$('#weekend-date').value;if(!a)return [];const d=new Date(a+'T12:00:00Z');return[a,isoDate(new Date(d.getTime()+86400000))]}
 async function weatherJSON(url){const kind=url.includes('archive-api')?'history':'forecast';const endpoint='/.netlify/functions/weather?base='+encodeURIComponent($('#location').value)+'&kind='+kind;const controller=new AbortController();let timer;try{return await Promise.race([fetch(endpoint,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Weather unavailable');return r.json()}),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Weather timed out'))},8000)})])}finally{clearTimeout(timer)}}
-async function loadWeather(){const version=++weatherVersion;const dates=selectedDates(),base=$('#location').value,[lat,lon]=coordinates[base];weatherPanel.textContent=`Checking weather for ${base}…`;if(!dates.length){weatherPanel.textContent='Choose a valid date to check weather.';return}const params=`latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York`;let forecast;try{forecast=await weatherJSON('https://api.open-meteo.com/v1/forecast?'+params+'&forecast_days=16')}catch{}let history;const output=[];for(const date of dates){const i=forecast?.daily?.time?.indexOf(date)??-1;const valid=i>=0&&Number.isFinite(forecast.daily.temperature_2m_max[i])&&Number.isFinite(forecast.daily.temperature_2m_min[i]);if(valid){output.push(`${date}: Forecast ${Math.round(forecast.daily.temperature_2m_min[i])}–${Math.round(forecast.daily.temperature_2m_max[i])} °F; precipitation ${forecast.daily.precipitation_sum[i]??'unknown'} in`);continue}try{history??=await weatherJSON('https://archive-api.open-meteo.com/v1/archive?'+params+'&start_date=2016-01-01&end_date=2025-12-31');const month=date.slice(5,7);const indexes=history.daily.time.map((d,i)=>d.slice(5,7)===month?i:-1).filter(i=>i>=0);const avg=key=>{const values=indexes.map(i=>history.daily[key][i]).filter(Number.isFinite);if(values.length<indexes.length*.9)throw Error('Incomplete historical data');return values.reduce((a,b)=>a+b,0)/values.length};output.push(`${date}: Historical monthly average ${Math.round(avg('temperature_2m_min'))}–${Math.round(avg('temperature_2m_max'))} °F; average daily precipitation ${avg('precipitation_sum').toFixed(2)} in. 2016–2025 reanalysis, same calendar month; not a forecast or rain probability.`)}catch{output.push(`${date}: Forecast and historical averages unavailable. Try again later.`)}}if(version!==weatherVersion)return;weatherPanel.innerHTML='<strong>'+escapeHTML(base)+' · weather for your dates</strong>'+output.map(s=>'<p>'+escapeHTML(s)+'</p>').join('')+'<small>Loaded '+escapeHTML(new Date().toLocaleString())+' · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data by Open-Meteo</a> · <button id="retry-weather">Refresh weather</button></small>';$('#retry-weather').onclick=loadWeather}
+async function loadWeather(){
+  const version=++weatherVersion, dates=selectedDates(), base=$('#location').value
+  weatherPanel.textContent='Checking weather for '+base+'…'
+  if(!dates.length){weatherPanel.textContent='Choose a start date.';return}
+  let daily,history
+  try{daily=(await weatherJSON('forecast')).daily}catch{}
+  if(version!==weatherVersion)return
+  const output=[]
+  for(const date of dates){
+    const i=daily?.time?.indexOf(date)??-1
+    const label=new Date(date+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})
+    let high=daily?.temperature_2m_max?.[i],low=daily?.temperature_2m_min?.[i]
+    let amount=daily?.precipitation_sum?.[i],chance=daily?.precipitation_probability_max?.[i]
+    const code=daily?.weather_code?.[i]
+    let [icon,condition]=!Number.isFinite(code)?['','Forecast']:
+      code===0?['☀️','Clear']:code<=2?['🌤️','Partly cloudy']:code===3?['☁️','Overcast']:
+      code<=48?['🌫️','Fog']:code>=95?['⛈️','Thunderstorms']:
+      code>=85||code>=71&&code<=77?['🌨️','Snow']:
+      [56,57,66,67].includes(code)?['🌧️','Freezing rain']:['🌧️',code<60?'Drizzle':code>=80?'Showers':'Rain']
+    const historical=!Number.isFinite(high)||!Number.isFinite(low)
+    if(historical){
+      try{
+        history??=weatherJSON('archive-api').then(r=>r.daily)
+        const h=await history
+        const ids=h.time.flatMap((day,j)=>day.slice(5,7)===date.slice(5,7)?[j]:[])
+        function average(key){
+          const values=ids.map(j=>h[key][j]).filter(Number.isFinite)
+          if(!values.length||values.length<ids.length*.9)throw Error()
+          return values.reduce((a,b)=>a+b)/values.length
+        }
+        high=average('temperature_2m_max')
+        low=average('temperature_2m_min')
+        amount=average('precipitation_sum')
+        icon='';condition='Monthly average · 2016–25';chance=null
+      }catch{
+        output.push('<article><strong>'+label+'</strong><p>Weather unavailable. Try refreshing.</p></article>')
+        continue
+      }
+    }
+    const inches=Number.isFinite(amount)?(amount>0&&amount<.01?'&lt;0.01':Number(amount.toFixed(2)))+' in':''
+    const precip=[Number.isFinite(chance)?Math.round(chance)+'% chance':'',inches].filter(Boolean).join(' · ')
+    output.push(`<article>
+      <div class="line"><strong>${label}</strong><span aria-hidden="true">${icon}</span></div>
+      <div class="sky">${condition}</div>
+      <div class="degrees"><b>${Math.round(high)}°</b> high <b>${Math.round(low)}°</b> low</div>
+      <div class="rain">${historical?'Average daily precipitation':'Precipitation'}<br><strong>${precip||'Unavailable'}</strong></div>
+    </article>`)
+  }
+  if(version!==weatherVersion)return
+  weatherPanel.innerHTML=`<div class="weatherTitle">${escapeHTML(base)} · °F</div>
+    <div class="days">${output.join('')}</div>
+    <div class="line weatherCredit"><small><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Loaded ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</small>
+    <button id="retry-weather">Refresh</button></div>`
+  $('#retry-weather').onclick=loadWeather
+}
 const weatherPanel=$('#weather-panel')
 let gf=false
 $('#gf').onclick=()=>{$('#gf').setAttribute('aria-pressed',gf=!gf);showFood()}
