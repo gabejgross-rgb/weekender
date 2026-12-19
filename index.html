@@ -22,18 +22,10 @@
 <nav aria-label="Collection"><button data-tab="pushed">From chats</button><button data-tab="top">★ Top 5</button><button data-tab="all">All ideas</button><button data-tab="archive">Archive</button></nav>
 <button id="shareTop" hidden>Share my Top 5 ↗</button>
 <form id="tools">
-<label class="search"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search ideas, venues, stops…" aria-label="Search"></label>
-<select id="kind" aria-label="Category"></select>
 <select id="when" aria-label="Dates"></select>
-<button type="button" id="filters" aria-expanded="false" aria-controls="extra">Filters</button>
 <select id="sort" aria-label="Sort by"><option value="date" selected>Event date</option><option value="recent">Newest first</option><option value="price">Lowest price</option><option value="travel">Travel time</option><option value="name">Name A–Z</option></select>
-<div id="extra" hidden>
-<label>Max $ <input id="cost" type="number" min="0" placeholder="Any"></label>
-<label>Max minutes <input id="travel" type="number" min="0" placeholder="Any"></label>
-<label><input id="indoor" type="checkbox"> Indoors</label>
-<label><input id="verified" type="checkbox"> GF options</label>
-</div></form>
-<div class="line status"><span id="count" role="status"></span><button id="reset">Clear filters</button></div>
+</form>
+<div class="line status"><span id="count" role="status"></span></div>
 <div id="cards"></div>
 <p id="message" role="alert"></p>
 <footer>Archive, Top 5 and votes stay in this browser. Mark Went to keep an idea before it expires two days after its last date.</footer>

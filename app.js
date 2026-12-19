@@ -85,17 +85,14 @@ function detail(e){
 }
 function render(){
   const f={location:base(),tab,today,top:pickedIds()}
-  for(const key of ['query','kind','when','cost','travel','sort'])f[key]=$('#'+key).value
-  for(const key of ['indoor','verified'])f[key]=$('#'+key).checked
+  f.when=$('#when').value; f.sort=$('#sort').value
   const results=collection(visible(),f)
   $('#shareTop').hidden=tab!=='top'||!pickedIds().length
   const pushed=events.filter(e=>e.location===base()&&e.pushedAt).length
   $('#summary').textContent=pushed+' from chats   ·   '+pickedIds().length+' of 5 picked'
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab)
-  const n=[f.cost,f.travel,f.indoor,f.verified].filter(Boolean).length
-  $('#filters').textContent='Filters'+(n?' ('+n+')':'')
   $('#count').textContent=results.length+' idea'+(results.length===1?'':'s')+(tab==='top'?' · Selected on this device':'')
-  const empty=tab==='archive'&&!local().length?'Mark an idea “Went” to keep its details here on this device.':tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try clearing your filters or choosing another collection.'
+  const empty=tab==='archive'&&!local().length?'Mark an idea “Went” to keep its details here on this device.':tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try another date or collection.'
   $('#cards').innerHTML=results.map(card).join('')||`<p class="empty">${empty}</p>`
 }
 function changeBase(){
@@ -110,15 +107,12 @@ function changeBase(){
 }
 function updateFilters(){
   const options=(items,fmt)=>[...new Set(items)].sort().map(v=>`<option value="${esc(v)}">${esc(fmt(v))}</option>`).join('')
-  $('#kind').innerHTML='<option value="">All categories</option>'+options(local().map(e=>e.category),x=>x)
   $('#when').innerHTML='<option value="">All dates</option><option value="upcoming">Upcoming</option><option value="past">Past</option>'+options(local().flatMap(e=>e.dates),date)
   $('#tools').reset()
 }
 $('#tools').oninput=render
 $('#tools').onsubmit=e=>e.preventDefault()
 $('#location').onchange=()=>{changeBase();persist()}
-$('#reset').onclick=()=>{$('#tools').reset();render()}
-$('#filters').onclick=()=>{$('#extra').hidden=!$('#extra').hidden;$('#filters').setAttribute('aria-expanded',!$('#extra').hidden)}
 $('#close').onclick=()=>$('dialog').close()
 document.addEventListener('click',event=>{
   const b=event.target.closest('button')

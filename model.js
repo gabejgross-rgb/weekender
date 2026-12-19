@@ -21,10 +21,10 @@ function collection(items, f) {
     if(f.tab==='top'&&!f.top.includes(e.id)) return false
     if(f.when && !e.dates.some(matches)) return false
     if(f.kind && e.category!==f.kind) return false
-    if(f.cost!=='' && number(e,'price')>Number(f.cost)) return false
-    if(f.travel!=='' && number(e,'travel')>Number(f.travel)) return false
+    if(f.cost!=null && f.cost!=='' && number(e,'price')>Number(f.cost)) return false
+    if(f.travel!=null && f.travel!=='' && number(e,'travel')>Number(f.travel)) return false
     if(f.indoor&&!e.indoor || f.verified&&!e.gf) return false
-    return JSON.stringify([e.title,e.place,e.reason,e.category,e.details,e.itinerary,e.notes,e.tags,e.sourceName]).toLowerCase().includes(f.query.trim().toLowerCase())
+    return !f.query || JSON.stringify([e.title,e.place,e.reason,e.category,e.details,e.itinerary,e.notes,e.tags,e.sourceName]).toLowerCase().includes(f.query.trim().toLowerCase())
   }).sort(sort[f.sort])
 }
 function togglePick(ids,id,limit=Infinity) {

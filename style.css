@@ -4,16 +4,16 @@ body{margin:0 0 64px;background:var(--paper);color:var(--ink);font:16px/1.5 syst
 .wrap{width:min(1060px,92%);margin:auto}
 header{border-bottom:1px solid var(--line);margin-bottom:28px}
 header .line{height:78px}
-.line,.brand,.location,.search,nav,form,.actions,#extra:not([hidden]){display:flex;align-items:center;gap:10px}
+.line,.brand,.location,nav,form,.actions{display:flex;align-items:center;gap:10px}
 .line{justify-content:space-between}
 .brand{font-size:23px;letter-spacing:-1px}
 .brand svg{color:#dc6034}
-button,select,input,.search,.location{background:white;color:inherit;border:1px solid var(--line);font:500 14px system-ui;border-radius:10px;padding:11px 12px;min-width:0}
+button,select,input,.location{background:white;color:inherit;border:1px solid var(--line);font:500 14px system-ui;border-radius:10px;padding:11px 12px;min-width:0}
 button,select,summary{cursor:pointer}
 button:hover,select:hover{border-color:var(--ink);color:var(--accent)}
 button[aria-pressed=true],button[aria-expanded=true],.location{background:var(--ink);color:white}
 .location{padding:0 10px;gap:3px;border-radius:24px}
-.location select,.search input{border:0;background:transparent;padding-left:3px}
+.location select{border:0;background:transparent;padding-left:3px}
 .location select{font-weight:650;padding-right:0;color:white}
 option{color:var(--ink);background:white}
 .hero{position:relative;overflow:hidden;border-radius:20px;background:#d4e8e1}
@@ -26,18 +26,14 @@ h1,h2,h3{font-family:Georgia,serif;line-height:1.1;font-weight:500}
 h1{font-size:clamp(46px,6vw,70px);letter-spacing:-3px;margin:7px 0 10px}
 #summary{margin:0;font-weight:500;white-space:pre}
 nav{margin:22px 0;border-bottom:1px solid var(--line);gap:32px}
-nav button,nav button[aria-pressed=true],h2 button,.more,#reset{padding:0;background:none;border:0;border-radius:0;color:inherit}
+nav button,nav button[aria-pressed=true],h2 button,.more{padding:0;background:none;border:0;border-radius:0;color:inherit}
 nav button,nav button[aria-pressed=true]{padding:13px 0;font-size:16px;font-weight:650;border-bottom:3px solid transparent;color:#586c6d}
 nav button[aria-pressed=true]{border-color:#e16b40;color:var(--ink)}
-form,#extra,.actions{flex-wrap:wrap}
-.search{padding:0 12px;flex:1;min-width:205px}
-.search input{flex:1}
-#extra{width:100%;padding:12px 0;gap:18px}
-#extra input[type=number]{width:80px}
+form,.actions{flex-wrap:wrap}
 .status,footer,small,.venue{color:#566969;font-size:14px}
 .status{margin:18px 0 12px}
 #reset,.more,a{color:#15645f;font-weight:650}
-#reset:hover,.more:hover,h2 button:hover{text-decoration:underline}
+.more:hover,h2 button:hover{text-decoration:underline}
 .idea{display:grid;grid-template-columns:182px 1fr;gap:24px;padding:18px;margin-bottom:16px;background:white;border:1px solid var(--line);border-radius:18px}
 .art{overflow:hidden;border-radius:11px;position:relative}
 .art svg{position:absolute}
@@ -64,7 +60,6 @@ li::marker{color:var(--accent);font-weight:bold}
 li p{margin:6px 0}
 li a{margin-right:16px}
 @media(max-width:800px){
-.search{flex-basis:100%}
 .heroText{padding:26px}
 #view{width:55%}
 .idea{grid-template-columns:125px 1fr;gap:15px}
@@ -83,7 +78,6 @@ h1{font-size:42px;margin:3px 0 6px}
 nav{gap:0;justify-content:space-between;margin:10px 0 14px}
 nav button,nav button[aria-pressed=true]{font-size:14px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.search,#extra{grid-column:1/-1}
 .idea{display:block;position:relative;padding:15px}
 .art{position:absolute;width:62px;height:65px;top:16px;right:14px}
 .info{padding:0}
