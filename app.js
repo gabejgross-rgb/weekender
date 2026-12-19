@@ -12,7 +12,7 @@ function readArchive(){
   return rows
 }
 function refreshInventory(){
-  today=nyDay()
+  today=nyDay(clock)
   try{archive=readArchive()}catch{$('#message').textContent='Archive storage unavailable in this browser.'}
   events=inventory.filter(e=>!expired(e,today)&&!archive.some(a=>a.id===e.id))
   const available=new Set(events.map(e=>e.id))
@@ -25,6 +25,10 @@ function refreshInventory(){
 function markWent(id,undo){
   const entry=visible().find(e=>e.id===id)
   if(!entry)return
+  if(!undo&&expired(entry,nyDay())){
+    $('#message').textContent='The Went window for this idea has closed.'
+    return
+  }
   const restore=inventory.some(e=>e.id===id&&!expired(e,nyDay()))
   if(undo&&!restore&&!confirm('Delete this archived copy? The original listing is no longer available.'))return
   try{
@@ -46,7 +50,7 @@ function markWent(id,undo){
 const visible=()=>tab==='archive'?archive:events
 const local=()=>visible().filter(e=>e.location===base())
 const pickedIds=()=>state.top[base()] ||= []
-let today=nyDay()
+let clock=new Date(), today=nyDay(clock)
 function persist(){
   state.location=base()
   try{localStorage.setItem('radar-v1',JSON.stringify(state))}
@@ -69,11 +73,11 @@ function controls(e){
 }
 function card(e){
   const stopCount=e.itinerary?.length
-  return `<article class="idea">
+  return `<article class="idea" data-idea="${e.id}">
     <div class="art">${poster(e)}</div>
     <div class="info"><div class="kicker">${esc(e.category)} <span>·</span> ${esc(price(e))}${stopCount?' · '+stopCount+' stops':''}</div>
     <h2><button data-open="${e.id}">${esc(e.title)}</button></h2>
-    <div class="meta">${esc(timing(e))}</div><div class="venue">${esc(e.place)}</div>
+    <div class="meta">${esc(tab==='archive'?timing(e):cardTiming(e))}</div><div class="venue">${esc(e.place)}</div>
     <div class="line bottom"><button class="more" data-open="${e.id}">${stopCount?'Full itinerary':'View details'} →</button>${controls(e)}</div>
     </div></article>`
 }
@@ -84,7 +88,7 @@ function detail(e){
   if(!$('dialog').open){$('dialog').showModal();$('dialog').scrollTop=0}
 }
 function render(){
-  const f={location:base(),tab,today,top:pickedIds()}
+  const f={location:base(),tab,now:clock,top:pickedIds()}
   f.when=$('#when').value; f.sort=$('#sort').value
   const results=collection(visible(),f)
   $('#shareTop').hidden=tab!=='top'||!pickedIds().length
@@ -93,7 +97,41 @@ function render(){
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab)
   $('#count').textContent=results.length+' idea'+(results.length===1?'':'s')+(tab==='top'?' · Selected on this device':'')
   const empty=tab==='archive'&&!local().length?'Mark an idea “Went” to keep its details here on this device.':tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try another date or collection.'
-  $('#cards').innerHTML=results.map(card).join('')||`<p class="empty">${empty}</p>`
+  renderCards(results,empty)
+}
+function renderCards(results,empty){
+  const container=$('#cards')
+  const focused=container.contains(document.activeElement)?document.activeElement:null
+  const previous=new Map([...container.querySelectorAll('[data-idea]')].map(node=>[node.dataset.idea,node]))
+  const focusIndex=[...previous.values()].indexOf(focused?.closest('[data-idea]'))
+  const focusLabel=focused&&Object.keys(focused.dataset)[0]
+  const focusMatch=focusLabel&&`[data-${focusLabel}="${focused.dataset[focusLabel]}"]`
+  const visibleIds=new Set(results.map(e=>String(e.id)))
+  for(const [id,node] of previous)if(!visibleIds.has(id))node.remove()
+  if(!results.length){
+    const placeholder=`<p class="empty">${empty}</p>`
+    if(container.innerHTML!==placeholder)container.innerHTML=placeholder
+  }else{
+    container.querySelector('.empty')?.remove()
+    const template=document.createElement('template')
+    results.forEach((e,i)=>{
+      const html=card(e)
+      let node=previous.get(String(e.id))
+      if(node?.cardHTML!==html){
+        template.innerHTML=html
+        const next=template.content.firstElementChild
+        next.cardHTML=html
+        if(node)node.replaceWith(next)
+        node=next
+      }
+      if(container.children[i]!==node)container.insertBefore(node,container.children[i]||null)
+    })
+  }
+  if(focused&&document.activeElement!==focused){
+    const match=focusMatch&&container.querySelector(focusMatch)
+    const neighbor=container.children[Math.min(focusIndex,results.length-1)]?.querySelector('[data-open]')
+    ;(match||neighbor||$('#when')).focus({preventScroll:true})
+  }
 }
 function changeBase(){
   const city=base()==='Astoria'
@@ -107,8 +145,10 @@ function changeBase(){
 }
 function updateFilters(){
   const options=(items,fmt)=>[...new Set(items)].sort().map(v=>`<option value="${esc(v)}">${esc(fmt(v))}</option>`).join('')
-  $('#when').innerHTML='<option value="">All dates</option><option value="upcoming">Upcoming</option><option value="past">Past</option>'+options(local().flatMap(e=>e.dates),date)
-  $('#tools').reset()
+  const when=$('#when')
+  const selected=when.value
+  when.innerHTML='<option value="">All dates</option><option value="weekend">This weekend</option><option value="upcoming">Upcoming</option><option value="past">Past</option>'+options(local().flatMap(e=>e.dates),date)
+  if([...when.options].some(o=>o.value===selected))when.value=selected
 }
 $('#tools').oninput=render
 $('#tools').onsubmit=e=>e.preventDefault()
@@ -151,6 +191,7 @@ async function start(){
   if(state.location==='Glen Spey')$('#location').value=state.location
   $('#weekend-date').value=weekendStart(today)
   changeBase()
+  syncClock()
 }
 window.addEventListener('DOMContentLoaded',()=>start().catch(()=>{$('#message').textContent='Could not load ideas. Please refresh to retry.'}))
 
@@ -202,16 +243,22 @@ async function openDining(e){
   }catch{output.textContent='Could not load saved dining spots. Reopen Nearby food (beta) to retry.'}
 }
 
-function checkDay(){
-  if(today===nyDay())return
-  refreshInventory()
-  if(inventory.length)persist()
-  updateFilters()
+let clockTimer
+function syncClock(){
+  clock=new Date()
+  clearTimeout(clockTimer)
+  clockTimer=setTimeout(syncClock,nextRefresh(inventory,clock)-clock)
+  if(today!==nyDay(clock)){
+    refreshInventory()
+    updateFilters()
+  }
   render()
 }
-setInterval(checkDay,30000)
-window.addEventListener('pageshow',checkDay)
-document.addEventListener('visibilitychange',checkDay)
+window.addEventListener('pageshow',syncClock)
+window.addEventListener('focus',syncClock)
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)syncClock()
+})
 window.addEventListener('storage',e=>{
   if(e.key===archiveKey){refreshInventory();updateFilters();render()}
 })

@@ -10,6 +10,16 @@
       "2026-12-20"
     ],
     "time": "7–10:30 PM",
+    "occurrences": [
+      {
+        "id": "109-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T19:00:00-05:00",
+        "end": "2026-12-20T22:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": 20.5,
     "priceNote": "Mezzanine seating $20 + $0.50 service fee; participating jammers $15 + $0.38 fee.",
     "travel": null,
@@ -18,7 +28,7 @@
     "symbol": "Rhythm and movement",
     "reason": "Live tap dance and Afro-Cuban rhythms in an intimate music venue. Dancers and students are invited to join the second-set jam.",
     "notes": "Check ticket availability and age policy with the venue.",
-    "source": "https://www.terraza7.com/detalles-y-registro/max-pollak-",
+    "source": "https://www.terraza7.com/detalles-y-registro/max-pollak-the-rumbatap-jam-3",
     "sourceName": "Terraza 7",
     "checked": "2026-12-18",
     "gf": false,
@@ -39,6 +49,16 @@
       "2026-12-20"
     ],
     "time": "3–4 PM",
+    "occurrences": [
+      {
+        "id": "110-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T15:00:00-05:00",
+        "end": "2026-12-20T16:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": 0,
     "priceNote": "Free museum admission; reserve free tickets on the museum website.",
     "travel": null,
@@ -68,6 +88,16 @@
       "2026-12-19"
     ],
     "time": "5–9 PM",
+    "occurrences": [
+      {
+        "id": "108-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T17:00:00-05:00",
+        "end": "2026-12-19T21:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "priceNote": "Pay what you wish for New York State residents (minimum $0.01 per ticket); music and exhibitions are included. Advance museum tickets are optional. Bring proof of NY residency or purchase online with a NY billing address. Drinks and food extra.",
     "travel": null,
@@ -120,6 +150,15 @@
       "2026-12-19"
     ],
     "time": "1 PM–about 5:15 PM",
+    "occurrences": [
+      {
+        "id": "107-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T13:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": 0,
     "priceNote": "Free gallery admission; food and transportation extra.",
     "travel": null,
@@ -226,6 +265,15 @@
       "2026-12-20"
     ],
     "time": "5:30 PM",
+    "occurrences": [
+      {
+        "id": "101-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T17:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "travel": 20,
     "indoor": null,
@@ -247,6 +295,15 @@
       "2026-12-19"
     ],
     "time": "2 PM",
+    "occurrences": [
+      {
+        "id": "102-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T14:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
     "price": 8,
     "travel": 15,
     "indoor": null,
@@ -272,6 +329,15 @@
       "2026-12-20"
     ],
     "time": "12:45 PM",
+    "occurrences": [
+      {
+        "id": "103-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T12:45:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
     "price": 17.5,
     "priceNote": "Adult $17.50; $1.50 online fee per ticket. Discounts available.",
     "travel": 20,
@@ -298,6 +364,16 @@
       "2026-12-19"
     ],
     "time": "2–8 PM",
+    "occurrences": [
+      {
+        "id": "104-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T14:00:00-05:00",
+        "end": "2026-12-19T20:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "travel": 20,
     "indoor": null,
@@ -323,6 +399,15 @@
       "2026-12-20"
     ],
     "time": "1 PM",
+    "occurrences": [
+      {
+        "id": "105-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T13:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "travel": 20,
     "indoor": null,
@@ -348,6 +433,15 @@
       "2026-12-19"
     ],
     "time": "3 PM",
+    "occurrences": [
+      {
+        "id": "106-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T15:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
     "price": 17.5,
     "priceNote": "Adult $17.50; $1.50 online fee per ticket. Discounts available.",
     "travel": 20,
@@ -374,6 +468,16 @@
       "2026-12-19"
     ],
     "time": "4–5 PM",
+    "occurrences": [
+      {
+        "id": "201-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T16:00:00-05:00",
+        "end": "2026-12-19T17:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "travel": 65,
     "indoor": true,
@@ -399,6 +503,16 @@
       "2026-12-19"
     ],
     "time": "5–10 PM",
+    "occurrences": [
+      {
+        "id": "202-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T17:00:00-05:00",
+        "end": "2026-12-19T22:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "priceNote": "Tourism listing shows $27; ticket unit and fees need confirmation.",
     "travel": 45,
@@ -425,6 +539,16 @@
       "2026-12-19"
     ],
     "time": "6–8 PM",
+    "occurrences": [
+      {
+        "id": "203-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T18:00:00-05:00",
+        "end": "2026-12-19T20:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
     "price": 38,
     "travel": 40,
     "indoor": true,
@@ -451,6 +575,24 @@
       "2026-12-20"
     ],
     "time": "11 AM–3 PM",
+    "occurrences": [
+      {
+        "id": "204-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T11:00:00-05:00",
+        "end": "2026-12-19T15:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      },
+      {
+        "id": "204-b",
+        "date": "2026-12-20",
+        "start": "2026-12-20T11:00:00-05:00",
+        "end": "2026-12-20T15:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
     "price": 0,
     "travel": 45,
     "indoor": true,
@@ -476,6 +618,16 @@
       "2026-12-19"
     ],
     "time": "2–9 PM",
+    "occurrences": [
+      {
+        "id": "205-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T14:00:00-05:00",
+        "end": "2026-12-19T21:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
     "price": null,
     "travel": 45,
     "indoor": null,
