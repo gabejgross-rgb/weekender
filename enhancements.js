@@ -7,13 +7,35 @@ $('#food-import').onchange=async e=>{try{const file=e.target.files[0];if(!file)r
 document.addEventListener('change',e=>{if(e.target.dataset.foodGf){const p=foodPlaces.find(p=>p.id===e.target.dataset.foodGf);if(p)p.gf=e.target.checked;localStorage.setItem('radar-food-v1',JSON.stringify(foodPlaces));showFood()}});
 let weatherVersion=0;const coordinates={Astoria:[40.7644,-73.9235],'Glen Spey':[41.477,-74.815]};
 const isoDate=d=>d.toISOString().slice(0,10);function selectedDates(){const a=$('#weekend-date').value;if(!a)return [];const d=new Date(a+'T12:00:00Z');return[a,isoDate(new Date(d.getTime()+86400000))]}
-async function weatherJSON(url){const kind=url.includes('archive-api')?'history':'forecast';const endpoint='/.netlify/functions/weather?base='+encodeURIComponent($('#location').value)+'&kind='+kind;const controller=new AbortController();let timer;try{return await Promise.race([fetch(endpoint,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Weather unavailable');return r.json()}),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Weather timed out'))},8000)})])}finally{clearTimeout(timer)}}
+async function weatherJSON(url){const kind=url.includes('archive-api')?'history':'forecast';const endpoint='/.netlify/functions/weather?base='+encodeURIComponent($('#location').value)+'&kind='+kind+'&v=2';const controller=new AbortController();let timer;try{return await Promise.race([fetch(endpoint,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Weather unavailable');return r.json()}),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Weather timed out'))},8000)})])}finally{clearTimeout(timer)}}
 async function loadWeather(){
   const version=++weatherVersion, dates=selectedDates(), base=$('#location').value
   weatherPanel.textContent='Checking weather for '+base+'…'
   if(!dates.length){weatherPanel.textContent='Choose a start date.';return}
-  let daily,history
-  try{daily=(await weatherJSON('forecast')).daily}catch{}
+  function conditions(code){
+    return !Number.isFinite(code)?['','Forecast']:
+      code===0?['☀️','Clear']:code<=2?['🌤️','Partly cloudy']:code===3?['☁️','Overcast']:
+      code<=48?['🌫️','Fog']:code>=95?['⛈️','Thunderstorms']:
+      code>=85||code>=71&&code<=77?['🌨️','Snow']:
+      [56,57,66,67].includes(code)?['🌧️','Freezing rain']:['🌧️',code<60?'Drizzle':code>=80?'Showers':'Rain']
+  }
+  function nowCard(current){
+    if(!Number.isFinite(current?.temperature_2m))return '<p>Current conditions unavailable.</p>'
+    let [icon,description]=conditions(current.weather_code)
+    if(!current.is_day&&[0,1,2].includes(current.weather_code))icon='🌙'
+    if(!Number.isFinite(current.weather_code))description=''
+    const stats=[]
+    if(Number.isFinite(current.apparent_temperature))stats.push('Feels like '+Math.round(current.apparent_temperature)+'°')
+    if(Number.isFinite(current.wind_speed_10m))stats.push('Wind '+Math.round(current.wind_speed_10m)+' mph')
+    const time=current.time?.slice(11,16)
+    return `<section class="now">
+      <div class="line"><strong>Right now · ${escapeHTML(base)}</strong><span>${time?escapeHTML(time)+' ET':''}</span></div>
+      <div class="reading"><span aria-hidden="true">${icon}</span><b>${Math.round(current.temperature_2m)}°F</b>
+      <div><strong>${description}</strong><div>${stats.join(' · ')}</div></div></div>
+    </section>`
+  }
+  let daily,history,current
+  try{({daily,current}=await weatherJSON('forecast'))}catch{}
   if(version!==weatherVersion)return
   const output=[]
   for(const date of dates){
@@ -22,11 +44,7 @@ async function loadWeather(){
     let high=daily?.temperature_2m_max?.[i],low=daily?.temperature_2m_min?.[i]
     let amount=daily?.precipitation_sum?.[i],chance=daily?.precipitation_probability_max?.[i]
     const code=daily?.weather_code?.[i]
-    let [icon,condition]=!Number.isFinite(code)?['','Forecast']:
-      code===0?['☀️','Clear']:code<=2?['🌤️','Partly cloudy']:code===3?['☁️','Overcast']:
-      code<=48?['🌫️','Fog']:code>=95?['⛈️','Thunderstorms']:
-      code>=85||code>=71&&code<=77?['🌨️','Snow']:
-      [56,57,66,67].includes(code)?['🌧️','Freezing rain']:['🌧️',code<60?'Drizzle':code>=80?'Showers':'Rain']
+    let [icon,condition]=conditions(code)
     const historical=!Number.isFinite(high)||!Number.isFinite(low)
     if(historical){
       try{
@@ -57,7 +75,7 @@ async function loadWeather(){
     </article>`)
   }
   if(version!==weatherVersion)return
-  weatherPanel.innerHTML=`<div class="weatherTitle">${escapeHTML(base)} · °F</div>
+  weatherPanel.innerHTML=`${nowCard(current)}<div class="weatherTitle">${escapeHTML(base)} · °F</div>
     <div class="days">${output.join('')}</div>
     <div class="line weatherCredit"><small><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Loaded ${new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</small>
     <button id="retry-weather">Refresh</button></div>`

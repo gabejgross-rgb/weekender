@@ -143,3 +143,9 @@ nav button,nav button[aria-pressed=true]{font-size:clamp(11px,3.25vw,14px)}
 .shared .notes{clear:both}
 @media(max-width:620px){#shareSite span{display:none}#shareSite{padding:8px}header .wrap{gap:4px}.shared article{padding:16px}.shared article svg{width:54px}.shared h2{margin-right:0}}
 @media(max-width:390px){.brand svg{display:none}.location{padding:0 4px}}
+.now{margin-top:14px;padding:16px 20px;border-radius:16px;background:#153f46;color:white}
+.now .line span,.reading div div{color:#d4e8e1;font-size:14px}
+.reading{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.reading>span{font-size:34px}
+.reading>b{font:42px Georgia;color:#ffdc9f}
+@media(max-width:480px){.now{padding:14px}.reading{gap:9px}.reading>b{font-size:34px}.reading>span{font-size:25px}.reading div div{font-size:13px}}
