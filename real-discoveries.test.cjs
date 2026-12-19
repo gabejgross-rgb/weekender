@@ -1,6 +1,28 @@
-const{test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const events=vm.runInNewContext(fs.readFileSync('events.js','utf8')+';events');const code=fs.readFileSync('app.js','utf8');const matches=vm.runInNewContext(code.slice(code.indexOf('function matchingEvents'),code.indexOf('function activeFilters'))+';matchingEvents');const f={location:'Astoria',start:'2026-12-19',end:'2026-12-20',day:null,category:'All',budget:null,travel:120,gf:false,saved:null};
-test('real inventory has distinct IDs, dates and source provenance for both bases',()=>{assert.equal(new Set(events.map(e=>e.id)).size,events.length);for(const base of ['Astoria','Glen Spey'])assert.ok(events.filter(e=>e.location===base).length>=5);for(const e of events){assert.ok(e.id>100);assert.ok(e.dates.length);assert.ok(e.source.startsWith('https://'));assert.ok(['2026-12-15','2026-12-18'].includes(e.checked));assert.ok(e.price===null||e.price>=0)}});
-test('unknown prices do not pass a free or limited budget filter',()=>{const free=matches(events,{...f,location:'Glen Spey',budget:0});assert.equal(free.length,1);assert.equal(free[0].id,204);assert.ok(matches(events,{...f,budget:30}).every(e=>e.price!==null&&e.price<=30))});
-test('future dates cannot reuse this weekend and day/category filters are respected',()=>{assert.equal(matches(events,{...f,start:'2027-01-02',end:'2027-01-03'}).length,0);assert.ok(matches(events,{...f,day:'Sunday',category:'Music'}).some(e=>e.id===101));assert.equal(matches(events,{...f,day:'Saturday',category:'Music'}).length,0)});
-
-test('Chelsea gallery crawl is one free, dated and saveable discovery with seven sourced stops',()=>{const crawl=events.find(e=>e.id===107);assert.ok(crawl);assert.equal(crawl.itinerary.length,7);assert.equal(crawl.price,0);assert.equal(crawl.checked,'2026-12-18');assert.ok(crawl.itinerary.every(s=>s.url.startsWith('https://')&&s.time&&s.place));assert.ok(matches(events,{...f,day:'Saturday',category:'Culture',budget:0}).includes(crawl));assert.ok(!matches(events,{...f,day:'Sunday'}).includes(crawl));assert.ok(code.includes('itineraryHTML(e)'))});
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const events=require('./events.json')
+const {collection,togglePick}=require('./model')
+const f={location:'Astoria',tab:'pushed',top:[],saved:[],cost:'',travel:'',query:'',sort:'recent',today:'2026-12-19'}
+const list=options=>collection(events,{...f,...options})
+test('build checks all records',()=>require('./validate.cjs'))
+test('chat collection isolates pushes, localities and stop text',()=>{
+  assert(list().every(e=>e.location==='Astoria'&&e.pushedAt))
+  assert(list({location:'Glen Spey'}).every(e=>e.location==='Glen Spey'&&e.pushedAt))
+  const crawl=list({query:'Ai Weiwei'}).find(e=>e.id===107)
+  assert.equal(crawl.itinerary.length,7)
+  assert(crawl.itinerary.every(s=>s.url&&s.time&&s.note&&s.place))
+})
+test('pins are explicit, capped and removable independently of saves',()=>{
+  assert.deepEqual(list({tab:'top',saved:[107]}),[])
+  assert.deepEqual(list({tab:'top',top:[107]}).map(e=>e.id),[107])
+  const full=[1,2,3,4,5]
+  assert.equal(togglePick(full,6,5),full)
+  assert.deepEqual(togglePick(full,4,5),[1,2,3,5])
+})
+test('combined filters and sorting exclude unknown prices under a cap',()=>{
+  assert(list({cost:'0'}).some(e=>e.id===107))
+  assert(!list({cost:'0'}).some(e=>e.id===108))
+  assert(list({when:'2026-12-20',tab:'all'}).every(e=>e.dates.includes('2026-12-20')))
+  const sorted=list({sort:'price'})
+  assert.equal(sorted[0].price,0)
+})

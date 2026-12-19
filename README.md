@@ -1,27 +1,11 @@
 # Weekend Radar
 
-A curated, mobile-first family discovery prototype. All listings are fictional, dated December 19–20, 2026. No subscriptions, keys, accounts or dependencies required.
+Public, single-location collection for New York City (stored as Astoria) and Glen Spey. From chats shows only records with pushedAt. All ideas includes older editorial listings. Saved, votes, restaurant imports and up to five explicit picks per location persist in the current browser. No paid search, login or API credentials. Weather is optional via the keyless Netlify weather function. Remove obsolete search secrets in Netlify settings after rollout.
 
-## Run
-Install Node.js (tested with v24). In this folder run `npm start`, then open http://localhost:4173. Stop with Ctrl+C. Run `npm test` for smoke checks. Localhost is accessible on this computer only. Live HTTPS site: https://weekend-radar-gross.netlify.app/ . Source: https://github.com/gabejgross-rgb/weekender . Netlify builds main with `node build.cjs` and publishes only dist. No paid plan added.
+Run npm start (localhost port 4173), npm test and node build.cjs. Netlify publishes dist from main to https://weekend-radar-gross.netlify.app/. Historical design notes in the other documents predate this version.
 
-## Review
-Switch Astoria/Glen Spey; filter category, day, price per person, approximate travel, indoor weather suitability and GF options. Save picks, open Our shortlist, and toggle Gabe/Hala votes. Preferences persist in this browser. Shortlist filters remain active. Votes are a local demonstration, not authenticated or synchronized. Weather is a manual scenario, not a forecast. GF labels are samples, not dietary guarantees. Clear site data to reset. The shell caches for offline use after an initial visit; real source ingestion is absent.
+## Publishing from chat
 
-## Structure
-`index.html`: accessible responsive interface; `app.js`: sample records, filtering and local persistence; `server.cjs`: local static server; `sw.js` and manifest: basic PWA shell. `PRODUCT.md`, `SOURCES.md`, `ROADMAP.md`, `DECISIONS.md`: evolving specifications. Production requires security review, proper icons, device testing, authentication and source licensing checks.
+Only publish explicitly selected public details. Edit events.json on current main after confirming this version is deployed. Use a unique stable numeric id, location, title, category, place, dates (ISO local dates or [] for evergreen), time, price (number or null), travel (minutes or null), indoor (boolean or null), gf, reason, source (public HTTPS), sourceName and checked (YYYY-MM-DD). Set pushedAt to the actual ISO timestamp with offset for each requested push. Never set Top 5 in a push.
 
-## December 14 update
-Top 5 for each base is a manually researched December 19–20 snapshot, separate from fictional discovery cards. Other dates show no reviewed picks. Weather requests Open-Meteo forecasts for selected dates and falls back to computed 2016–2025 same-month averages from reanalysis; these are ten-year monthly statistics, not official 30-year normals or date-specific forecasts. Provider failures show unavailable; requests time out and responses cache in session for one hour. Food has the GF filter and a local Google Takeout CSV import (Title/Name, Note, URL); imports stay on that browser. Google list linked but unread due to denied browser permission; no automatic sync. Only import a restaurant list; category inference absent.
-
-## Responsiveness repair
-Weather now uses a same-origin Netlify function with bounded client/server timeouts. Controls initialize before weather starts. Removed duplicate rendering on change and replaced the old offline service worker with a recovery worker that does not intercept requests. Offline mode is temporarily suspended.
-
-## Real discoveries
-Fictional inventory replaced with 11 researched listings for Dec 19–20, reviewed Dec 15. `events.js` is the editorial source of truth for cards and Top 5. Unknown prices are excluded when a budget is selected. Travel is an editorial estimate, not routing data. Dates filter actual occurrences. Demo saves are removed without reassigning them to real events. GF flags remain unverified. Food imports remain local; no Google list entries extracted. No scheduled event refresh yet.
-
-## Live search and card update
-Top 5 now includes venue and home base. Full event information, booking/source and Google Maps directions links live on cards; the detail dialog is removed. Saved-food link has a Copy link fallback; its target list access is unverified. Live web search UI and server endpoint are built but require secure activation; see SEARCH_SETUP.md. $5/month target approved, no real API call made.
-
-## Remember this device
-Household access can persist for 30 days with a signed Secure, HttpOnly, SameSite cookie. The code is not saved in localStorage. Uncheck Remember for a browser-session cookie; Forget clears it on that device. Changing RADAR_SEARCH_CODE revokes existing sessions.
+Keep the whole public plan. Preserve details, notes and priceNote as plain text with line breaks, mapPlace for directions and links as an array of {label,url}. For a tour preserve itinerary as an ordered array of {time,title,place,note,url,mapPlace}. Compare each stop, address, timing, reservation, transition, option and caveat with the chat before committing. See record 107. Avoid duplicates, preserve unrelated data and verify the deployed JSON and rendered detail view.
