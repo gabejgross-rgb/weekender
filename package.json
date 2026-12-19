@@ -5,8 +5,5 @@
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test"
-  },
-  "dependencies": {
-    "@netlify/blobs": "11.1.7"
   }
 }

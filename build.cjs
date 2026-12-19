@@ -1,1 +1,2 @@
-const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','app.js','events.js','enhancements.js','live-search.js','sw.js','icon.svg','manifest.webmanifest'])fs.copyFileSync(f,'dist/'+f);
+require("./validate.cjs");
+const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','app.js','events.json','style.css','scene.js','model.js','enhancements.js','sw.js','icon.svg','manifest.webmanifest'])fs.copyFileSync(f,'dist/'+f);
