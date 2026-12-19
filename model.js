@@ -18,7 +18,6 @@ function collection(items, f) {
   return items.filter(e=>{
     if(e.location!==f.location) return false
     if(f.tab==='pushed'&&!e.pushedAt) return false
-    if(f.tab==='saved'&&!f.saved.includes(e.id)) return false
     if(f.tab==='top'&&!f.top.includes(e.id)) return false
     if(f.when && !e.dates.some(matches)) return false
     if(f.kind && e.category!==f.kind) return false

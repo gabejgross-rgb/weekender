@@ -1,6 +1,6 @@
 # Weekend Radar
 
-Public, single-location collection for New York City (stored as Astoria) and Glen Spey. From chats shows only records with pushedAt. All ideas includes older editorial listings. Saved, votes, restaurant imports and up to five explicit picks per location persist in the current browser. No paid search, login or API credentials. Weather is optional via the keyless Netlify weather function. Remove obsolete search secrets in Netlify settings after rollout.
+Public, single-location collection for New York City (stored as Astoria) and Glen Spey. From chats shows only records with pushedAt. All ideas includes older editorial listings. Votes, restaurant imports and up to five explicit picks per location persist in the current browser. No paid search, login or API credentials. Weather is optional via the keyless Netlify weather function. Remove obsolete search secrets in Netlify settings after rollout.
 
 Run npm start (localhost port 4173), npm test and node build.cjs. Netlify publishes dist from main to https://weekend-radar-gross.netlify.app/. Historical design notes in the other documents predate this version.
 

@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s)
 let events=[], tab='pushed', state={}
 try {state=JSON.parse(localStorage.getItem('radar-v1'))||{}}catch{}
-state.saved=Array.isArray(state.saved)?state.saved:[]
 state.votes ||= {}
 state.top ||= {}
 const base=()=>$('#location').value
@@ -17,7 +16,6 @@ function refreshInventory(){
   try{archive=readArchive()}catch{$('#message').textContent='Archive storage unavailable in this browser.'}
   events=inventory.filter(e=>!expired(e,today)&&!archive.some(a=>a.id===e.id))
   const available=new Set(events.map(e=>e.id))
-  state.saved=state.saved.filter(id=>available.has(id))
   for(const location of ['Astoria','Glen Spey']){
     const ids=state.top[location]
     state.top[location]=Array.isArray(ids)?[...new Set(ids)].filter(id=>events.some(e=>e.id===id&&e.location===location)).slice(0,5):[]
@@ -60,14 +58,13 @@ function controls(e){
     const current=inventory.some(item=>item.id===e.id&&!expired(item,today))
     return `<div class="actions">${share}<small>Went · Archived ${date(nyDay(new Date(e.archivedAt)))}</small><button data-undo="${e.id}">${current?'Undo Went':'Delete from archive'}</button></div>`
   }
-  const picked=pickedIds().includes(e.id), saved=state.saved.includes(e.id)
+  const picked=pickedIds().includes(e.id)
   return `<div class="actions">
     <button data-top="${e.id}" aria-pressed="${picked}">${picked?'★ In Top 5':'☆ Add to Top 5'}</button>
     ${share}
     <button data-went="${e.id}">Went</button>
-    <button data-save="${e.id}" aria-pressed="${saved}">${saved?'✓ Saved':'Save'}</button>
-    ${saved||picked?`<button data-near="${e.id}">Nearby food</button>`:''}
-    ${saved?['Gabe','Hala'].map(p=>`<button data-vote="${e.id+p}" aria-pressed="${!!state.votes[e.id+p]}">${p} ♥</button>`).join(''):''}
+    ${picked?`<button data-near="${e.id}">Nearby food (beta)</button>`:''}
+    ${picked?['Gabe','Hala'].map(p=>`<button data-vote="${e.id+p}" aria-pressed="${!!state.votes[e.id+p]}">${p} ♥</button>`).join(''):''}
   </div>`
 }
 function card(e){
@@ -87,7 +84,7 @@ function detail(e){
   if(!$('dialog').open){$('dialog').showModal();$('dialog').scrollTop=0}
 }
 function render(){
-  const f={location:base(),tab,today,saved:state.saved,top:pickedIds()}
+  const f={location:base(),tab,today,top:pickedIds()}
   for(const key of ['query','kind','when','cost','travel','sort'])f[key]=$('#'+key).value
   for(const key of ['indoor','verified'])f[key]=$('#'+key).checked
   const results=collection(visible(),f)
@@ -139,7 +136,7 @@ document.addEventListener('click',event=>{
     const next=togglePick(pickedIds(),+d.top,5)
     if(next===pickedIds())return alert('Your Top 5 is full here. Remove one before adding another.')
     state.top[base()]=next
-  }else if(d.save)state.saved=togglePick(state.saved,+d.save)
+  }
   else if(d.vote)state.votes[d.vote]=!state.votes[d.vote]
   else return
   persist();render()
@@ -208,7 +205,7 @@ async function openDining(e){
     if(!panel.isConnected)return
     panel.oninput=update
     update()
-  }catch{output.textContent='Could not load saved dining spots. Reopen Nearby food to retry.'}
+  }catch{output.textContent='Could not load saved dining spots. Reopen Nearby food (beta) to retry.'}
 }
 
 function checkDay(){
