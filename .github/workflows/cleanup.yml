@@ -1,0 +1,22 @@
+name: Delete expired listings
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node validate.cjs
+          node cleanup.cjs
+          node build.cjs
+          if git diff --quiet -- events.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.json
+          git commit -m "Remove expired Weekend Radar listings"
+          git push
