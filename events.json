@@ -1,5 +1,63 @@
 [
   {
+    "id": 109,
+    "location": "Astoria",
+    "title": "Max Pollak — The RumbaTap Jam",
+    "category": "Music",
+    "place": "Terraza 7 · 40-19 Gleane St, Elmhurst",
+    "mapPlace": "Terraza 7, 40-19 Gleane Street, Elmhurst, NY",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "7–10:30 PM",
+    "price": 20.5,
+    "priceNote": "Mezzanine seating $20 + $0.50 service fee; participating jammers $15 + $0.38 fee.",
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Rhythm and movement",
+    "reason": "Live tap dance and Afro-Cuban rhythms in an intimate music venue. Dancers and students are invited to join the second-set jam.",
+    "notes": "Check ticket availability and age policy with the venue.",
+    "source": "https://www.terraza7.com/detalles-y-registro/max-pollak-",
+    "sourceName": "Terraza 7",
+    "checked": "2026-12-18",
+    "gf": false,
+    "pushedAt": "2026-12-19T03:19:44.060Z",
+    "point": [
+      40.7475,
+      -73.881955
+    ]
+  },
+  {
+    "id": 110,
+    "location": "Astoria",
+    "title": "MoMA PS1 — La promesa (The Promise) activation",
+    "category": "Culture",
+    "place": "MoMA PS1 · 22-25 Jackson Ave, Long Island City",
+    "mapPlace": "MoMA PS1, 22-25 Jackson Avenue, Long Island City, NY",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "3–4 PM",
+    "price": 0,
+    "priceNote": "Free museum admission; reserve free tickets on the museum website.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Art you can take part in",
+    "reason": "Join the participatory activation of Teresa Margolles’s installation on the third floor, gradually dismantling artwork made with rubble from a demolished house.",
+    "details": "Explore the other exhibitions, including Hard Art, Artists Against the Bomb, and Masao Gozu’s photographs and sculptures about New York tenement life.",
+    "source": "https://www.momaps1.org/en/post/485-this-weekend-at-mo-ma-ps1",
+    "sourceName": "MoMA PS1",
+    "checked": "2026-12-18",
+    "gf": false,
+    "pushedAt": "2026-12-19T03:19:44.060Z",
+    "point": [
+      40.745601,
+      -73.947097
+    ]
+  },
+  {
     "id": 108,
     "location": "Astoria",
     "title": "Date Night at The Met",
