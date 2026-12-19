@@ -95,7 +95,7 @@ function render(){
   const n=[f.cost,f.travel,f.indoor,f.verified].filter(Boolean).length
   $('#filters').textContent='Filters'+(n?' ('+n+')':'')
   $('#count').textContent=results.length+' idea'+(results.length===1?'':'s')+(tab==='top'?' · Selected on this device':'')
-  const empty=tab==='archive'&&!local().length?'Mark an idea Went to keep its details here on this device.':tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try clearing your filters or choosing another collection.'
+  const empty=tab==='archive'&&!local().length?'Mark an idea “Went” to keep its details here on this device.':tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try clearing your filters or choosing another collection.'
   $('#cards').innerHTML=results.map(card).join('')||`<p class="empty">${empty}</p>`
 }
 function changeBase(){
