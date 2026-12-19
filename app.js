@@ -129,7 +129,7 @@ document.addEventListener('click',event=>{
   const d=b.dataset
   if(d.share){
     const e=visible().find(e=>e.id===Number(d.share))
-    return sendLink('/share/event-'+e.id,e.title)
+    return sendLink('/.netlify/functions/shared?key=event-'+e.id,e.title)
   }
   if(d.near)return openDining(events.find(e=>e.id===+d.near))
   if(d.went||d.undo)return markWent(Number(d.went||d.undo),!!d.undo)
@@ -242,4 +242,4 @@ async function sendLink(path,title){
   }catch{window.prompt('Copy this link',url)}
 }
 $('#shareSite').onclick=()=>sendLink('/','Weekend Radar')
-$('#shareTop').onclick=()=>sendLink('/share/top-'+pickedIds().join('-'),'My Top 5 · Weekend Radar')
+$('#shareTop').onclick=()=>sendLink('/.netlify/functions/shared?key=top-'+pickedIds().join('-'),'My Top 5 · Weekend Radar')

@@ -20,7 +20,7 @@ function page(key,items,day){
     const past=e.dates.length&&e.dates.every(d=>d<day)
     return `<article>${poster(e)}${past?'<p class="kicker">Past event</p>':''}
       ${eventDetails(e)}
-      ${single?'':`<p><a href="/share/event-${e.id}">Open individual event →</a></p>`}</article>`
+      ${single?'':`<p><a href="/.netlify/functions/shared?key=event-${e.id}">Open individual event →</a></p>`}</article>`
   }).join('')
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,7 +28,7 @@ function page(key,items,day){
     <meta property="og:title" content="${esc(heading)}">
     <meta property="og:site_name" content="Weekend Radar">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="${site}/share/${key}">
+    <meta property="og:url" content="${site}/.netlify/functions/shared?key=${key}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:image" content="${site}/${city?'city':'hills'}.png">
     <meta name="twitter:card" content="summary_large_image">

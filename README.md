@@ -20,6 +20,6 @@ Went stores a snapshot in browser local storage under radar-went-v1. Clearing th
 
 ## Sharing
 
-Share site sends the root URL. Share on a card sends /share/event-ID. Share my Top 5 captures all selected IDs for the current base in /share/top-ID-ID order. Links point to public details and never include votes, attendance or browser data. Anyone with a URL can view it. IDs are public and must never be reused, including IDs in retained.json or Git history.
+Share site sends the root URL. Share on a card sends /.netlify/functions/shared?key=event-ID. Share my Top 5 captures all selected IDs for the current base in /.netlify/functions/shared?key=top-ID-ID order. Links point to public details and never include votes, attendance or browser data. Anyone with a URL can view it. IDs are public and must never be reused, including IDs in retained.json or Git history.
 
 The cleanup job moves expired public listings to retained.json for the rest of the 30-day sharing window. Netlify's shared function checks the date on every request and returns a temporary redirect to / when no valid items remain. Undated listings have no expiration. The shared pages have Open Graph previews and require no JavaScript.
