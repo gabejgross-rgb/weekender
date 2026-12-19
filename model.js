@@ -47,3 +47,12 @@ function nearbyFood(places,point,radius,query=''){
     }).filter(p=>p.miles<=radius).sort((a,b)=>a.miles-b.miles)
 }
 if(typeof module!=='undefined')module.exports.nearbyFood=nearbyFood
+
+// The input is a New York calendar date. Sunday still belongs to this weekend.
+function weekendStart(today){
+  const day=new Date(today+'T12:00:00Z')
+  const weekday=day.getUTCDay()
+  day.setUTCDate(day.getUTCDate()+(weekday===0?-1:6-weekday))
+  return day.toISOString().slice(0,10)
+}
+if(typeof module!=='undefined')module.exports.weekendStart=weekendStart

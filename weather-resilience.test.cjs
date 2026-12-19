@@ -17,3 +17,10 @@ test('successful forecast waits for an explicit refresh',async()=>{
  assert.match(panel.innerHTML,/43°.*high.*31°.*low/)
  assert.equal(button.onclick,load)
 })
+
+test('default weather starts Saturday, including on Sunday and across year boundaries',()=>{
+ const {weekendStart}=require('./model')
+ for(let day=14;day<=20;day++)assert.equal(weekendStart('2026-12-'+day),'2026-12-19')
+ assert.equal(weekendStart('2026-12-31'),'2027-01-02')
+ assert.equal(weekendStart('2026-03-08'),'2026-03-07')
+})

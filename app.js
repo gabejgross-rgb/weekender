@@ -110,7 +110,7 @@ async function start(){
     const ids=state.top[location]
     state.top[location]=Array.isArray(ids)?[...new Set(ids)].filter(id=>events.some(e=>e.id===id&&e.location===location)).slice(0,5):[]
   }
-  $('#weekend-date').value=today
+  $('#weekend-date').value=weekendStart(today)
   changeBase()
 }
 window.addEventListener('DOMContentLoaded',()=>start().catch(()=>{$('#message').textContent='Could not load ideas. Please refresh to retry.'}))
