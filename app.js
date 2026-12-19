@@ -1,5 +1,4 @@
 const $=s=>document.querySelector(s)
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 let events=[], tab='pushed', state={}
 try {state=JSON.parse(localStorage.getItem('radar-v1'))||{}}catch{}
 state.saved=Array.isArray(state.saved)?state.saved:[]
@@ -50,31 +49,27 @@ const visible=()=>tab==='archive'?archive:events
 const local=()=>visible().filter(e=>e.location===base())
 const pickedIds=()=>state.top[base()] ||= []
 let today=nyDay()
-const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
-const price=e=>e.price===0?'Free':e.price==null?'See pricing':'$'+e.price
-const link=(url,label)=>/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:''
-const map=p=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p),'Map')
-const textBlock=s=>s?`<p class="notes">${esc(Array.isArray(s)?s.join('\n'):s)}</p>`:''
 function persist(){
   state.location=base()
   try{localStorage.setItem('radar-v1',JSON.stringify(state))}
   catch{$('#message').textContent='Browser storage is unavailable. Changes last until you reload.'}
 }
 function controls(e){
+  const share=shareExpired(e,nyDay())?'':`<button data-share="${e.id}">Share ↗</button>`
   if(e.archivedAt){
     const current=inventory.some(item=>item.id===e.id&&!expired(item,today))
-    return `<div class="actions"><small>Went · Archived ${date(nyDay(new Date(e.archivedAt)))}</small><button data-undo="${e.id}">${current?'Undo Went':'Delete from archive'}</button></div>`
+    return `<div class="actions">${share}<small>Went · Archived ${date(nyDay(new Date(e.archivedAt)))}</small><button data-undo="${e.id}">${current?'Undo Went':'Delete from archive'}</button></div>`
   }
   const picked=pickedIds().includes(e.id), saved=state.saved.includes(e.id)
   return `<div class="actions">
     <button data-top="${e.id}" aria-pressed="${picked}">${picked?'★ In Top 5':'☆ Add to Top 5'}</button>
+    ${share}
     <button data-went="${e.id}">Went</button>
     <button data-save="${e.id}" aria-pressed="${saved}">${saved?'✓ Saved':'Save'}</button>
     ${saved||picked?`<button data-near="${e.id}">Nearby food</button>`:''}
     ${saved?['Gabe','Hala'].map(p=>`<button data-vote="${e.id+p}" aria-pressed="${!!state.votes[e.id+p]}">${p} ♥</button>`).join(''):''}
   </div>`
 }
-const timing=e=>[e.dates.map(date).join(' / ')||'Anytime',e.time].filter(Boolean).join(' · ')
 function card(e){
   const stopCount=e.itinerary?.length
   return `<article class="idea">
@@ -88,13 +83,7 @@ function card(e){
 let active
 function detail(e){
   active=e
-  $('#detail').innerHTML=`<div class="kicker">${esc(e.category)} · ${esc(price(e))}</div>
-  <h2>${esc(e.title)}</h2><strong>${esc(timing(e))}</strong><p>${esc(e.place)} · ${map(e.mapPlace||e.place+', NY')}</p>
-  ${controls(e)}${textBlock(e.reason)}${textBlock(e.details)}${textBlock(e.priceNote)}${textBlock(e.notes)}
-  <p>${[e.travel!=null?e.travel+' min estimated travel':'',e.indoor==null?'':e.indoor?'Indoors':'Outdoors',e.gf?'GF options · confirm with venue':''].filter(Boolean).map(esc).join(' · ')}</p>
-  ${e.itinerary?.length?`<h3>Itinerary · ${e.itinerary.length} stops</h3><ol>${e.itinerary.map(s=>`<li><div class="kicker">${esc(s.time)}</div><strong>${esc(s.title)}</strong><div>${esc(s.place)}</div>${textBlock(s.note)}${link(s.url,'Stop details')} ${map(s.mapPlace||s.place+', NY')}</li>`).join('')}</ol>`:''}
-  <p>${link(e.source,e.sourceName)} ${(e.links||[]).map(l=>link(l.url,l.label)).join(' ')}</p>
-  <small>Reviewed ${esc(e.checked)}${e.pushedAt?' · From chat '+esc(e.pushedAt.slice(0,10)):''}</small>`
+  $('#detail').innerHTML=eventDetails(e,controls(e))
   if(!$('dialog').open){$('dialog').showModal();$('dialog').scrollTop=0}
 }
 function render(){
@@ -102,6 +91,7 @@ function render(){
   for(const key of ['query','kind','when','cost','travel','sort'])f[key]=$('#'+key).value
   for(const key of ['indoor','verified'])f[key]=$('#'+key).checked
   const results=collection(visible(),f)
+  $('#shareTop').hidden=tab!=='top'||!pickedIds().length
   const pushed=events.filter(e=>e.location===base()&&e.pushedAt).length
   $('#summary').textContent=pushed+' from chats   ·   '+pickedIds().length+' of 5 picked'
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab)
@@ -137,6 +127,10 @@ document.addEventListener('click',event=>{
   const b=event.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if(d.share){
+    const e=visible().find(e=>e.id===Number(d.share))
+    return sendLink('/share/event-'+e.id,e.title)
+  }
   if(d.near)return openDining(events.find(e=>e.id===+d.near))
   if(d.went||d.undo)return markWent(Number(d.went||d.undo),!!d.undo)
   if(d.open)return detail(visible().find(e=>e.id===+d.open))
@@ -230,3 +224,22 @@ document.addEventListener('visibilitychange',checkDay)
 window.addEventListener('storage',e=>{
   if(e.key===archiveKey){refreshInventory();updateFilters();render()}
 })
+
+async function sendLink(path,title){
+  const url=new URL(path,location.origin).href
+  if(navigator.share){
+    try{await navigator.share({title,url});return}
+    catch(err){if(err.name==='AbortError')return}
+  }
+  try{
+    await navigator.clipboard.writeText(url)
+    const notice=document.createElement('div')
+    notice.className='copied'
+    notice.setAttribute('role','status')
+    notice.textContent='Link copied'
+    ;(document.querySelector('dialog[open]')||document.body).append(notice)
+    setTimeout(()=>notice.remove(),2400)
+  }catch{window.prompt('Copy this link',url)}
+}
+$('#shareSite').onclick=()=>sendLink('/','Weekend Radar')
+$('#shareTop').onclick=()=>sendLink('/share/top-'+pickedIds().join('-'),'My Top 5 · Weekend Radar')

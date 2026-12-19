@@ -4,16 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
 <title>Weekend Radar</title>
+<meta property="og:title" content="Weekend Radar">
+<meta property="og:description" content="Discover weekend plans in New York City and around Glen Spey.">
+<meta property="og:image" content="https://weekend-radar-gross.netlify.app/city.png">
+<meta property="og:url" content="https://weekend-radar-gross.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <header><div class="wrap line">
 <strong class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><circle cx="17" cy="17" r="15"/><circle cx="17" cy="17" r="9"/><circle cx="17" cy="17" r="3" fill="currentColor"/><path d="M17 17 30 4" stroke-width="3"/></svg>Weekend Radar</strong>
+<button id="shareSite" aria-label="Share Weekend Radar" title="Share Weekend Radar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg><span>Share site</span></button>
 <label class="location"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>
 <select id="location" aria-label="Location"><option value="Astoria">New York City</option><option>Glen Spey</option></select></label>
 </div></header>
 <main class="wrap">
 <section class="hero"><div id="view" aria-hidden="true"></div><div class="heroText"><div class="kicker" id="area"></div><h1>On my radar</h1><p id="summary"></p></div></section>
 <nav aria-label="Collection"><button data-tab="pushed">From chats</button><button data-tab="top">★ Top 5</button><button data-tab="saved">Saved</button><button data-tab="all">All ideas</button><button data-tab="archive">Archive</button></nav>
+<button id="shareTop" hidden>Share my Top 5 ↗</button>
 <form id="tools">
 <label class="search"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search ideas, venues, stops…" aria-label="Search"></label>
 <select id="kind" aria-label="Category"></select>
@@ -34,5 +41,5 @@
 <details id="places"><summary>Saved restaurants</summary><button id="gf">My GF options</button></details>
 </main>
 <dialog><div class="line bar"><strong>Idea details</strong><button id="close" aria-label="Close details">×</button></div><div id="detail"></div></dialog>
-<script src="model.js"></script><script src="scene.js"></script><script src="app.js"></script><script src="enhancements.js"></script>
+<script src="model.js"></script><script src="scene.js"></script><script src="display.js"></script><script src="app.js"></script><script src="enhancements.js"></script>
 </html>

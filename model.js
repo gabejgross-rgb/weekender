@@ -66,3 +66,8 @@ function expired(event,day){
   return Date.parse(day)-Date.parse(last)>=2*86400000
 }
 if(typeof module!=='undefined')Object.assign(module.exports,{expired,nyDay})
+
+function shareExpired(e,day){
+  return e.dates.length>0 && Date.parse(day)-Date.parse([...e.dates].sort().at(-1))>30*86400000
+}
+if(typeof module!=='undefined')module.exports.shareExpired=shareExpired

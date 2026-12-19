@@ -14,9 +14,9 @@ jobs:
           node validate.cjs
           node cleanup.cjs
           node build.cjs
-          if git diff --quiet -- events.json; then exit 0; fi
+          if git diff --quiet -- events.json retained.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.json
+          git add events.json retained.json
           git commit -m "Remove expired Weekend Radar listings"
           git push

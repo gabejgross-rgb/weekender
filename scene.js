@@ -29,3 +29,4 @@ function poster(e){
   const other=`<rect width="200" height="200" fill="${['#eaaa62','#bacdad','#ef9874','#89b9bc'][e.id%4]}"/><circle cx="100" cy="100" r="69" fill="#153f4b"/>${repeat(5,i=>`<circle cx="100" cy="100" r="${39+i*6}" stroke="#6c8e91" fill="none"/>`)}<circle cx="100" cy="100" r="33" fill="#fae8ba"/><text x="100" y="113" font-size="40" text-anchor="middle" fill="#17495a">${e.category==='Music'?'♫':e.category==='Festivals'?'✳':'✦'}</text>`
   return `<svg aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">${e.id===108?museum:e.itinerary?.length?gallery:other}</svg>`
 }
+if(typeof module!=='undefined')module.exports={poster,landscape}
