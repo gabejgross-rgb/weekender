@@ -98,3 +98,9 @@ h2,h2 button{font-size:22px}
 input{max-width:100%}
 }
 @media(max-width:365px){.brand svg{display:none}.brand{font-size:15px}.location{padding:0 3px}nav button,nav button[aria-pressed=true]{font-size:12px}}
+#stop{display:block;width:100%;margin-top:6px}
+.foodTools{flex-wrap:wrap}
+#dish{flex:1;min-width:145px}
+#matches article{border-top:1px solid var(--line);padding:14px 0}
+#matches .venue{margin:4px 0}
+#matches a{font-size:14px}

@@ -16,3 +16,14 @@ for(const e of require('./events.json')){
   }
   for(const link of e.links||[]){assert(link.label);https(link.url)}
 }
+
+function checkPoint(p){
+  assert(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180,'Invalid coordinates')
+}
+for(const place of require('./dining.json')){
+  assert.deepEqual(Object.keys(place).sort(),['address','name','point'])
+  checkPoint(place.point)
+}
+for(const e of require('./events.json')){
+  for(const stop of [e,...(e.itinerary||[])])if(stop.point)checkPoint(stop.point)
+}

@@ -24,6 +24,7 @@ function controls(e){
   return `<div class="actions">
     <button data-top="${e.id}" aria-pressed="${picked}">${picked?'★ In Top 5':'☆ Add to Top 5'}</button>
     <button data-save="${e.id}" aria-pressed="${saved}">${saved?'✓ Saved':'Save'}</button>
+    ${saved||picked?`<button data-near="${e.id}">Nearby food</button>`:''}
     ${saved?['Gabe','Hala'].map(p=>`<button data-vote="${e.id+p}" aria-pressed="${!!state.votes[e.id+p]}">${p} ♥</button>`).join(''):''}
   </div>`
 }
@@ -87,6 +88,7 @@ document.addEventListener('click',event=>{
   const b=event.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if(d.near)return openDining(events.find(e=>e.id===+d.near))
   if(d.open)return detail(events.find(e=>e.id===+d.open))
   if(d.tab){tab=d.tab;$('#tools').reset();render();return}
   if(d.top){
@@ -112,3 +114,51 @@ async function start(){
   changeBase()
 }
 window.addEventListener('DOMContentLoaded',()=>start().catch(()=>{$('#message').textContent='Could not load ideas. Please refresh to retry.'}))
+
+let dining
+async function openDining(e){
+  active=null
+  const stops=e.itinerary?.length?e.itinerary:[e]
+  const city=e.location==='Astoria'
+  const panel=document.createElement('section')
+  $('#detail').replaceChildren(panel)
+  panel.innerHTML=`<div class="kicker">Want to go · Google Maps</div>
+    <h2>Food near ${esc(e.title)}</h2>
+    ${stops.length>1?`<label>Tour stop<select id="stop">${stops.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.title)}</option>`).join('')}</select></label>`:''}
+    <p id="origin"></p>
+    <div class="line foodTools"><input type="search" id="dish" aria-label="Search nearby places" placeholder="Name or address">
+    <select id="radius" aria-label="Maximum straight-line distance">${(city?[0.25,0.5,1]:[1,3,5]).map(n=>`<option value="${n}">Within ${n} mi</option>`).join('')}</select></div>
+    <p class="meta">Straight-line estimates from this stop. Check the route and opening hours before going.</p>
+    <div id="matches" aria-live="polite">Finding saved places…</div>
+    <small>Dining snapshot · Dec 18, 2026 · No live sync</small>`
+  const dialog=$('dialog')
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+  $('#radius').selectedIndex=2
+  const output=$('#matches')
+  function update(){
+    const stop=stops[Number($('#stop')?.value||0)]
+    $('#origin').textContent=stop.place
+    if(!stop.point){
+      output.textContent='No verified location for this stop. Nearby results are unavailable.'
+      return
+    }
+    const matches=nearbyFood(dining,stop.point,Number($('#radius').value),$('#dish').value)
+    output.innerHTML=matches.map(p=>{
+      const url='https://www.google.com/maps/dir/?api=1&origin='+stop.point.join(',')+'&destination='+p.point.join(',')+'&travelmode='+(city?'walking':'driving')
+      return `<article><strong>${esc(p.name)}</strong> · ${p.miles.toFixed(2)} mi
+        <div class="venue">${esc(p.address)}</div>
+        ${link(url,city?'Walking route':'Driving route')} · ${map(p.name+' '+(p.address||p.point.join(',')))}</article>`
+    }).join('')||'<p>No matching saved dining spots within this distance.</p>'
+  }
+  try{
+    if(!dining){
+      const r=await fetch('dining.json',{cache:'no-cache'})
+      if(!r.ok)throw Error()
+      dining=await r.json()
+    }
+    if(!panel.isConnected)return
+    panel.oninput=update
+    update()
+  }catch{output.textContent='Could not load saved dining spots. Reopen Nearby food to retry.'}
+}

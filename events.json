@@ -21,7 +21,11 @@
     "sourceName": "The Metropolitan Museum of Art",
     "checked": "2026-12-18",
     "gf": false,
-    "pushedAt": "2026-12-18T21:42:06-05:00"
+    "pushedAt": "2026-12-18T21:42:06-05:00",
+    "point": [
+      40.7794,
+      -73.9631
+    ]
   },
   {
     "id": 107,
@@ -50,53 +54,85 @@
         "title": "Ai Weiwei — Illumination",
         "place": "Vito Schnabel Gallery · 455 W 19th St",
         "note": "Political and conceptual art.",
-        "url": "https://vitoschnabel.com/exhibitions/ai-weiwei-illumination"
+        "url": "https://vitoschnabel.com/exhibitions/ai-weiwei-illumination",
+        "point": [
+          40.744741,
+          -74.00464
+        ]
       },
       {
         "time": "1:40 PM",
         "title": "Claes Oldenburg — Six Themes",
         "place": "Paula Cooper Gallery · 534 W 21st St",
         "note": "Pop sculpture and drawings; final day.",
-        "url": "https://www.paulacoopergallery.com/exhibitions/claes-oldenburg"
+        "url": "https://www.paulacoopergallery.com/exhibitions/claes-oldenburg",
+        "point": [
+          40.746743,
+          -74.00607
+        ]
       },
       {
         "time": "2:15 PM",
         "title": "Jason Moran — STACKS",
         "place": "Luhring Augustine · 531 W 24th St",
         "note": "Jazz-inspired sculpture and works on paper; final day.",
-        "url": "https://www.luhringaugustine.com/exhibitions/jason-moran3"
+        "url": "https://www.luhringaugustine.com/exhibitions/jason-moran3",
+        "point": [
+          40.748843,
+          -74.004689
+        ]
       },
       {
         "time": "2:50 PM",
         "title": "Elmgreen & Dragset — TRANSITION",
         "place": "Pace Gallery · 508–510 W 25th St",
         "note": "A steel reinterpretation of the Oval Office.",
-        "url": "https://www.pacegallery.com/exhibitions/elmgreen-dragset-transition/"
+        "url": "https://www.pacegallery.com/exhibitions/elmgreen-dragset-transition/",
+        "point": [
+          40.749069,
+          -74.003615
+        ]
       },
       {
         "time": "3:20 PM",
         "title": "Li Hei Di — the year of mud",
         "place": "Pace Gallery · 540 W 25th St",
         "note": "Atmospheric paintings; final day.",
-        "url": "https://www.pacegallery.com/exhibitions/li-hei-di-the-year-of-mud/"
+        "url": "https://www.pacegallery.com/exhibitions/li-hei-di-the-year-of-mud/",
+        "point": [
+          40.749421,
+          -74.004443
+        ]
       },
       {
         "time": "4:00 PM",
         "title": "New Members Exhibition",
         "place": "Bowery Gallery · 547 W 27th St, Suite 508",
         "note": "Artist reception from 3–6 PM.",
-        "url": "https://bowerygallery.org/newmembers2026"
+        "url": "https://bowerygallery.org/newmembers2026",
+        "point": [
+          40.750823,
+          -74.003635
+        ]
       },
       {
         "time": "4:45 PM",
         "title": "Jina Kwon — About the Lives We Live",
         "place": "Roundcube Gallery · 529 W 20th St, second floor",
         "note": "Closing reception from 3–7 PM; final day.",
-        "url": "https://www.artrabbit.com/events/jina-kwon-about-the-lives-we-live-between-the-seen-and-the-felt"
+        "url": "https://www.artrabbit.com/events/jina-kwon-about-the-lives-we-live-between-the-seen-and-the-felt",
+        "point": [
+          40.746416,
+          -74.006801
+        ]
       }
     ],
     "gf": false,
-    "pushedAt": "2026-12-18T21:37:55-05:00"
+    "pushedAt": "2026-12-18T21:37:55-05:00",
+    "point": [
+      40.744741,
+      -74.00464
+    ]
   },
   {
     "id": 101,
@@ -138,7 +174,11 @@
     "source": "https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th",
     "sourceName": "Astoria Live",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      40.772877,
+      -73.916119
+    ]
   },
   {
     "id": 103,
@@ -160,7 +200,11 @@
     "source": "https://movingimage.org/event/the-muppet-christmas-carol-the-uncut-version/2026-12-20/",
     "sourceName": "Museum of the Moving Image",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      40.7563,
+      -73.9239
+    ]
   },
   {
     "id": 104,
@@ -181,7 +225,11 @@
     "source": "https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th",
     "sourceName": "Astoria Live",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      40.774855,
+      -73.908784
+    ]
   },
   {
     "id": 105,
@@ -202,7 +250,11 @@
     "source": "https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th",
     "sourceName": "Astoria Live",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      40.7787,
+      -73.9018
+    ]
   },
   {
     "id": 106,
@@ -224,7 +276,11 @@
     "source": "https://movingimage.org/event/the-nightmare-before-christmas-3d-2026/",
     "sourceName": "Museum of the Moving Image",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      40.7563,
+      -73.9239
+    ]
   },
   {
     "id": 201,
@@ -245,7 +301,11 @@
     "source": "https://sullivancatskills.com/event/doomers-raja-feather-kelly-the-feath3r-theory/",
     "sourceName": "Sullivan Catskills",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      41.9009,
+      -74.828
+    ]
   },
   {
     "id": 202,
@@ -267,7 +327,11 @@
     "source": "https://sullivancatskills.com/event/peace-love-lights/2026-12-19/",
     "sourceName": "Sullivan Catskills",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      41.6806,
+      -74.881
+    ]
   },
   {
     "id": 203,
@@ -288,7 +352,11 @@
     "source": "https://sullivancatskills.com/event/mosaic-ornament-making-with-catskills-craft-club-21/",
     "sourceName": "Sullivan Catskills",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      41.670244,
+      -74.78847
+    ]
   },
   {
     "id": 204,
@@ -310,7 +378,11 @@
     "source": "https://sullivancatskills.com/event/mamakating-holiday-toy-train-show/2026-12-19/",
     "sourceName": "Sullivan Catskills",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      41.567398,
+      -74.497578
+    ]
   },
   {
     "id": 205,
@@ -331,6 +403,10 @@
     "source": "https://sullivancatskills.com/event/holiday-market-pop-ups/2026-12-19/",
     "sourceName": "Sullivan Catskills",
     "checked": "2026-12-15",
-    "gf": false
+    "gf": false,
+    "point": [
+      41.6806,
+      -74.881
+    ]
   }
 ]

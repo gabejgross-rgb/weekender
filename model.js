@@ -33,3 +33,17 @@ function togglePick(ids,id,limit=Infinity) {
   return ids.length<limit?[...ids,id]:ids
 }
 if(typeof module!=='undefined')module.exports={collection,togglePick}
+
+function nearbyFood(places,point,radius,query=''){
+  if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return []
+  const [lat,lon]=point
+  const rad=Math.PI/180
+  return places.filter(p=>[p.name,p.address].join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+    .map(p=>{
+      const [a,b]=p.point
+      const h=Math.sin((a-lat)*rad/2)**2+
+        Math.cos(lat*rad)*Math.cos(a*rad)*Math.sin((b-lon)*rad/2)**2
+      return {...p,miles:7918*Math.asin(Math.sqrt(h))}
+    }).filter(p=>p.miles<=radius).sort((a,b)=>a.miles-b.miles)
+}
+if(typeof module!=='undefined')module.exports.nearbyFood=nearbyFood
