@@ -69,12 +69,12 @@
     ],
     "time": "5–9 PM",
     "price": null,
-    "priceNote": "Pay what you wish for NY State residents; programming included with museum admission. Drinks and food extra.",
+    "priceNote": "Pay what you wish for New York State residents (minimum $0.01 per ticket); music and exhibitions are included. Advance museum tickets are optional. Bring proof of NY residency or purchase online with a NY billing address. Drinks and food extra.",
     "travel": null,
     "indoor": true,
     "art": "culture",
     "symbol": "Art after dark",
-    "reason": "A date night with live music, late gallery hours, two-for-one drink specials and seasonal displays, including the Christmas tree and Hanukkah lamp. Bring proof of NY residency for pay-what-you-wish admission.",
+    "reason": "An evening of live music, late gallery access, two-for-one drink specials at participating cafés, and seasonal artwork.",
     "source": "https://www.metmuseum.org/hubs/date-night-at-the-met",
     "sourceName": "The Metropolitan Museum of Art",
     "checked": "2026-12-18",
@@ -83,6 +83,30 @@
     "point": [
       40.7794,
       -73.9631
+    ],
+    "details": [
+      "LIVE MUSIC · Great Hall Balcony: usual sets 6–7 PM and 7:20–8:20 PM. The Met has booked the December 19 musicians directly; performer and exact set times for this date are not confirmed.",
+      "ART HIGHLIGHTS · Krasner and Pollock: Past Continuous (Gallery 899); Christmas Tree and Neapolitan Baroque Crèche (Gallery 305); Eastern European silver Hanukkah menorah (Gallery 555); Temple of Dendur.",
+      "SUGGESTED EVENING · 5:30 PM: arrive and explore holiday displays. 6 PM: drinks and music on the balcony. 7 PM: Krasner and Pollock. 8 PM: Temple of Dendur and a gallery stroll. 9 PM: dinner on the Upper East Side."
+    ],
+    "notes": "Great Hall Balcony Cafe, Petrie Court Cafe and American Wing Cafe offer seasonal refreshments; check menus, hours and dietary requirements. No separate tree-lighting ceremony is scheduled. Confirm music details and gallery access on arrival.",
+    "links": [
+      {
+        "label": "ETHEL & Friends — music schedule",
+        "url": "https://ethelcentral.org/metresidency/"
+      },
+      {
+        "label": "Holiday displays and programming",
+        "url": "https://www.metmuseum.org/press-releases/holidays-2026"
+      },
+      {
+        "label": "Christmas Tree and Crèche",
+        "url": "https://www.metmuseum.org/exhibitions/christmas-tree-and-neapolitan-baroque-creche-2026"
+      },
+      {
+        "label": "Admission and museum tickets",
+        "url": "https://www.metmuseum.org/plan-your-visit"
+      }
     ]
   },
   {
