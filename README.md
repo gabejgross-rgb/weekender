@@ -13,3 +13,7 @@ Keep the whole public plan. Preserve details, notes and priceNote as plain text 
 ## Nearby food
 
 For each push, include point as [latitude, longitude] for the venue and every itinerary stop when verified. Never substitute a home base or city center. Refresh dining.json from the linked Want to go list when covering new areas. Include only dining businesses within one mile of a NYC venue or five miles of an upstate venue. Review mixed-list entries and keep only business name, address and point. Never publish personal notes, opaque IDs, account data or the complete list. Update the snapshot date in app.js after a refresh. Distances are approximate great-circle miles. A missing point or empty radius produces no suggestions. Manual CSV imports remain separate.
+
+## Archive and expiration
+
+Went stores a snapshot in browser local storage under radar-went-v1. Clearing that storage deletes the archive. Never reuse IDs, even after cleanup. Generate new numeric IDs with Date.now() plus a distinct offset per item. The site drops dated listings two calendar days after the last occurrence in New York. Undated ideas remain. The daily GitHub workflow removes expired entries from events.json at 05:17 UTC. Git retains prior revisions.

@@ -1,6 +1,6 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
-const events=require('./events.json')
+const events=require('./sample-data.cjs')
 const {collection,togglePick}=require('./model')
 const f={location:'Astoria',tab:'pushed',top:[],saved:[],cost:'',travel:'',query:'',sort:'recent',today:'2026-12-19'}
 const list=options=>collection(events,{...f,...options})

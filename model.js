@@ -1,6 +1,6 @@
 function collection(items, f) {
   const number = (e,key) => e[key] ?? Infinity
-  const stamp = e => Date.parse(e.pushedAt || e.checked)
+  const stamp = e => Date.parse(e.archivedAt || e.pushedAt || e.checked)
   const sort = {
     name:(a,b)=>a.title.localeCompare(b.title),
     price:(a,b)=>number(a,'price')-number(b,'price'),
@@ -56,3 +56,13 @@ function weekendStart(today){
   return day.toISOString().slice(0,10)
 }
 if(typeof module!=='undefined')module.exports.weekendStart=weekendStart
+
+function nyDay(now=new Date()){
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(now)
+}
+function expired(event,day){
+  if(!event.dates.length)return false
+  const last=[...event.dates].sort().at(-1)
+  return Date.parse(day)-Date.parse(last)>=2*86400000
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{expired,nyDay})

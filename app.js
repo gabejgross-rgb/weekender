@@ -6,9 +6,50 @@ state.saved=Array.isArray(state.saved)?state.saved:[]
 state.votes ||= {}
 state.top ||= {}
 const base=()=>$('#location').value
-const local=()=>events.filter(e=>e.location===base())
+let inventory=[], archive=[]
+const archiveKey='radar-went-v1'
+function readArchive(){
+  const rows=JSON.parse(localStorage.getItem(archiveKey)||'[]')
+  if(!Array.isArray(rows))throw Error('Invalid archive')
+  return rows
+}
+function refreshInventory(){
+  today=nyDay()
+  try{archive=readArchive()}catch{$('#message').textContent='Archive storage unavailable in this browser.'}
+  events=inventory.filter(e=>!expired(e,today)&&!archive.some(a=>a.id===e.id))
+  const available=new Set(events.map(e=>e.id))
+  state.saved=state.saved.filter(id=>available.has(id))
+  for(const location of ['Astoria','Glen Spey']){
+    const ids=state.top[location]
+    state.top[location]=Array.isArray(ids)?[...new Set(ids)].filter(id=>events.some(e=>e.id===id&&e.location===location)).slice(0,5):[]
+  }
+  for(const key of Object.keys(state.votes))if(!available.has(parseInt(key,10)))delete state.votes[key]
+}
+function markWent(id,undo){
+  const entry=visible().find(e=>e.id===id)
+  if(!entry)return
+  const restore=inventory.some(e=>e.id===id&&!expired(e,nyDay()))
+  if(undo&&!restore&&!confirm('Delete this archived copy? The original listing is no longer available.'))return
+  try{
+    const next=readArchive().filter(e=>e.id!==id)
+    if(!undo)next.unshift({...entry,archivedAt:new Date().toISOString()})
+    localStorage.setItem(archiveKey,JSON.stringify(next))
+  }catch{
+    $('dialog').close()
+    $('#message').textContent='Could not update the archive. Check browser storage and try again.'
+    return
+  }
+  $('dialog').close()
+  refreshInventory()
+  persist()
+  updateFilters()
+  render()
+  $('#message').textContent=undo?(restore?'Returned to All ideas.':'Removed from Archive.'):'Saved to Archive on this device.'
+}
+const visible=()=>tab==='archive'?archive:events
+const local=()=>visible().filter(e=>e.location===base())
 const pickedIds=()=>state.top[base()] ||= []
-const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())
+let today=nyDay()
 const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 const price=e=>e.price===0?'Free':e.price==null?'See pricing':'$'+e.price
 const link=(url,label)=>/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:''
@@ -20,9 +61,14 @@ function persist(){
   catch{$('#message').textContent='Browser storage is unavailable. Changes last until you reload.'}
 }
 function controls(e){
+  if(e.archivedAt){
+    const current=inventory.some(item=>item.id===e.id&&!expired(item,today))
+    return `<div class="actions"><small>Went · Archived ${date(nyDay(new Date(e.archivedAt)))}</small><button data-undo="${e.id}">${current?'Undo Went':'Delete from archive'}</button></div>`
+  }
   const picked=pickedIds().includes(e.id), saved=state.saved.includes(e.id)
   return `<div class="actions">
     <button data-top="${e.id}" aria-pressed="${picked}">${picked?'★ In Top 5':'☆ Add to Top 5'}</button>
+    <button data-went="${e.id}">Went</button>
     <button data-save="${e.id}" aria-pressed="${saved}">${saved?'✓ Saved':'Save'}</button>
     ${saved||picked?`<button data-near="${e.id}">Nearby food</button>`:''}
     ${saved?['Gabe','Hala'].map(p=>`<button data-vote="${e.id+p}" aria-pressed="${!!state.votes[e.id+p]}">${p} ♥</button>`).join(''):''}
@@ -55,28 +101,31 @@ function render(){
   const f={location:base(),tab,today,saved:state.saved,top:pickedIds()}
   for(const key of ['query','kind','when','cost','travel','sort'])f[key]=$('#'+key).value
   for(const key of ['indoor','verified'])f[key]=$('#'+key).checked
-  const results=collection(events,f)
-  const pushed=local().filter(e=>e.pushedAt).length
+  const results=collection(visible(),f)
+  const pushed=events.filter(e=>e.location===base()&&e.pushedAt).length
   $('#summary').textContent=pushed+' from chats   ·   '+pickedIds().length+' of 5 picked'
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab)
   const n=[f.cost,f.travel,f.indoor,f.verified].filter(Boolean).length
   $('#filters').textContent='Filters'+(n?' ('+n+')':'')
   $('#count').textContent=results.length+' idea'+(results.length===1?'':'s')+(tab==='top'?' · Selected on this device':'')
-  const empty=tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try clearing your filters or choosing another collection.'
+  const empty=tab==='archive'&&!local().length?'Mark an idea Went to keep its details here on this device.':tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':tab==='pushed'&&!pushed?'No chat pushes here yet. Open All ideas to browse existing listings.':'No matches. Try clearing your filters or choosing another collection.'
   $('#cards').innerHTML=results.map(card).join('')||`<p class="empty">${empty}</p>`
 }
 function changeBase(){
   const city=base()==='Astoria'
   $('#area').textContent=city?'New York City':'Glen Spey'
   $('#view').innerHTML=landscape(city)
-  const options=(items,fmt)=>[...new Set(items)].sort().map(v=>`<option value="${esc(v)}">${esc(fmt(v))}</option>`).join('')
-  $('#kind').innerHTML='<option value="">All categories</option>'+options(local().map(e=>e.category),x=>x)
-  $('#when').innerHTML='<option value="">All dates</option><option value="upcoming">Upcoming</option><option value="past">Past</option>'+options(local().flatMap(e=>e.dates),date)
-  $('#tools').reset()
+  updateFilters()
   $('#food-status').textContent=''
   showFood()
   if($('#weather').open)loadWeather()
   render()
+}
+function updateFilters(){
+  const options=(items,fmt)=>[...new Set(items)].sort().map(v=>`<option value="${esc(v)}">${esc(fmt(v))}</option>`).join('')
+  $('#kind').innerHTML='<option value="">All categories</option>'+options(local().map(e=>e.category),x=>x)
+  $('#when').innerHTML='<option value="">All dates</option><option value="upcoming">Upcoming</option><option value="past">Past</option>'+options(local().flatMap(e=>e.dates),date)
+  $('#tools').reset()
 }
 $('#tools').oninput=render
 $('#tools').onsubmit=e=>e.preventDefault()
@@ -89,8 +138,9 @@ document.addEventListener('click',event=>{
   if(!b)return
   const d=b.dataset
   if(d.near)return openDining(events.find(e=>e.id===+d.near))
-  if(d.open)return detail(events.find(e=>e.id===+d.open))
-  if(d.tab){tab=d.tab;$('#tools').reset();render();return}
+  if(d.went||d.undo)return markWent(Number(d.went||d.undo),!!d.undo)
+  if(d.open)return detail(visible().find(e=>e.id===+d.open))
+  if(d.tab){tab=d.tab;$('#message').textContent='';updateFilters();render();return}
   if(d.top){
     const next=togglePick(pickedIds(),+d.top,5)
     if(next===pickedIds())return alert('Your Top 5 is full here. Remove one before adding another.')
@@ -102,14 +152,18 @@ document.addEventListener('click',event=>{
   if($('dialog').open)detail(active)
 })
 async function start(){
-  const response=await fetch('events.json',{cache:'no-cache'})
-  if(!response.ok)throw Error('Inventory unavailable')
-  events=await response.json()
-  if(state.location==='Glen Spey')$('#location').value=state.location
-  for(const location of ['Astoria','Glen Spey']){
-    const ids=state.top[location]
-    state.top[location]=Array.isArray(ids)?[...new Set(ids)].filter(id=>events.some(e=>e.id===id&&e.location===location)).slice(0,5):[]
+  try{
+    const response=await fetch('events.json',{cache:'no-cache'})
+    if(!response.ok)throw Error()
+    inventory=await response.json()
+    refreshInventory()
+    if(state.location==='Glen Spey')$('#location').value=state.location
+    persist()
+  }catch{
+    try{archive=readArchive()}catch{}
+    $('#message').textContent='Live listings unavailable. Your local archive is still accessible.'
   }
+  if(state.location==='Glen Spey')$('#location').value=state.location
   $('#weekend-date').value=weekendStart(today)
   changeBase()
 }
@@ -162,3 +216,17 @@ async function openDining(e){
     update()
   }catch{output.textContent='Could not load saved dining spots. Reopen Nearby food to retry.'}
 }
+
+function checkDay(){
+  if(today===nyDay())return
+  refreshInventory()
+  if(inventory.length)persist()
+  updateFilters()
+  render()
+}
+setInterval(checkDay,30000)
+window.addEventListener('pageshow',checkDay)
+document.addEventListener('visibilitychange',checkDay)
+window.addEventListener('storage',e=>{
+  if(e.key===archiveKey){refreshInventory();updateFilters();render()}
+})

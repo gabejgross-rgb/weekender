@@ -1,0 +1,7 @@
+const fs=require('node:fs')
+const {expired,nyDay}=require('./model')
+const day=nyDay()
+const rows=require('./events.json')
+const keep=rows.filter(e=>!expired(e,day))
+console.log(day,rows.length-keep.length,'expired listings')
+if(keep.length!==rows.length)fs.writeFileSync('events.json',JSON.stringify(keep,null,2)+'\n')
