@@ -152,13 +152,19 @@ function nextRefresh(items,clock){
 function voterNames(state,proposal){
   const clean=value=>typeof value==='string'?value.trim():''
   const current=[0,1].map(i=>clean(state.voterNames?.[i])||clean(state.voteSlots?.[i]))
+  const third=clean(state.voterNames?.[2])
+  if(third)current.push(third)
   if(proposal===undefined)return current
   const names=proposal.split(',').map(clean)
-  if(names.length!==2||names.some(name=>!name||name.length>24||/[\r\n]/.test(name)))return null
-  const [first,second]=names.map(name=>name.toLowerCase())
-  if(first===second)return null
-  // A browser with only the second person's old votes may have assigned them slot 1.
-  if(current[0].toLowerCase()===second||current[1].toLowerCase()===first)names.reverse()
+  // Opening an older two-name setup link must not disable an existing third voter.
+  if(names.length===2&&third)names.push(third)
+  if(names.length<2||names.length>3||names.some(name=>!name||name.length>24||/[\r\n]/.test(name)))return null
+  if(new Set(names.map(name=>name.toLowerCase())).size!==names.length)return null
+  // Keep recognized voters in their existing slots even if a link lists them in another order.
+  current.forEach((name,i)=>{
+    const match=names.findIndex(candidate=>candidate.toLowerCase()===name.toLowerCase())
+    if(match!==-1&&match!==i)[names[i],names[match]]=[names[match],names[i]]
+  })
   return names
 }
 
