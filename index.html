@@ -19,19 +19,24 @@
 </div></header>
 <main class="wrap">
 <section class="hero"><div id="view" aria-hidden="true"></div><div class="heroText"><div class="kicker" id="area"></div><h1>On the radar</h1><p id="summary"></p></div></section>
-<nav aria-label="Collection"><button data-tab="pushed">From chats</button><button data-tab="top">★ Top 5</button><button data-tab="all">All ideas</button><button data-tab="archive">Archive</button></nav>
+<nav aria-label="Collection">
+<button data-tab="weekend" aria-pressed="true">This weekend</button><button data-tab="pushed">From chats</button><button data-tab="all">All ideas</button><button data-tab="top">★ Top 5</button><button data-tab="archive">Archive</button>
+</nav>
 <button id="shareTop" hidden>Share my Top 5 ↗</button>
 <form id="tools">
 <select id="when" aria-label="Dates"></select>
 <select id="sort" aria-label="Sort by"><option value="date" selected>Event date</option><option value="recent">Newest first</option><option value="price">Lowest price</option><option value="travel">Travel time</option><option value="name">Name A–Z</option></select>
 </form>
-<div class="line status"><span id="count" role="status"></span></div>
+<div class="line status"><span id="count" role="status" tabindex="-1">Loading listings…</span><button id="retry-listings" hidden>Retry listings</button></div>
+<p id="feed-status" class="notice" role="status" hidden></p>
+<p id="filter-notice" class="notice" role="status" hidden></p>
 <div id="cards"></div>
+<div id="coverage"></div>
 <p id="message" role="alert"></p>
 <footer>Archive, Top 5 and votes stay in this browser. Mark Went to keep an idea before it expires two days after its last date.</footer>
 <details id="weather"><summary>Weather · Right now and this weekend</summary><label>Forecast starting <input id="weekend-date" type="date"></label><div id="weather-panel" aria-live="polite"></div></details>
 <details id="places"><summary>Saved restaurants</summary><button id="gf">My GF options</button></details>
 </main>
-<dialog><div class="line bar"><strong>Idea details</strong><button id="close" aria-label="Close details">×</button></div><div id="detail"></div></dialog>
+<dialog><div class="line bar"><strong>Idea details</strong><button id="close" autofocus aria-label="Close details">×</button></div><div id="detail"></div></dialog>
 <script src="model.js"></script><script src="scene.js"></script><script src="display.js"></script><script src="app.js"></script><script src="enhancements.js"></script>
 </html>

@@ -87,12 +87,15 @@ test('New York weekend handles Friday overlap, DST gaps and repeated hours, and 
   assert.deepEqual(ids(list([spring],'2026-03-08T07:30Z')) ,[])
   const fall=idea(14,[{id:'14-a',date:'2026-11-01',start:'2026-11-01T01:40-04:00',
     end:'2026-11-01T01:20-05:00',entry:'drop-in',status:'scheduled'}])
-  assert.deepEqual(ids(list([fall],'2026-11-01T06:00Z')),[14])
+  const repeatedHour=list([fall],'2026-11-01T06:00Z')
+  assert.deepEqual(ids(repeatedHour),[14])
+  assert.match(cardTiming(repeatedHour[0]),/1:40 AM EDT–1:20 AM EST/)
   assert.deepEqual(ids(list([fall],'2026-11-01T06:20Z')),[])
   const overnight=idea(15,[{id:'15-a',date:sunday,start:'2026-12-20T23:00-05:00',
     end:'2026-12-21T02:00-05:00',entry:'drop-in',status:'scheduled'}])
-  assert.deepEqual(ids(list([overnight],'2026-12-21T04:59Z')),[15])
-  assert.deepEqual(ids(list([overnight],'2026-12-21T05:00Z')),[])
+  const nextSaturday=idea(16,[session('16-a','2026-12-26','12:00','14:00')])
+  assert.deepEqual(ids(list([nextSaturday,overnight],'2026-12-21T04:59Z')),[15])
+  assert.deepEqual(ids(list([nextSaturday,overnight],'2026-12-21T05:00Z')),[16])
   assert.deepEqual(ids(list([overnight],'2026-12-21T05:00Z',{when:'upcoming'})),[15])
   assert.equal(nyDay(new Date('2026-12-21T04:59:59Z')),sunday)
   assert.equal(nyDay(new Date('2026-12-21T05:00:00Z')),'2026-12-21')
@@ -138,4 +141,37 @@ test('a later session on the same date replaces an unavailable one, even in reve
   assert.deepEqual(ids(matches),[32])
   assert.equal(matches[0].session.id,'late')
   assert.match(cardTiming(matches[0]),/5 PM–6 PM/)
+})
+
+test('choosing Friday in This weekend keeps the evening gate, while Archive can filter past dates',()=>{
+  const friday='2026-12-18'
+  const early=idea(21,[session('21-a',friday,'16:00','18:00')])
+  const ongoing=idea(22,[session('22-a',friday,'16:00','18:00','drop-in')])
+  assert.deepEqual(ids(list([early,ongoing],'2026-12-18T20:00Z',{when:friday})),[22])
+  assert.deepEqual(ids(list([early,ongoing],'2026-12-18T20:00Z',{when:friday,tab:'all'})),[21,22])
+  assert.deepEqual(ids(list([early,ongoing,met],'2026-12-20T20:00Z',{when:friday,tab:'archive'})),[21,22])
+})
+
+test('weekend day choices roll forward at New York midnight, even with a saved Saturday',()=>{
+  const {weekendDays}=require('./model')
+  assert.deepEqual(weekendDays(saturday),[saturday,sunday])
+  assert.deepEqual(weekendDays(sunday),[sunday])
+  assert.deepEqual(weekendDays('2026-12-21'),['2026-12-25','2026-12-26','2026-12-27'])
+})
+
+test('an invalid refresh cannot replace the saved plan',()=>{
+  const {validInventory}=require('./model')
+  const valid={...jam,category:'Music',place:'Venue',reason:'A jam.',sourceName:'Venue',
+    source:'https://example.com/',checked:saturday}
+  assert.equal(validInventory([valid]),true)
+  const {occurrences,...legacy}=valid
+  assert.equal(validInventory([legacy]),true)
+  assert.equal(validInventory([{...legacy,dates:[]}]),true)
+  assert.equal(validInventory([valid,valid]),false)
+  for(const changes of [
+    {location:'Wrong base'},{dates:['2026-02-30']},{title:''},{itinerary:[null]},
+    {links:{}},{notes:{}},{reason:42},
+    {occurrences:[{...occurrences[0],start:'bad'}]},
+    {occurrences:[{...occurrences[0],end:'2026-12-20T17:00-05:00'}]}
+  ])assert.equal(validInventory([{...valid,...changes}]),false)
 })

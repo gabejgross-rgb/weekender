@@ -32,12 +32,20 @@ function validOccurrenceTime(value){
   return !!match&&Number.isFinite(instant)&&
     localTimestamp(instant)===match[1]+':'+(match[2]||'00')
 }
-function dateWindow(when,today,fridayHour){
+function weekendDays(today){
+  const saturday=weekendStart(today)
+  return [addDays(saturday,-1),saturday,addDays(saturday,1)].filter(day=>day>=today)
+}
+function dateWindow(when,today,fridayHour,tab){
   if(when==='upcoming')return {from:-Infinity,until:Infinity,first:today,last:'9999-12-31'}
+  const saturday=weekendStart(today)
+  const friday=addDays(saturday,-1)
+  const sunday=addDays(saturday,1)
   const weekend=when==='weekend'
-  const first=weekend?addDays(weekendStart(today),-1):when
-  const last=weekend?addDays(first,2):first
-  return {first,last,from:nyBoundary(first,weekend?fridayHour:0),until:nyBoundary(addDays(last,1))}
+  const first=weekend?friday:when
+  const last=weekend?sunday:when
+  const hour=first===friday&&(weekend||tab==='weekend')?fridayHour:0
+  return {first,last,from:nyBoundary(first,hour),until:nyBoundary(addDays(last,1))}
 }
 function sessions(event,now,today){
   const known=event.occurrences||[]
@@ -75,7 +83,8 @@ function overlaps(o,window,now){
 function collection(items,f) {
   const now=+(f.now??new Date())
   const today=nyDay(new Date(now))
-  const window=f.when&&f.when!=='past'?dateWindow(f.when,today,f.fridayHour??fridayStartHour):null
+  const window=f.tab!=='archive'&&f.when&&f.when!=='past'?
+    dateWindow(f.when,today,f.fridayHour??fridayStartHour,f.tab):null
   const number=(e,key)=>e[key]??Infinity
   const stamp=e=>Date.parse(e.archivedAt||e.pushedAt||e.checked)
   const sort={
@@ -99,9 +108,10 @@ function collection(items,f) {
   for(const event of matches){
     const rows=sessions(event,now,today)
     let session
-    if(window)session=rows.find(o=>usable(o)&&overlaps(o,window,now))
-    else if(f.when==='past')session=rows.findLast(o=>o.availability==='past'||
-      ['finished','started','entry-unknown','end-unknown'].includes(o.availability))
+    if(f.tab==='archive'&&f.when)session=rows.find(o=>o.date===f.when)
+    else if(window)session=rows.find(o=>usable(o)&&overlaps(o,window,now))
+    else if(f.when==='past')session=rows.findLast(o=>
+      ['past','finished','started','entry-unknown','end-unknown'].includes(o.availability))
     else session=rows.find(usable)||rows.at(-1)
     if(!f.when||session)results.push({...event,session})
   }
@@ -125,7 +135,7 @@ function togglePick(ids,id,limit=Infinity) {
   if(ids.includes(id))return ids.filter(n=>n!==id)
   return ids.length<limit?[...ids,id]:ids
 }
-if(typeof module!=='undefined')module.exports={collection,togglePick,nextRefresh,validOccurrenceTime,nyZone}
+if(typeof module!=='undefined')module.exports={collection,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
 
 function nearbyFood(places,point,radius,query=''){
   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return []
@@ -164,3 +174,71 @@ function shareExpired(e,day){
   return e.dates.length>0 && Date.parse(day)-Date.parse([...e.dates].sort().at(-1))>30*86400000
 }
 if(typeof module!=='undefined')module.exports.shareExpired=shareExpired
+
+// Use the same checks before publishing a dataset and before replacing the browser's cached copy.
+function check(ok,message){
+  if(!ok)throw new Error(message)
+}
+function validateOccurrences(event,usedIds=new Set()){
+  if(event.occurrences===undefined)return
+  check(Array.isArray(event.occurrences)&&event.occurrences.length,'Invalid occurrences on '+event.id)
+  for(const o of event.occurrences){
+    check(typeof o.id==='string'&&o.id.trim()&&!usedIds.has(o.id),'Duplicate or invalid occurrence ID on '+event.id)
+    usedIds.add(o.id)
+    check(event.dates.includes(o.date),'Occurrence date missing from dates on '+o.id)
+    check(['timed','drop-in','unknown'].includes(o.entry),'Invalid entry on '+o.id)
+    check(['scheduled','cancelled','sold-out'].includes(o.status),'Invalid status on '+o.id)
+    if(o.start!=null){
+      check(validOccurrenceTime(o.start),'Invalid New York start on '+o.id)
+      check(nyDay(new Date(o.start))===o.date,'Start date mismatch on '+o.id)
+    }
+    if(o.end!=null){
+      check(validOccurrenceTime(o.end)&&Date.parse(o.end)>Date.parse(o.start),'Invalid end on '+o.id)
+    }
+  }
+}
+
+function validateInventory(items){
+  check(Array.isArray(items),'Expected a list of events')
+  const ids=new Set()
+  const occurrenceIds=new Set()
+  for(const e of items){
+    check(Number.isSafeInteger(e.id)&&!ids.has(e.id),'Duplicate or invalid ID '+e.id)
+    ids.add(e.id)
+    check(['Astoria','Glen Spey'].includes(e.location),'Invalid location on '+e.id)
+    for(const field of ['title','category','place','reason','sourceName','checked']){
+      check(typeof e[field]==='string'&&e[field].trim(),field+' missing on '+e.id)
+    }
+    check(Array.isArray(e.dates),'Invalid dates on '+e.id)
+    for(const day of [...e.dates,e.checked]){
+      check(typeof day==='string'&&new Date(day).toISOString().slice(0,10)===day,'Invalid date on '+e.id)
+    }
+    for(const field of ['notes','priceNote','details']){
+      const value=e[field]
+      check(value==null||typeof value==='string'||Array.isArray(value)&&value.every(line=>typeof line==='string'),
+        'Invalid '+field+' on '+e.id)
+    }
+    if(e.pushedAt)check(Number.isFinite(Date.parse(e.pushedAt)),'Invalid push time on '+e.id)
+    check(new URL(e.source).protocol==='https:','Invalid source on '+e.id)
+    if(e.itinerary!=null){
+      check(Array.isArray(e.itinerary)&&e.itinerary.every(stop=>stop?.title&&stop.place&&
+        (!stop.url||new URL(stop.url).protocol==='https:')),'Invalid itinerary on '+e.id)
+    }
+    if(e.links!=null){
+      check(Array.isArray(e.links)&&e.links.every(link=>link?.label&&new URL(link.url).protocol==='https:'),
+        'Invalid links on '+e.id)
+    }
+    validateOccurrences(e,occurrenceIds)
+  }
+  return occurrenceIds
+}
+
+function validInventory(items){
+  try{
+    validateInventory(items)
+    return true
+  }catch{
+    return false
+  }
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{validateInventory,validInventory,validateOccurrences})
