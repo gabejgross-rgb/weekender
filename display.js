@@ -1,7 +1,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 const price=e=>e.price===0?'Free':e.price==null?'Price unknown':'$'+e.price
-const link=(url,label)=>/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:''
+const link=(url,label,suffix=' ↗')=>/^https:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label+suffix)}</a>`:''
 const map=p=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p),'Map')
 const textBlock=s=>s?`<p class="notes">${esc(Array.isArray(s)?s.join('\n'):s)}</p>`:''
 const timing=e=>[e.dates.map(date).join(' / ')||'Anytime',e.time].filter(Boolean).join(' · ')
@@ -26,15 +26,15 @@ const availabilityLabel={
   'sold-out':'Sold out'
 }
 const {nyDay:sessionDate,regions:displayRegions}=typeof module!=='undefined'?require('./model'):{nyDay,regions}
-function sessionRange(day,start,end){
+function sessionRange(day,start,end,withZone=false){
   if(!Number.isFinite(start))return ''
   const begin=sessionTime(start)
-  if(!Number.isFinite(end))return begin.time
+  if(!Number.isFinite(end))return begin.time+(withZone?' '+begin.zone:'')
   const finish=sessionTime(end)
   const endDay=sessionDate(end)
   const showZone=begin.zone!==finish.zone
   return (showZone?begin.time+' '+begin.zone:begin.time)+'–'+
-    (day===endDay?'':date(endDay)+' ')+(showZone?finish.time+' '+finish.zone:finish.time)
+    (day===endDay?'':date(endDay)+' ')+finish.time+(showZone||withZone?' '+finish.zone:'')
 }
 function cardTiming(e){
   const o=e.session
@@ -77,12 +77,36 @@ function cardCopy(e){
   return `${reason?`<p class="reason">${esc(reason)}</p>`:''}
     ${caveat?`<p class="caveat">${esc(caveat)}</p>`:''}`
 }
-function eventDetails(e,actions=""){
+const calendar=typeof module!=='undefined'?require('./calendar'):calendarDrafts
+function calendarMenu(e,now){
+  const options=calendar.options(e,now)
+  if(!options.length)return ''
+  const choices=options.map((o,i)=>{
+    const d=calendar.draft(e,o,now)
+    const range=sessionRange(o.date,o.start,o.end,true)
+    const label=esc([o.date&&date(o.date),range,availabilityLabel[o.availability]].filter(Boolean).join(' · '))
+    const links=`
+      ${d.note?`<small>${esc(d.note)}</small>`:''}
+      <div class="calendar-links">
+        ${link(d.google,'Google Calendar','')}
+        ${link(d.outlook,'Outlook.com','')}
+        ${link(d.office,'Microsoft 365','')}
+        ${d.ics?`<a href="${esc(d.ics)}" download="weekend-radar-${e.id}-${o.date}.ics">Apple / .ics ↓</a>`:''}
+      </div>`
+    if(options.length===1)return `<div class="calendar-choice"><strong>${label}</strong>${links}</div>`
+    return `<details class="calendar-choice" name="showtime-${e.id}" ${i===0?'open':''}>
+      <summary>${label}</summary>${links}</details>`
+  }).join('')
+  return `<details class="calendar"><summary>Add to calendar</summary>
+    <p>Edit the time and details, then add guests in Google Calendar or Outlook before saving.</p>
+    ${choices}</details>`
+}
+function eventDetails(e,actions="",now=new Date()){
   const mapSuffix=displayRegions[e.location]?.mapSuffix||''
   const venueMap=venue=>map(venue.mapPlace||venue.place+mapSuffix)
   return `<div class="kicker">${esc(e.category)} · ${esc(price(e))}</div>
   <h2>${esc(e.title)}</h2><strong>${occurrenceDetails(e)}</strong><p>${esc(e.place)} · ${venueMap(e)}</p>
-  ${actions}${textBlock(e.reason)}${textBlock(e.details)}${textBlock(e.priceNote)}${textBlock(e.notes)}
+  ${actions}${calendarMenu(e,now)}${textBlock(e.reason)}${textBlock(e.details)}${textBlock(e.priceNote)}${textBlock(e.notes)}
   <p>${[e.travel!=null?e.travel+' min estimated travel':'',e.indoor==null?'':e.indoor?'Indoors':'Outdoors',e.gf?'GF options · confirm with venue':''].filter(Boolean).map(esc).join(' · ')}</p>
   ${e.itinerary?.length?`<h3>Itinerary · ${e.itinerary.length} stops</h3><ol>${e.itinerary.map(s=>`<li><div class="kicker">${esc(s.time)}</div><strong>${esc(s.title)}</strong><div>${esc(s.place)}</div>${textBlock(s.note)}${link(s.url,'Stop details')} ${venueMap(s)}</li>`).join('')}</ol>`:''}
   <p>${link(e.source,e.sourceName)} ${(e.links||[]).map(l=>link(l.url,l.label)).join(' ')}</p>

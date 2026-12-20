@@ -1,4 +1,4 @@
-const {nyDay,shareExpired,regions}=require('../../model')
+const {nyDay,nyBoundary,shareExpired,regions}=require('../../model')
 const {eventDetails,esc,timing}=require('../../display')
 const {poster}=require('../../scene')
 const records=[...require('../../events.json'),...require('../../retained.json')]
@@ -6,7 +6,7 @@ const site='https://weekend-radar-gross.netlify.app'
 const headers={'Cache-Control':'no-store','Content-Type':'text/html; charset=UTF-8','X-Robots-Tag':'noindex'}
 const redirect={statusCode:302,headers:{...headers,Location:'/'},body:''}
 
-function page(key,items,day){
+function page(key,items,day,now=new Date(nyBoundary(day))){
   if(!/^(?:event-\d{1,16}|top(?:-\d{1,16}){1,5})$/.test(key))return redirect
   const [kind,...ids]=key.split('-')
   const picks=[...new Set(ids)].map(id=>items.find(e=>String(e.id)===id))
@@ -19,7 +19,7 @@ function page(key,items,day){
   const cards=picks.map(e=>{
     const past=e.dates.length&&e.dates.every(d=>d<day)
     return `<article>${poster(e)}${past?'<p class="kicker">Past event</p>':''}
-      ${eventDetails(e)}
+      ${eventDetails(e,'',now)}
       ${single?'':`<p><a href="/.netlify/functions/shared?key=event-${e.id}">Open individual event →</a></p>`}</article>`
   }).join('')
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -41,5 +41,6 @@ function page(key,items,day){
 exports.page=page
 exports.handler=async event=>{
   const key=event.path?.match(/^\/share\/([^/]+)\/?$/)?.[1]||event.queryStringParameters?.key||''
-  return page(key,records,nyDay())
+  const now=new Date()
+  return page(key,records,nyDay(now),now)
 }
