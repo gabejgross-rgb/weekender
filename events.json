@@ -1699,5 +1699,344 @@
       38.8976,
       -77.0325
     ]
+  },
+  {
+    "id": 1797778651036,
+    "location": "DC/NoVA",
+    "title": "Walker Nature Center — woodland walk",
+    "category": "Ideas",
+    "place": "Walker Nature Center · Reston, VA",
+    "mapPlace": "11450 Glade Drive, Reston, VA",
+    "dates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Dawn to dusk",
+    "price": 0,
+    "travel": 14,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Woodland trails",
+    "reason": "Explore a peaceful one-mile trail network through a 72-acre woodland nature preserve.",
+    "notes": "Trails are open dawn to dusk year-round; check weather and trail conditions. Indoor Nature Center holiday hours are not confirmed.",
+    "source": "https://www.reston.org/DocumentCenter/View/3400/RA-Activities-Guide-September-2026-PDF",
+    "sourceName": "Reston Association activities guide",
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      38.926085,
+      -77.34192
+    ]
+  },
+  {
+    "id": 1797778651037,
+    "location": "DC/NoVA",
+    "title": "Reston Town Center skating & gondola lounges",
+    "category": "Culture",
+    "place": "Reston Town Center Ice Skating Pavilion · Reston, VA",
+    "mapPlace": "1818 Discovery Street, Reston, VA",
+    "dates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Normal skating Fri–Sat 11:30 AM–11 PM; Sun 11:30 AM–9 PM",
+    "price": 11,
+    "priceNote": "Adult admission $11; skate rentals extra. Rental and holiday rates may vary.",
+    "travel": 9,
+    "indoor": false,
+    "art": "culture",
+    "symbol": "Skating & winter views",
+    "reason": "Skate outdoors under the pavilion and enjoy the seasonal gondola lounges overlooking the rink.",
+    "notes": "Confirm Christmas Day skating hours and ice conditions at 703-709-6300. Gondola lounges are listed daily 10 AM–9 PM, first come, first served.",
+    "source": "https://www.restontowncenter.com/skating",
+    "sourceName": "Reston Town Center",
+    "links": [
+      {
+        "label": "Gondola lounge calendar",
+        "url": "https://www.restontowncenter.com/calendar-events"
+      },
+      {
+        "label": "Admission and rental information",
+        "url": "https://www.fxva.com/listing/reston-town-center-ice-skating-pavilion/1410/"
+      }
+    ],
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      38.958395,
+      -77.356949
+    ]
+  },
+  {
+    "id": 1797778651038,
+    "location": "DC/NoVA",
+    "title": "Bollywood Santa Ki Party",
+    "category": "Music",
+    "place": "IVY By The Lake · Sterling, VA",
+    "mapPlace": "46110 Lake Center Plaza, Sterling, VA",
+    "dates": [
+      "2026-12-25"
+    ],
+    "time": "10 PM–2 AM (Dec 26)",
+    "price": null,
+    "priceNote": "First 200 tickets advertised free with RSVP; availability and paid prices unverified.",
+    "travel": 14,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Bollywood & Punjabi dance",
+    "reason": "DJ Nadir spins Bollywood, Punjabi and Desi dance music at a Christmas-night party.",
+    "notes": "Strictly 18+; valid physical government-issued photo ID required. Check ticket availability.",
+    "source": "https://www.eventbrite.com/e/bollywood-santa-ki-party-ivy-by-the-lake-tickets-2006624032498",
+    "sourceName": "Organizer ticket page",
+    "occurrences": [
+      {
+        "id": "1797778651038-1",
+        "date": "2026-12-25",
+        "start": "2026-12-25T22:00:00-05:00",
+        "end": "2026-12-26T02:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      39.033401,
+      -77.404678
+    ]
+  },
+  {
+    "id": 1797778651039,
+    "location": "DC/NoVA",
+    "title": "Frying Pan Farm Park",
+    "category": "Ideas",
+    "place": "Frying Pan Farm Park · Herndon, VA",
+    "mapPlace": "2709 West Ox Road, Herndon, VA",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Normally 9 AM–5 PM",
+    "price": 0,
+    "travel": 11,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Historic working farm",
+    "reason": "Explore a historic farm interpreting rural Virginia life from the 1920s through the 1950s.",
+    "notes": "Confirm holiday hours and facility access; the special holiday lights program ended Dec 19.",
+    "source": "https://www.fairfaxcounty.gov/parks/fryingpanpark/",
+    "sourceName": "Fairfax County Park Authority",
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      38.93683,
+      -77.41103
+    ]
+  },
+  {
+    "id": 1797778651040,
+    "location": "DC/NoVA",
+    "title": "Livingston: A Life in Color",
+    "category": "Culture",
+    "place": "Arts Herndon Gallery · Herndon, VA",
+    "mapPlace": "750 Center Street, Herndon, VA",
+    "dates": [
+      "2026-12-26"
+    ],
+    "time": "Normal Saturday gallery hours 10 AM–5 PM",
+    "price": 0,
+    "travel": 0,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Local artist exhibition",
+    "reason": "Explore the colorful, expressive paintings of local artist Livingston Rodgers in the downtown Herndon gallery.",
+    "notes": "Exhibition runs through the end of December. Christmas-weekend opening is unconfirmed; call 703-295-2926 before visiting.",
+    "source": "https://www.artsherndon.org/news-and-community-involvement/livingston-a-life-in-color-open-throughout-august-gallery-hours",
+    "sourceName": "Arts Herndon exhibition",
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      38.971032,
+      -77.387598
+    ]
+  },
+  {
+    "id": 1797778651041,
+    "location": "DC/NoVA",
+    "title": "Bobbie Shore Jazz Duo",
+    "category": "Music",
+    "place": "Bourbon Boulevard · Sterling, VA",
+    "mapPlace": "21078 Dulles Town Circle, Sterling, VA",
+    "dates": [
+      "2026-12-26"
+    ],
+    "time": "6–9 PM",
+    "price": null,
+    "priceNote": "Cover charge not listed; food and drinks extra.",
+    "travel": 14,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Live vocal jazz",
+    "reason": "Enjoy the Bobbie Shore Duo's Saturday evening live jazz performance in a relaxed steakhouse setting.",
+    "notes": "December 26 appears in the venue's recurring event dates. RSVP and confirm cover charge, seating and dinner availability.",
+    "source": "https://www.bbsteaks.com/event-details/jazz-music-by-bobbie-shore-duo-every-saturday-2026-12-05-18-00",
+    "sourceName": "Bourbon Boulevard event calendar",
+    "occurrences": [
+      {
+        "id": "1797778651041-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T18:00:00-05:00",
+        "end": "2026-12-26T21:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      39.033285,
+      -77.423214
+    ]
+  },
+  {
+    "id": 1797778651042,
+    "location": "DC/NoVA",
+    "title": "Live jazz brunch with Kathy Farmer",
+    "category": "Music",
+    "place": "PassionFish · Reston, VA",
+    "mapPlace": "11960 Democracy Drive, Reston, VA",
+    "dates": [
+      "2026-12-27"
+    ],
+    "time": "Brunch 11 AM–2:30 PM; music from 11:30 AM",
+    "price": 35,
+    "priceNote": "Three courses $35 per person; $3 brunch cocktails with qualifying purchase, tax and tip extra.",
+    "travel": 8,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Jazz & seafood brunch",
+    "reason": "Jazz vocalist Kathy Farmer performs with pianist Bob Larson over a three-course seafood brunch.",
+    "notes": "Reserve a table; music begins at 11:30 AM. Ask the kitchen about gluten-free options and preparation.",
+    "source": "https://www.passionfishreston.com/menu/sunday-live-jazz-brunch/",
+    "sourceName": "PassionFish brunch menu",
+    "links": [
+      {
+        "label": "Artist's performance calendar",
+        "url": "https://www.kathyfarmerjazz.com/"
+      }
+    ],
+    "occurrences": [
+      {
+        "id": "1797778651042-1",
+        "date": "2026-12-27",
+        "start": "2026-12-27T11:00:00-05:00",
+        "end": "2026-12-27T14:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      38.958091,
+      -77.359968
+    ]
+  },
+  {
+    "id": 1797778651043,
+    "location": "DC/NoVA",
+    "title": "Starry Nights & Winter Lights",
+    "category": "Festivals",
+    "place": "Claude Moore Park · Sterling, VA",
+    "mapPlace": "21668 Heritage Farm Lane, Sterling, VA",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "5–8 PM",
+    "price": 0,
+    "travel": 16,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Holiday park lights",
+    "reason": "Walk through a free holiday light display among historic buildings in Claude Moore Park.",
+    "notes": "Registration encouraged. Use Loudoun Park Lane entrance and Heritage Farm Museum parking. About 16 minutes from downtown Herndon; slightly beyond the 15-minute radius. Check weather.",
+    "source": "https://www.loudoun.gov/WinterLights",
+    "sourceName": "Loudoun County Parks",
+    "links": [
+      {
+        "label": "Parking and event information",
+        "url": "https://www.loudoun.gov/m/NewsFlash/Home/Detail/11005"
+      }
+    ],
+    "occurrences": [
+      {
+        "id": "1797778651043-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T17:00:00-05:00",
+        "end": "2026-12-26T20:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797778651043-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T17:00:00-05:00",
+        "end": "2026-12-27T20:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-20",
+    "gf": false,
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      39.016699,
+      -77.404094
+    ]
+  },
+  {
+    "id": 1797778651044,
+    "location": "DC/NoVA",
+    "title": "Crème de la Crop — artisan ice cream & sweets",
+    "category": "Ideas",
+    "place": "Crème de la Crop · Herndon, VA",
+    "mapPlace": "273 Sunset Park Drive, Herndon, VA",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Normally Sat–Sun 11 AM–5 PM",
+    "price": null,
+    "travel": 6,
+    "indoor": null,
+    "art": "food",
+    "symbol": "Artisan gluten-free sweets",
+    "reason": "Discover handcrafted plant-based ice cream, pies and sweets from pastry chef Olivia Green, produced in a dedicated gluten-free, dairy-free, egg-free and soy-free kitchen.",
+    "notes": "Confirm holiday retail hours before visiting. Prepackaged takeaway products; no indoor seating.",
+    "source": "https://www.thecremedelacrop.com/homepage",
+    "sourceName": "Crème de la Crop",
+    "gf": true,
+    "links": [
+      {
+        "label": "Menu and online orders",
+        "url": "https://thecremedelacrop.square.site/"
+      }
+    ],
+    "checked": "2026-12-20",
+    "pushedAt": "2026-12-20T14:57:31.036Z",
+    "point": [
+      38.956485,
+      -77.374919
+    ]
   }
 ]
