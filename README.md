@@ -1,6 +1,6 @@
 # Weekend Radar
 
-Public, single-location collection for New York City (stored as Astoria) and Glen Spey. From chats shows only records with pushedAt. All ideas includes older editorial listings. Votes, restaurant imports and up to five explicit picks per location persist in the current browser. No paid search, login or API credentials. Weather is optional via the keyless Netlify weather function. Remove obsolete search secrets in Netlify settings after rollout.
+Weekend Radar shows one region at a time. Use `Astoria` for New York City, `Glen Spey` for the Upper Delaware area and `DC/NoVA` for Washington, DC and Northern Virginia. For DC/NoVA, weather and estimated travel times use Herndon, VA as the base. Include the city and state or district in venue and itinerary addresses for accurate directions. From chats shows only records with pushedAt. All ideas includes older editorial listings. Votes, restaurant imports and up to five explicit picks per location persist in the current browser. No paid search, login or API credentials. Weather is optional via the keyless Netlify weather function. Remove obsolete search secrets in Netlify settings after rollout.
 
 Run npm start (localhost port 4173), npm test and node build.cjs. Netlify publishes dist from main to https://weekend-radar-gross.netlify.app/. Historical design notes in the other documents predate this version.
 
@@ -12,7 +12,7 @@ Keep the whole public plan. Preserve details, notes and priceNote as plain text 
 
 ## Nearby food
 
-For each push, include point as [latitude, longitude] for the venue and every itinerary stop when verified. Never substitute a home base or city center. Refresh dining.json from the linked Want to go list when covering new areas. Include only dining businesses within one mile of a NYC venue or five miles of an upstate venue. Review mixed-list entries and keep only business name, address and point. Never publish personal notes, opaque IDs, account data or the complete list. Update the snapshot date in app.js after a refresh. Distances are approximate great-circle miles. A missing point or empty radius produces no suggestions. Manual CSV imports remain separate.
+For each push, include point as [latitude, longitude] for the venue and every itinerary stop when verified. Never substitute a home base or city center. Refresh dining.json from the linked Want to go list when covering new areas. Include only dining businesses within one mile of a NYC venue or five miles of a Glen Spey or DC/NoVA venue. Review mixed-list entries and keep only business name, address and point. Never publish personal notes, opaque IDs, account data or the complete list. Update the snapshot date in app.js after a refresh. Distances are approximate great-circle miles. A missing point or empty radius produces no suggestions. Manual CSV imports remain separate.
 
 ## Archive and expiration
 
