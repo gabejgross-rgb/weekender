@@ -12,7 +12,9 @@ Keep the whole public plan. Preserve details, notes and priceNote as plain text 
 
 ## Voter names
 
-Top 5 → Voter names lets you label the two vote buttons in this browser. Older installations reuse names already attached to saved vote slots. Changing the labels leaves the keys and votes intact. A private setup link with a fragment such as `#voters=Alex,Sam` prefills the form and clears the fragment. Only Save names applies the change. Share site, event, Top 5 and calendar links omit these labels.
+In **Top 5 → Voter names**, enter a third name and choose **Save names** to add a third vote button. Clear the third field to hide it. Each slot keeps its votes when renamed or hidden. Names and votes stay local, so set them separately in each browser and Home Screen app.
+
+A private setup link with a fragment such as `#voters=Alex,Sam,Jo` prefills the form and clears the fragment. Only Save names applies the change. Older two-name links preserve the third voter. Share site, event, Top 5 and calendar links omit these labels.
 
 ## Add to calendar
 

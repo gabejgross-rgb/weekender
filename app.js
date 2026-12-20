@@ -288,10 +288,10 @@ $('#tools').onchange=e=>{
   syncClock()
 }
 $('#tools').onsubmit=e=>e.preventDefault()
-const nameFields=[$('#voter-first'),$('#voter-second')]
+const nameFields=[$('#voter-first'),$('#voter-second'),$('#voter-third')]
 function fillNames(names){
   nameFields.forEach((field,i)=>{
-    field.value=names[i]
+    field.value=names[i]||''
     field.setCustomValidity('')
   })
 }
@@ -311,10 +311,12 @@ window.addEventListener('hashchange',setupVoters)
 $('#voter-form').onsubmit=event=>{
   event.preventDefault()
   const names=nameFields.map(field=>field.value.trim())
-  const invalid=names.findIndex(name=>!name)
-  if(invalid!==-1||names[0].toLowerCase()===names[1].toLowerCase()){
-    const field=nameFields[invalid===-1?1:invalid]
-    field.setCustomValidity('Enter two different names.')
+  if(!names[2])names.pop()
+  const normalized=names.map(name=>name.toLowerCase())
+  const invalid=normalized.findIndex((name,i)=>!name||normalized.indexOf(name)!==i)
+  if(invalid!==-1){
+    const field=nameFields[invalid]
+    field.setCustomValidity('Enter a different name for each voter.')
     field.reportValidity()
     return
   }
