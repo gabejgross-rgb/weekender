@@ -145,6 +145,13 @@ nav button,nav button[aria-pressed=true]{font-size:clamp(10px,3.2vw,14px)}
 }
 #shareSite{margin-left:auto;display:flex;gap:7px;align-items:center;border-radius:24px}
 #shareTop{margin:0 0 18px;background:var(--ink);color:white}
+#voters{padding:0 0 16px;border:0;font-size:14px}
+#voters summary{color:#15645f}
+#voter-form{align-items:end}
+#voter-form label{min-width:0}
+#voter-form input{display:block;width:100%;margin-top:4px}
+#voter-notice{margin:0 0 14px;color:#15645f}
+[data-vote]{max-width:100%;overflow-wrap:anywhere}
 .copied{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 20px;border-radius:22px;z-index:10}
 .shared{width:min(760px,92%);margin:24px auto;overflow-wrap:anywhere}
 .shared h1{font-size:44px;letter-spacing:-1px}

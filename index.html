@@ -23,6 +23,16 @@
 <button data-tab="weekend" aria-pressed="true">This weekend</button><button data-tab="pushed">From chats</button><button data-tab="all">All ideas</button><button data-tab="top">★ Top 5</button><button data-tab="archive">Archive</button>
 </nav>
 <button id="shareTop" hidden>Share my Top 5 ↗</button>
+<details id="voters" hidden>
+  <summary>Voter names</summary>
+  <p>Names stay in this browser. Changing a name keeps that voter’s existing votes.</p>
+  <form id="voter-form" autocomplete="off">
+    <label>First voter<input id="voter-first" required maxlength="24"></label>
+    <label>Second voter<input id="voter-second" required maxlength="24"></label>
+    <button>Save names</button>
+  </form>
+</details>
+<p id="voter-notice" role="status" hidden></p>
 <form id="tools">
 <select id="when" aria-label="Dates"></select>
 <select id="sort" aria-label="Sort by"><option value="date" selected>Event date</option><option value="recent">Newest first</option><option value="price">Lowest price</option><option value="travel">Travel time</option><option value="name">Name A–Z</option></select>
