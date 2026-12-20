@@ -148,11 +148,25 @@ function nextRefresh(items,clock){
   }
   return next
 }
+// Display labels are independent of the keys used for old and new votes.
+function voterNames(state,proposal){
+  const clean=value=>typeof value==='string'?value.trim():''
+  const current=[0,1].map(i=>clean(state.voterNames?.[i])||clean(state.voteSlots?.[i]))
+  if(proposal===undefined)return current
+  const names=proposal.split(',').map(clean)
+  if(names.length!==2||names.some(name=>!name||name.length>24||/[\r\n]/.test(name)))return null
+  const [first,second]=names.map(name=>name.toLowerCase())
+  if(first===second)return null
+  // A browser with only the second person's old votes may have assigned them slot 1.
+  if(current[0].toLowerCase()===second||current[1].toLowerCase()===first)names.reverse()
+  return names
+}
+
 function togglePick(ids,id,limit=Infinity) {
   if(ids.includes(id))return ids.filter(n=>n!==id)
   return ids.length<limit?[...ids,id]:ids
 }
-if(typeof module!=='undefined')module.exports={sessions,usable,addDays,nyBoundary,regions,collection,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
+if(typeof module!=='undefined')module.exports={sessions,usable,addDays,nyBoundary,regions,collection,voterNames,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
 
 function nearbyFood(places,point,radius,query=''){
   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return []

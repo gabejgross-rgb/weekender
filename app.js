@@ -103,7 +103,7 @@ function controls(e,onCard=false){
     ${share}
     <button data-went="${e.id}">Went</button>
     ${picked?`<button data-near="${e.id}">Nearby food (beta)</button>`:''}
-    ${picked?[1,2].map(slot=>`<button data-vote="${e.id}:${slot}" aria-pressed="${!!state.votes[voteKey(e.id,slot)]}">Voter ${slot} ♥</button>`).join(''):''}
+    ${picked?voterNames(state).map((name,i)=>`<button data-vote="${e.id}:${i+1}" aria-pressed="${!!state.votes[voteKey(e.id,i+1)]}">${esc(name||'Voter '+(i+1))} ♥</button>`).join(''):''}
   </div>`
 }
 function card(e){
@@ -184,6 +184,8 @@ function render(){
   const pending=!loadedAt&&loadStatus==='loading'&&tab!=='archive'
   const unavailable=loadStatus==='error'&&tab!=='archive'
   $('#shareTop').hidden=tab!=='top'||!pickedIds().length
+  $('#voters').hidden=tab!=='top'
+  if(tab!=='top')$('#voter-notice').hidden=true
   const pushed=events.filter(e=>e.location===base()&&e.pushedAt).length
   notice('#summary',pickedIds().length+' of 5 picked')
   for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',b.dataset.tab===tab)
@@ -286,6 +288,44 @@ $('#tools').onchange=e=>{
   syncClock()
 }
 $('#tools').onsubmit=e=>e.preventDefault()
+const nameFields=[$('#voter-first'),$('#voter-second')]
+function fillNames(names){
+  nameFields.forEach((field,i)=>{
+    field.value=names[i]
+    field.setCustomValidity('')
+  })
+}
+function setupVoters(){
+  if(!location.hash.startsWith('#voters='))return
+  const proposal=new URLSearchParams(location.hash.slice(1)).get('voters')
+  history.replaceState(history.state,'',location.pathname+location.search)
+  const names=voterNames(state,proposal)
+  if(!names)return
+  // A setup link only suggests labels. Save explicitly on this browser.
+  document.querySelector('[data-tab="top"]').click()
+  fillNames(names)
+  $('#voters').open=true
+  $('#voter-form button').focus()
+}
+window.addEventListener('hashchange',setupVoters)
+$('#voter-form').onsubmit=event=>{
+  event.preventDefault()
+  const names=nameFields.map(field=>field.value.trim())
+  const invalid=names.findIndex(name=>!name)
+  if(invalid!==-1||names[0].toLowerCase()===names[1].toLowerCase()){
+    const field=nameFields[invalid===-1?1:invalid]
+    field.setCustomValidity('Enter two different names.')
+    field.reportValidity()
+    return
+  }
+  state.voterNames=names
+  persist()
+  $('#voters').open=false
+  $('#voters summary').focus()
+  notice('#voter-notice','Voter names updated.')
+  render()
+}
+$('#voter-form').oninput=()=>nameFields.forEach(field=>field.setCustomValidity(''))
 $('#location').onchange=()=>{changeBase();persist()}
 $('#close').onclick=()=>$('dialog').close()
 document.addEventListener('click',event=>{
@@ -373,6 +413,8 @@ function start(){
   $('#weekend-date').value=weekendStart(today)
   started=true
   changeBase()
+  fillNames(voterNames(state))
+  setupVoters()
   loadListings()
 }
 window.addEventListener('DOMContentLoaded',start)

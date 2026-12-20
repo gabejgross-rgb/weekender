@@ -10,6 +10,10 @@ Only publish explicitly selected public details. Edit events.json on current mai
 
 Keep the whole public plan. Preserve details, notes and priceNote as plain text with line breaks, mapPlace for directions and links as an array of {label,url}. For a tour preserve itinerary as an ordered array of {time,title,place,note,url,mapPlace}. Compare each stop, address, timing, reservation, transition, option and caveat with the chat before committing. See record 107. Avoid duplicates, preserve unrelated data and verify the deployed JSON and rendered detail view.
 
+## Voter names
+
+Top 5 → Voter names lets you label the two vote buttons in this browser. Older installations reuse names already attached to saved vote slots. Changing the labels leaves the keys and votes intact. A private setup link with a fragment such as `#voters=Alex,Sam` prefills the form and clears the fragment. Only Save names applies the change. Share site, event, Top 5 and calendar links omit these labels.
+
 ## Add to calendar
 
 Choose **Add to calendar** on a card, in event details or on a shared event or Top 5 page. For multiple showtimes, expand the one you want. Google Calendar, Outlook.com and Microsoft 365 open an editable draft in a new tab. Review the time, change the description or location and add guests there. Apple Calendar and other apps can import the .ics download for a dated event. Editing and invitation support after import depend on the calendar app.
