@@ -25,7 +25,7 @@ const availabilityLabel={
   cancelled:'Cancelled',
   'sold-out':'Sold out'
 }
-const sessionDate=typeof module!=='undefined'?require('./model').nyDay:nyDay
+const {nyDay:sessionDate,regions:displayRegions}=typeof module!=='undefined'?require('./model'):{nyDay,regions}
 function sessionRange(day,start,end){
   if(!Number.isFinite(start))return ''
   const begin=sessionTime(start)
@@ -78,11 +78,13 @@ function cardCopy(e){
     ${caveat?`<p class="caveat">${esc(caveat)}</p>`:''}`
 }
 function eventDetails(e,actions=""){
+  const mapSuffix=displayRegions[e.location]?.mapSuffix||''
+  const venueMap=venue=>map(venue.mapPlace||venue.place+mapSuffix)
   return `<div class="kicker">${esc(e.category)} · ${esc(price(e))}</div>
-  <h2>${esc(e.title)}</h2><strong>${occurrenceDetails(e)}</strong><p>${esc(e.place)} · ${map(e.mapPlace||e.place+', NY')}</p>
+  <h2>${esc(e.title)}</h2><strong>${occurrenceDetails(e)}</strong><p>${esc(e.place)} · ${venueMap(e)}</p>
   ${actions}${textBlock(e.reason)}${textBlock(e.details)}${textBlock(e.priceNote)}${textBlock(e.notes)}
   <p>${[e.travel!=null?e.travel+' min estimated travel':'',e.indoor==null?'':e.indoor?'Indoors':'Outdoors',e.gf?'GF options · confirm with venue':''].filter(Boolean).map(esc).join(' · ')}</p>
-  ${e.itinerary?.length?`<h3>Itinerary · ${e.itinerary.length} stops</h3><ol>${e.itinerary.map(s=>`<li><div class="kicker">${esc(s.time)}</div><strong>${esc(s.title)}</strong><div>${esc(s.place)}</div>${textBlock(s.note)}${link(s.url,'Stop details')} ${map(s.mapPlace||s.place+', NY')}</li>`).join('')}</ol>`:''}
+  ${e.itinerary?.length?`<h3>Itinerary · ${e.itinerary.length} stops</h3><ol>${e.itinerary.map(s=>`<li><div class="kicker">${esc(s.time)}</div><strong>${esc(s.title)}</strong><div>${esc(s.place)}</div>${textBlock(s.note)}${link(s.url,'Stop details')} ${venueMap(s)}</li>`).join('')}</ol>`:''}
   <p>${link(e.source,e.sourceName)} ${(e.links||[]).map(l=>link(l.url,l.label)).join(' ')}</p>
   <small>Reviewed ${esc(e.checked)}</small>`
 }

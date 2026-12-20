@@ -1,3 +1,20 @@
+// Keys are persisted in listings, archive snapshots, restaurant imports and local picks.
+const regions={
+  Astoria:{
+    label:'New York City',scene:'city',mapSuffix:', NY',
+    weatherTown:'Astoria',coordinates:[40.7644,-73.9235],walking:true
+  },
+  'Glen Spey':{
+    label:'Glen Spey',scene:'hills',mapSuffix:', NY',
+    weatherTown:'Glen Spey',coordinates:[41.477,-74.815],walking:false
+  },
+  'DC/NoVA':{
+    label:'DC/NoVA',scene:'dc',mapSuffix:'',
+    weatherTown:'Herndon, VA',coordinates:[38.9696,-77.3861],walking:false
+  }
+}
+const regionKeys=Object.keys(regions)
+
 const nyZone='America/New_York'
 const nyLocal=new Intl.DateTimeFormat('sv-SE',{
   timeZone:nyZone,year:'numeric',month:'2-digit',day:'2-digit',
@@ -135,7 +152,7 @@ function togglePick(ids,id,limit=Infinity) {
   if(ids.includes(id))return ids.filter(n=>n!==id)
   return ids.length<limit?[...ids,id]:ids
 }
-if(typeof module!=='undefined')module.exports={collection,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
+if(typeof module!=='undefined')module.exports={regions,collection,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
 
 function nearbyFood(places,point,radius,query=''){
   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return []
@@ -205,7 +222,7 @@ function validateInventory(items){
   for(const e of items){
     check(Number.isSafeInteger(e.id)&&!ids.has(e.id),'Duplicate or invalid ID '+e.id)
     ids.add(e.id)
-    check(['Astoria','Glen Spey'].includes(e.location),'Invalid location on '+e.id)
+    check(regionKeys.includes(e.location),'Invalid location on '+e.id)
     for(const field of ['title','category','place','reason','sourceName','checked']){
       check(typeof e[field]==='string'&&e[field].trim(),field+' missing on '+e.id)
     }

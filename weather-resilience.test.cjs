@@ -6,7 +6,7 @@ test('successful forecast waits for an explicit refresh',async()=>{
  const source=fs.readFileSync('enhancements.js','utf8')
  const button={},panel={}
  let requests=0
- const context={weatherPanel:panel,weatherVersion:0,coordinates:{Astoria:[40,-73]},$:s=>s==='#retry-weather'?button:{value:'Astoria'},selectedDates:()=>['2026-12-19'],escapeHTML:String,weatherJSON:async()=>{
+ const context={weatherPanel:panel,weatherVersion:0,regions:require('./model').regions,$:s=>s==='#retry-weather'?button:{value:'Astoria'},selectedDates:()=>['2026-12-19'],escapeHTML:String,weatherJSON:async()=>{
    requests++
    if(requests>1)return new Promise(()=>{})
    return {daily:{time:['2026-12-19'],temperature_2m_max:[43],temperature_2m_min:[31],precipitation_sum:[0]}}

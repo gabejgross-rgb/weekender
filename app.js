@@ -10,7 +10,7 @@ try{state=JSON.parse(localStorage.getItem('radar-v1'))||{}}catch{}
 if(typeof state!=='object'||Array.isArray(state))state={}
 state.votes ||= {}
 state.top ||= {}
-for(const location of ['Astoria','Glen Spey']){
+for(const location of regionKeys){
   const ids=state.top[location]
   state.top[location]=Array.isArray(ids)?[...new Set(ids.filter(Number.isSafeInteger))].slice(0,5):[]
 }
@@ -40,7 +40,7 @@ function refreshInventory(){
   // Even a stale plan can be archived. Only prune missing IDs after a successful fetch.
   if(loadStatus!=='ready'&&!went.size)return
   const available=new Set(events.map(e=>e.id))
-  for(const location of ['Astoria','Glen Spey']){
+  for(const location of regionKeys){
     state.top[location]=state.top[location].filter(id=>loadStatus==='ready'
       ?events.some(e=>e.id===id&&e.location===location):!went.has(id))
   }
@@ -182,14 +182,15 @@ function render(){
   const empty=tab==='archive'&&!local().length?'Mark an idea “Went” to keep its details on this device.':
     tab==='top'&&!pickedIds().length?'Choose Add to Top 5 on an idea to put it here.':
     tab==='pushed'&&!pushed?'No ideas from chats for this location yet.':
+    tab==='weekend'&&!local().length?'No listings for '+regions[base()].label+' yet.':
     when==='past'?'No past ideas in the Went window.':
     when?'No eligible ideas for this date selection.':'No ideas in this collection.'
   renderCards(results,pending||unavailable?'':empty)
-  const browse=tab!=='all'||!!when
+  const browse=local().length>0&&(tab!=='all'||!!when)
   const thin=!pending&&!unavailable&&['weekend','pushed','all'].includes(tab)&&results.length<3
   const coverage=thin?`<p class="coverage">${browse
     ?'<button data-browse>Browse all ideas</button>'
-    :'Ask in chat for fresh ideas for this location.'}</p>`:''
+    :'Ask in chat for fresh ideas around '+regions[base()].weatherTown+'.'}</p>`:''
   const more=$('#coverage')
   if(more.coverageHTML!==coverage){
     more.coverageHTML=coverage
@@ -230,9 +231,9 @@ function renderCards(results,empty){
   }
 }
 function changeBase(){
-  const city=base()==='Astoria'
-  $('#area').textContent=city?'New York City':'Glen Spey'
-  $('#view').innerHTML=landscape(city)
+  const region=regions[base()]
+  $('#area').textContent=region.label
+  $('#view').innerHTML=landscape(region.scene)
   updateFilters()
   $('#food-status').textContent=''
   showFood()
@@ -340,7 +341,9 @@ async function loadListings(){
 }
 $('#retry-listings').onclick=loadListings
 function start(){
-  if(state.location==='Glen Spey')$('#location').value=state.location
+  const selector=$('#location')
+  for(const key of regionKeys)selector.add(new Option(regions[key].label,key))
+  if(regionKeys.includes(state.location))selector.value=state.location
   const sort=$('#sort')
   if([...sort.options].some(option=>option.value===state.sort))sort.value=state.sort
   try{
@@ -362,7 +365,7 @@ let dining
 async function openDining(e){
   active=null
   const stops=e.itinerary?.length?e.itinerary:[e]
-  const city=e.location==='Astoria'
+  const {walking}=regions[e.location]
   const panel=document.createElement('section')
   $('#detail').replaceChildren(panel)
   panel.innerHTML=`<div class="kicker">Nearby food</div>
@@ -370,7 +373,7 @@ async function openDining(e){
     ${stops.length>1?`<label>Tour stop<select id="stop">${stops.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.title)}</option>`).join('')}</select></label>`:''}
     <p id="origin"></p>
     <div class="line foodTools"><input type="search" id="dish" aria-label="Search nearby places" placeholder="Name or address">
-    <select id="radius" aria-label="Maximum straight-line distance">${(city?[0.25,0.5,1]:[1,3,5]).map(n=>`<option value="${n}">Within ${n} mi</option>`).join('')}</select></div>
+    <select id="radius" aria-label="Maximum straight-line distance">${(walking?[0.25,0.5,1]:[1,3,5]).map(n=>`<option value="${n}">Within ${n} mi</option>`).join('')}</select></div>
     <p class="meta">Straight-line estimates from this stop. Check the route and opening hours before going.</p>
     <div id="matches" aria-live="polite">Finding saved places…</div>
     <small>Dining snapshot · Dec 18, 2026 · No live sync</small>`
@@ -387,10 +390,10 @@ async function openDining(e){
     }
     const matches=nearbyFood(dining,stop.point,Number($('#radius').value),$('#dish').value)
     output.innerHTML=matches.map(p=>{
-      const url='https://www.google.com/maps/dir/?api=1&origin='+stop.point.join(',')+'&destination='+p.point.join(',')+'&travelmode='+(city?'walking':'driving')
+      const url='https://www.google.com/maps/dir/?api=1&origin='+stop.point.join(',')+'&destination='+p.point.join(',')+'&travelmode='+(walking?'walking':'driving')
       return `<article><strong>${esc(p.name)}</strong> · ${p.miles.toFixed(2)} mi
         <div class="venue">${esc(p.address)}</div>
-        ${link(url,city?'Walking route':'Driving route')} · ${map(p.name+' '+(p.address||p.point.join(',')))}</article>`
+        ${link(url,walking?'Walking route':'Driving route')} · ${map(p.name+' '+(p.address||p.point.join(',')))}</article>`
     }).join('')||'<p>No matching saved dining spots within this distance.</p>'
   }
   try{

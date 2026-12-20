@@ -1,4 +1,4 @@
-const {nyDay,shareExpired}=require('../../model')
+const {nyDay,shareExpired,regions}=require('../../model')
 const {eventDetails,esc,timing}=require('../../display')
 const {poster}=require('../../scene')
 const records=[...require('../../events.json'),...require('../../retained.json')]
@@ -12,8 +12,8 @@ function page(key,items,day){
   const picks=[...new Set(ids)].map(id=>items.find(e=>String(e.id)===id))
     .filter(e=>e&&!shareExpired(e,day))
   if(!picks.length||picks.some(e=>e.location!==picks[0].location))return redirect
-  const first=picks[0],city=first.location==='Astoria',single=kind==='event'
-  const area=city?'New York City':'Glen Spey'
+  const first=picks[0],single=kind==='event'
+  const {label:area,scene}=regions[first.location]
   const heading=single?first.title:'Top 5 · '+area
   const description=single?[timing(first),first.place,first.reason].join(' · '):picks.map(e=>e.title).join(' · ')
   const cards=picks.map(e=>{
@@ -30,7 +30,7 @@ function page(key,items,day){
     <meta property="og:type" content="website">
     <meta property="og:url" content="${site}/.netlify/functions/shared?key=${key}">
     <meta property="og:description" content="${esc(description)}">
-    <meta property="og:image" content="${site}/${city?'city':'hills'}.png">
+    <meta property="og:image" content="${site}/${scene}.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="/style.css"></head><body>
     <main class="shared"><a href="/" class="brand">Weekend Radar</a>
