@@ -152,7 +152,7 @@ function togglePick(ids,id,limit=Infinity) {
   if(ids.includes(id))return ids.filter(n=>n!==id)
   return ids.length<limit?[...ids,id]:ids
 }
-if(typeof module!=='undefined')module.exports={regions,collection,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
+if(typeof module!=='undefined')module.exports={sessions,usable,addDays,nyBoundary,regions,collection,togglePick,nextRefresh,validOccurrenceTime,nyZone,weekendDays}
 
 function nearbyFood(places,point,radius,query=''){
   if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))return []

@@ -51,6 +51,22 @@ summary{font-weight:650}
 details[open] summary{margin-bottom:16px}
 dialog{width:min(670px,95%);padding:0;border:0;color:inherit;border-radius:20px;max-height:89dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#07272bbb}
+.calendar{margin-top:16px;padding:0 14px;background:#eff6f3;border:1px solid #cddfda;border-radius:14px;scroll-margin-top:75px;clear:both}
+.calendar summary{color:#15645f;padding:12px 0}
+.calendar[open] summary{margin:0}
+.calendar p{margin:0 0 12px;font-size:14px}
+.calendar-choice{padding:0;border-top:1px solid #cddfda;font-size:15px}
+div.calendar-choice{padding-top:12px}
+.calendar-choice summary{color:var(--ink);font-size:14px}
+.calendar-choice[open] summary{padding-bottom:4px}
+.calendar-choice .calendar-links{padding-bottom:12px}
+.bar strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar #close{flex-shrink:0}
+.calendar-choice small{display:block;margin-top:4px}
+.calendar-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.calendar-links a{font-size:14px;padding:10px 12px;background:white;border:1px solid #cddfda;border-radius:10px;text-decoration:none}
+.calendar-links a:hover{border-color:#15645f;text-decoration:underline}
+@media(max-width:520px){.calendar-links{display:grid;grid-template-columns:1fr 1fr}.calendar-links a{padding:10px 4px;text-align:center;font-size:13px}}
 .bar{position:sticky;top:0;background:var(--paper);padding:10px 24px}
 #close{font-size:22px;padding:4px 12px}
 #detail{padding:24px;overflow-wrap:anywhere}

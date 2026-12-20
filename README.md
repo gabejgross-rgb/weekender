@@ -10,6 +10,14 @@ Only publish explicitly selected public details. Edit events.json on current mai
 
 Keep the whole public plan. Preserve details, notes and priceNote as plain text with line breaks, mapPlace for directions and links as an array of {label,url}. For a tour preserve itinerary as an ordered array of {time,title,place,note,url,mapPlace}. Compare each stop, address, timing, reservation, transition, option and caveat with the chat before committing. See record 107. Avoid duplicates, preserve unrelated data and verify the deployed JSON and rendered detail view.
 
+## Add to calendar
+
+Choose **Add to calendar** on a card, in event details or on a shared event or Top 5 page. For multiple showtimes, expand the one you want. Google Calendar, Outlook.com and Microsoft 365 open an editable draft in a new tab. Review the time, change the description or location and add guests there. Apple Calendar and other apps can import the .ics download for a dated event. Editing and invitation support after import depend on the calendar app.
+
+Times come from structured occurrences. A missing end gets a clearly marked one-hour placeholder in web drafts and no end in the file. Date-only ideas start as all-day drafts. Undated ideas leave scheduling to the web editor. The app skips unavailable sessions and never parses listing prose as a time.
+
+Only public event information goes into a draft. Weekend Radar never reads a calendar, saves events or sends invitations. Saved copies do not update when a listing changes.
+
 ## Nearby food
 
 For each push, include point as [latitude, longitude] for the venue and every itinerary stop when verified. Never substitute a home base or city center. Refresh dining.json from the linked Want to go list when covering new areas. Include only dining businesses within one mile of a NYC venue or five miles of a Glen Spey or DC/NoVA venue. Review mixed-list entries and keep only business name, address and point. Never publish personal notes, opaque IDs, account data or the complete list. Update the snapshot date in app.js after a refresh. Distances are approximate great-circle miles. A missing point or empty radius produces no suggestions. Manual CSV imports remain separate.

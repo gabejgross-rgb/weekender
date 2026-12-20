@@ -89,7 +89,7 @@ function persist(){
   try{localStorage.setItem('radar-v1',JSON.stringify(state))}
   catch{$('#message').textContent='Browser storage is unavailable. Changes last until you reload.'}
 }
-function controls(e){
+function controls(e,onCard=false){
   const share=shareExpired(e,today)?'':`<button data-share="${e.id}">Share ↗</button>`
   if(e.archivedAt){
     const current=inventory.some(item=>item.id===e.id&&!expired(item,today))
@@ -99,6 +99,7 @@ function controls(e){
   const picked=pickedIds().includes(e.id)
   return `<div class="actions">
     <button data-top="${e.id}" aria-pressed="${picked}">${picked?'★ In Top 5':'☆ Add to Top 5'}</button>
+    ${onCard&&calendar.options(e,clock).length?`<button data-calendar="${e.id}">Add to calendar</button>`:''}
     ${share}
     <button data-went="${e.id}">Went</button>
     ${picked?`<button data-near="${e.id}">Nearby food (beta)</button>`:''}
@@ -113,7 +114,7 @@ function card(e){
     <h2><button data-open="${e.id}">${esc(e.title)}</button></h2>
     <div class="meta">${esc(tab==='archive'?timing(e):cardTiming(e))}</div><div class="venue">${esc(e.place)}</div>
     ${cardCopy(e)}
-    <div class="line bottom"><button class="more" data-open="${e.id}">${stopCount?'Full itinerary':'View details'} →</button>${controls(e)}</div>
+    <div class="line bottom"><button class="more" data-open="${e.id}">${stopCount?'Full itinerary':'View details'} →</button>${controls(e,true)}</div>
     </div></article>`
 }
 
@@ -135,17 +136,26 @@ function presentDialog(){
   dialog.showModal()
   dialog.scrollTop=0
 }
-function detail(e){
+function detail(e,showCalendar=false){
   const content=$('#detail')
   const focused=buttonReference(content,document.activeElement)
   active=e
-  content.innerHTML=eventDetails(e,controls(e))
+  const expanded=showCalendar||($('dialog').open&&content.querySelector('.calendar')?.open)
+  $('.bar strong').textContent=showCalendar?e.title:'Idea details'
+  content.innerHTML=eventDetails(e,controls(e),new Date())
+  const menu=content.querySelector('.calendar')
+  if(menu&&expanded)menu.open=true
   presentDialog()
+  if(menu&&showCalendar){
+    menu.querySelector('summary').focus({preventScroll:true})
+    menu.scrollIntoView({block:'start'})
+  }
   if(focused)(referencedButton(content,focused)||$('#close')).focus({preventScroll:true})
 }
 $('dialog').addEventListener('close',()=>{
   if(dialogOpener)(referencedButton($('#cards'),dialogOpener)||$('#when')).focus({preventScroll:true})
   active=null
+  $('.bar strong').textContent='Idea details'
   dialogOpener=null
 })
 function notice(id,text){
@@ -165,10 +175,12 @@ function renderFeed(){
       loadStatus==='error'?'Could not load listings. Your local Archive and picks are still saved.':''
   notice('#feed-status',text)
 }
+let displayed=[]
 function render(){
   const when=$('#when').value
   const f={location:base(),tab,now:clock,top:pickedIds(),when,sort:$('#sort').value}
   const results=collection(visible(),f)
+  displayed=results
   const pending=!loadedAt&&loadStatus==='loading'&&tab!=='archive'
   const unavailable=loadStatus==='error'&&tab!=='archive'
   $('#shareTop').hidden=tab!=='top'||!pickedIds().length
@@ -286,7 +298,11 @@ document.addEventListener('click',event=>{
   }
   if(d.near)return openDining(events.find(e=>e.id===+d.near))
   if(d.went||d.undo)return markWent(Number(d.went||d.undo),!!d.undo)
-  if(d.open)return detail(visible().find(e=>e.id===+d.open))
+  if(d.open||d.calendar){
+    const e=displayed.find(e=>e.id===Number(d.open||d.calendar))
+    if(e)detail(e,!!d.calendar)
+    return
+  }
   if(d.tab||'browse' in d){
     tab=d.tab||'all'
     if('browse' in d){
@@ -411,6 +427,7 @@ async function openDining(e){
 let clockTimer
 function syncClock(){
   if(!started)return
+  const previous=clock
   clock=new Date()
   clearTimeout(clockTimer)
   clockTimer=setTimeout(syncClock,nextRefresh(inventory,clock)-clock)
@@ -420,6 +437,7 @@ function syncClock(){
     updateFilters()
   }
   render()
+  if(active&&$('dialog').open&&nextRefresh([active],previous)<=clock)detail(active)
 }
 window.addEventListener('pageshow',syncClock)
 window.addEventListener('focus',syncClock)
