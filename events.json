@@ -642,5 +642,1062 @@
       41.6806,
       -74.881
     ]
+  },
+  {
+    "id": 1797741461062,
+    "location": "DC/NoVA",
+    "title": "Christmas Day at Mount Vernon",
+    "category": "Culture",
+    "place": "Mount Vernon · Mount Vernon, VA",
+    "mapPlace": "George Washington's Mount Vernon, 3200 Mount Vernon Memorial Highway, Mount Vernon, VA 22121",
+    "dates": [
+      "2026-12-25"
+    ],
+    "time": "9 AM–4 PM",
+    "occurrences": [
+      {
+        "id": "1797741461062-1",
+        "date": "2026-12-25",
+        "start": "2026-12-25T09:00:00-05:00",
+        "end": "2026-12-25T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 30,
+    "priceNote": "Adults (12+) $30; optional advance mansion tour $2. Museum and Education Center open until 5 PM.",
+    "travel": null,
+    "indoor": null,
+    "art": "culture",
+    "symbol": "History on Christmas Day",
+    "reason": "Explore Washington’s historic estate, gardens, and museum on Christmas Day.",
+    "notes": "The estate is open on Christmas Day; the shops are closed. Reserve a mansion tour in advance if desired. Allow at least three hours.",
+    "source": "https://www.mountvernon.org/plan-your-visit",
+    "sourceName": "Mount Vernon",
+    "links": [
+      {
+        "label": "Holiday hours",
+        "url": "https://www.mountvernon.org/plan-your-visit/directions-parking-transportation"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.708,
+      -77.0861
+    ]
+  },
+  {
+    "id": 1797741461073,
+    "location": "DC/NoVA",
+    "title": "Ice Skating at The Wharf",
+    "category": "Culture",
+    "place": "The Wharf Ice Rink · Washington, DC",
+    "mapPlace": "970 Wharf Street SW, Washington, DC",
+    "dates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Fri 2–10 PM; Sat 1–10 PM; Sun 1–9 PM",
+    "occurrences": [
+      {
+        "id": "1797741461073-1",
+        "date": "2026-12-25",
+        "start": "2026-12-25T14:00:00-05:00",
+        "end": "2026-12-25T22:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461073-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T13:00:00-05:00",
+        "end": "2026-12-26T22:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461073-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T13:00:00-05:00",
+        "end": "2026-12-27T21:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 18,
+    "priceNote": "Adult holiday/weekend admission $18; skate rental $7 extra.",
+    "travel": null,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Skating on the waterfront",
+    "reason": "Skate on the outdoor rink at Transit Pier and explore the Southwest Waterfront.",
+    "notes": "Open Christmas Day; weather and ice conditions can change hours. Last admission 60 minutes before close.",
+    "source": "https://www.eventbrite.com/e/the-wharf-ice-rink-admission-tickets-2007016781220",
+    "sourceName": "The Wharf ticketing",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.880382,
+      -77.026686
+    ]
+  },
+  {
+    "id": 1797741461074,
+    "location": "DC/NoVA",
+    "title": "Enchant Christmas",
+    "category": "Festivals",
+    "place": "Nationals Park · Washington, DC",
+    "mapPlace": "1500 South Capitol Street SE, Washington, DC",
+    "dates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Published evening sessions 4:30–9:30 PM",
+    "occurrences": [
+      {
+        "id": "1797741461074-1",
+        "date": "2026-12-25",
+        "start": "2026-12-25T16:30:00-05:00",
+        "end": "2026-12-25T21:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461074-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T16:30:00-05:00",
+        "end": "2026-12-26T21:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461074-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T16:30:00-05:00",
+        "end": "2026-12-27T21:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Tourism listing shows $10–39; adult admission, fees and skating add-on need confirmation.",
+    "travel": null,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "A baseball park transformed",
+    "reason": "Explore an illuminated holiday maze, festive village and ice-skating trail at Nationals Park.",
+    "notes": "Last weekend of the season. Check available timed entrances and weather; tickets are nonrefundable.",
+    "source": "https://www.enchantchristmas.com/washington-dc/",
+    "sourceName": "Enchant Christmas",
+    "links": [
+      {
+        "label": "Dates and pricing",
+        "url": "https://washington.org/event/enchant-christmas-returns-dc"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.87278,
+      -77.0075
+    ]
+  },
+  {
+    "id": 1797741461063,
+    "location": "DC/NoVA",
+    "title": "Meadowlark Winter Walk of Lights",
+    "category": "Festivals",
+    "place": "Meadowlark Botanical Gardens · Vienna, VA",
+    "mapPlace": "9750 Meadowlark Gardens Court, Vienna, VA 22182",
+    "dates": [
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "5–10 PM (last entry 9:30 PM)",
+    "occurrences": [
+      {
+        "id": "1797741461063-1",
+        "date": "2026-12-25",
+        "start": "2026-12-25T17:00:00-05:00",
+        "end": "2026-12-25T22:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461063-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T17:00:00-05:00",
+        "end": "2026-12-26T22:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461063-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T17:00:00-05:00",
+        "end": "2026-12-27T22:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": 23,
+    "priceNote": "Official pages list $23–24 plus tax and transaction fees. Advance online tickets required.",
+    "travel": null,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Garden lights",
+    "reason": "Walk a half-mile paved botanical garden trail through holiday and nature-themed illuminations.",
+    "notes": "Hot beverages and s’mores are available. Choose a timed ticket online; check weather and availability.",
+    "source": "https://www.novaparks.com/events/winter-walk-of-lights",
+    "sourceName": "NOVA Parks",
+    "links": [
+      {
+        "label": "Ticket information",
+        "url": "https://www.novaparks.com/events/winter-walk-of-lights/ticket-information"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.937731,
+      -77.280952
+    ]
+  },
+  {
+    "id": 1797741461064,
+    "location": "DC/NoVA",
+    "title": "Tinker Tinker: Printmakers at Work",
+    "category": "Culture",
+    "place": "National Gallery of Art · Washington, DC",
+    "mapPlace": "National Gallery of Art, 6th and Constitution Avenue NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "10 AM–5 PM",
+    "occurrences": [
+      {
+        "id": "1797741461064-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T10:00:00-05:00",
+        "end": "2026-12-26T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461064-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T10:00:00-05:00",
+        "end": "2026-12-27T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Art in process",
+    "reason": "Explore more than 150 prints showing how artists develop and revise woodcuts, etchings, lithographs, and other printmaking techniques.",
+    "details": "A new exhibition opening December 19, spanning works from the 17th century to the present.",
+    "source": "https://www.nga.gov/press/tinker-tinker-printmakers-work",
+    "sourceName": "National Gallery of Art",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.8914,
+      -77.02
+    ]
+  },
+  {
+    "id": 1797741461066,
+    "location": "DC/NoVA",
+    "title": "Steven F. Udvar-Hazy Air and Space Museum",
+    "category": "Culture",
+    "place": "Steven F. Udvar-Hazy Center · Chantilly, VA",
+    "mapPlace": "14390 Air and Space Museum Parkway, Chantilly, VA 20151",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "10 AM–5:30 PM",
+    "occurrences": [
+      {
+        "id": "1797741461066-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T10:00:00-05:00",
+        "end": "2026-12-26T17:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461066-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T10:00:00-05:00",
+        "end": "2026-12-27T17:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free admission, no passes. Parking $15 per vehicle before 4 PM; IMAX extra.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Space and aviation",
+    "reason": "Explore the immense aviation hangars, Space Shuttle Discovery, Concorde and the aircraft restoration area.",
+    "notes": "Closed Christmas Day. Museum highlights and IMAX schedule may vary.",
+    "source": "https://www.si.edu/museums/air-and-space-museum-udvar-hazy-center",
+    "sourceName": "Smithsonian",
+    "links": [
+      {
+        "label": "Parking and directions",
+        "url": "https://airandspace.si.edu/visit/udvar-hazy-center/directions"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.910862,
+      -77.44455
+    ]
+  },
+  {
+    "id": 1797741461075,
+    "location": "DC/NoVA",
+    "title": "Avery, Gottlieb & Rothko: By the Sea",
+    "category": "Culture",
+    "place": "The Phillips Collection · Washington, DC",
+    "mapPlace": "1600 21st Street NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Sat 10 AM–5 PM; Sun 11 AM–5 PM",
+    "occurrences": [
+      {
+        "id": "1797741461075-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T10:00:00-05:00",
+        "end": "2026-12-26T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461075-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T11:00:00-05:00",
+        "end": "2026-12-27T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 20,
+    "priceNote": "Adults $20; age 18 and under free. Discounts available.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "American modernism",
+    "reason": "See about 90 works exploring the enduring friendship and artistic exchange among Milton Avery, Adolph Gottlieb and Mark Rothko.",
+    "notes": "Advance reservations encouraged.",
+    "source": "https://www.phillipscollection.org/event/2026-10-24-avery-gottlieb-rothko",
+    "sourceName": "The Phillips Collection",
+    "links": [
+      {
+        "label": "Hours and admission",
+        "url": "https://www.phillipscollection.org/visit"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.91139,
+      -77.04681
+    ]
+  },
+  {
+    "id": 1797741461076,
+    "location": "DC/NoVA",
+    "title": "Opening the Vault: American Revolution documents",
+    "category": "Culture",
+    "place": "National Archives Museum · Washington, DC",
+    "mapPlace": "701 Constitution Avenue NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "10 AM–5:30 PM",
+    "occurrences": [
+      {
+        "id": "1797741461076-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T10:00:00-05:00",
+        "end": "2026-12-26T17:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461076-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T10:00:00-05:00",
+        "end": "2026-12-27T17:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free general admission; optional $1 timed-entry reservation.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "America at 250",
+    "reason": "Explore original Revolutionary-era documents in the Rotunda’s temporary exhibition marking 250 years since the Delaware crossing.",
+    "notes": "Free reservations or $1 timed entry recommended. Closed Christmas Day.",
+    "source": "https://visit.archives.gov/whats-on/explore-exhibits/opening-vault",
+    "sourceName": "National Archives Museum",
+    "links": [
+      {
+        "label": "Visit and tickets",
+        "url": "https://visit.archives.gov/visit"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.893,
+      -77.0231
+    ]
+  },
+  {
+    "id": 1797741461065,
+    "location": "DC/NoVA",
+    "title": "Much Here Is Beautiful: Photography Surveys of the U.S. Bicentennial",
+    "category": "Culture",
+    "place": "Smithsonian American Art Museum · Washington, DC",
+    "mapPlace": "Smithsonian American Art Museum, 8th and F Streets NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "11:30 AM–7 PM",
+    "occurrences": [
+      {
+        "id": "1797741461065-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T11:30:00-05:00",
+        "end": "2026-12-26T19:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461065-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T11:30:00-05:00",
+        "end": "2026-12-27T19:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "American life in photographs",
+    "reason": "See 225 photographs from surveys of American life around the bicentennial, including work not previously displayed together.",
+    "details": "Reflect on changes in American society over the past 50 years.",
+    "source": "https://americanart.si.edu/exhibition/bicentennial-photography-surveys",
+    "sourceName": "Smithsonian American Art Museum",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.8978,
+      -77.0233
+    ]
+  },
+  {
+    "id": 1797741461067,
+    "location": "DC/NoVA",
+    "title": "Hamilton",
+    "category": "Theater",
+    "place": "National Theatre · Washington, DC",
+    "mapPlace": "1321 Pennsylvania Avenue NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "1 PM or 7 PM each day",
+    "occurrences": [
+      {
+        "id": "1797741461067-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T13:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461067-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461067-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T13:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461067-4",
+        "date": "2026-12-27",
+        "start": "2026-12-27T19:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "History meets musical theater",
+    "reason": "The touring musical combines American founding-era history with hip-hop and theater.",
+    "notes": "Ticket prices vary by seat; check live availability.",
+    "source": "https://tickets.broadwayatthenational.com/shop/tickets/series/HAM2026271216",
+    "sourceName": "Broadway at The National",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.8963566,
+      -77.0304987
+    ]
+  },
+  {
+    "id": 1797741461068,
+    "location": "DC/NoVA",
+    "title": "A Christmas Carol at Ford's Theatre",
+    "category": "Theater",
+    "place": "Ford's Theatre · Washington, DC",
+    "mapPlace": "511 10th Street NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Sat 2 & 7:30 PM; Sun 2 & 7 PM",
+    "occurrences": [
+      {
+        "id": "1797741461068-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T14:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461068-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461068-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T14:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461068-4",
+        "date": "2026-12-27",
+        "start": "2026-12-27T19:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 25,
+    "priceNote": "Production tickets start at $25; actual seat prices vary.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "A holiday theater tradition",
+    "reason": "Dickens’s Christmas ghost story comes to life at historic Ford’s Theatre.",
+    "notes": "Saturday performances listed limited seating when checked; verify ticket availability.",
+    "source": "https://my.fords.org/overview/13733",
+    "sourceName": "Ford’s Theatre",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.89663,
+      -77.02565
+    ]
+  },
+  {
+    "id": 1797741461077,
+    "location": "DC/NoVA",
+    "title": "Careful — restored film screening",
+    "category": "Culture",
+    "place": "National Gallery of Art, East Building · Washington, DC",
+    "mapPlace": "National Gallery of Art East Building, 4th Street and Constitution Avenue NW, Washington, DC",
+    "dates": [
+      "2026-12-26"
+    ],
+    "time": "2–3:45 PM",
+    "occurrences": [
+      {
+        "id": "1797741461077-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T14:00:00-05:00",
+        "end": "2026-12-26T15:45:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Surreal cinema",
+    "reason": "Guy Maddin’s 1992 Alpine village melodrama imagines residents whispering to avoid an avalanche.",
+    "notes": "Registration required; check seats and content suitability.",
+    "source": "https://www.nga.gov/calendar/vaults-recent-film-restorations/guy-maddins-careful",
+    "sourceName": "National Gallery of Art",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z"
+  },
+  {
+    "id": 1797741461078,
+    "location": "DC/NoVA",
+    "title": "A Midsummer Night's Dream",
+    "category": "Theater",
+    "place": "Harman Hall · Washington, DC",
+    "mapPlace": "610 F Street NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "2 PM and 7:30 PM each day",
+    "occurrences": [
+      {
+        "id": "1797741461078-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T14:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461078-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461078-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T14:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461078-4",
+        "date": "2026-12-27",
+        "start": "2026-12-27T19:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Shakespeare and puppetry",
+    "reason": "Shakespeare’s magical comedy features creative puppetry from Basil Twist in Simon Godwin’s production.",
+    "notes": "Ticket price varies by seat. Theater does not admit children under five.",
+    "source": "https://www.shakespearedc.org/events/a-midsummer-nights-dream-26-27/",
+    "sourceName": "Shakespeare Theatre Company",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.897028,
+      -77.020479
+    ]
+  },
+  {
+    "id": 1797741461069,
+    "location": "DC/NoVA",
+    "title": "The Pietasters Annual Holiday Show",
+    "category": "Music",
+    "place": "9:30 Club · Washington, DC",
+    "mapPlace": "815 V Street NW, Washington, DC",
+    "dates": [
+      "2026-12-26"
+    ],
+    "time": "Doors 7 PM",
+    "occurrences": [
+      {
+        "id": "1797741461069-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "DC ska holiday tradition",
+    "reason": "The Pietasters headline a local ska and punk holiday show with The Goons, The Raging Nathans, Broke Royals and DJ Selah.",
+    "notes": "7 PM is door time; set times, price and age restrictions need confirmation.",
+    "source": "https://impconcerts.com/event/the-pietasters-annual-holiday-show/",
+    "sourceName": "I.M.P.",
+    "links": [
+      {
+        "label": "Tickets",
+        "url": "https://www.ticketmaster.com/event/1500654C98F6514E"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.9179,
+      -77.0237
+    ]
+  },
+  {
+    "id": 1797741461079,
+    "location": "DC/NoVA",
+    "title": "Tropical Secrets",
+    "category": "Theater",
+    "place": "Theater J at Edlavitch DCJCC · Washington, DC",
+    "mapPlace": "1529 16th Street NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Sat 7 PM; Sun 2 PM and 7 PM",
+    "occurrences": [
+      {
+        "id": "1797741461079-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:00:00-05:00",
+        "end": "2026-12-26T20:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461079-2",
+        "date": "2026-12-27",
+        "start": "2026-12-27T14:00:00-05:00",
+        "end": "2026-12-27T15:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461079-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T19:00:00-05:00",
+        "end": "2026-12-27T20:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 25,
+    "priceNote": "Saturday tickets listed from $25; Sunday price may differ. Check box office.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Refuge, identity and belonging",
+    "reason": "A young German Jewish refugee arrives in wartime Havana and forms a friendship in a story of migration and resilience.",
+    "notes": "Recommended ages 9+. Contains stylized violence and discussions of World War II and the Holocaust.",
+    "source": "https://www.edcjcc.org/theater-j/show/tropical-secrets/",
+    "sourceName": "Theater J",
+    "links": [
+      {
+        "label": "Performance listing",
+        "url": "https://www.shalomdc.org/event/theater-js-tropical-secrets/2026-12-26/"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z"
+  },
+  {
+    "id": 1797741461080,
+    "location": "DC/NoVA",
+    "title": "The Apartment — 4EYE Film Center",
+    "category": "Culture",
+    "place": "4EYE Film Center · Washington, DC",
+    "mapPlace": "340 Maple Drive SW, Washington, DC",
+    "dates": [
+      "2026-12-26"
+    ],
+    "time": "7 PM",
+    "occurrences": [
+      {
+        "id": "1797741461080-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 8,
+    "priceNote": "Listed $8–16.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Alternative holiday cinema",
+    "reason": "Billy Wilder’s 1960 bittersweet comedy at a contemporary independent arthouse cinema in Southwest DC.",
+    "notes": "Check ticket availability. Validated garage parking is available.",
+    "source": "https://4eyefilmcenter.org/now-playing/",
+    "sourceName": "4EYE Film Center",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z"
+  },
+  {
+    "id": 1797741461081,
+    "location": "DC/NoVA",
+    "title": "Monty Alexander: A Jamarican in Paris",
+    "category": "Music",
+    "place": "Blues Alley · Georgetown, Washington, DC",
+    "mapPlace": "1073 Wisconsin Avenue NW, Washington, DC",
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "time": "Sat 7 & 9:30 PM; Sun 5:30 & 8 PM",
+    "occurrences": [
+      {
+        "id": "1797741461081-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461081-2",
+        "date": "2026-12-26",
+        "start": "2026-12-26T21:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461081-3",
+        "date": "2026-12-27",
+        "start": "2026-12-27T17:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1797741461081-4",
+        "date": "2026-12-27",
+        "start": "2026-12-27T20:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 57,
+    "priceNote": "$57–67 including listed ticket fees. Food/drink minimum extra.",
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Jamaican jazz in Georgetown",
+    "reason": "Legendary pianist Monty Alexander brings his jazz and Jamaican musical roots to an intimate club.",
+    "notes": "Check ticket availability and food/drink minimum; minors must be accompanied by an adult according to venue house customs.",
+    "source": "https://www.instantseats.com/index.cfm/index.cfm?ArtistID=2145&VenueID=3&fuseaction=home.venue",
+    "sourceName": "Blues Alley ticketing",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.904685,
+      -77.062161
+    ]
+  },
+  {
+    "id": 1797741461070,
+    "location": "DC/NoVA",
+    "title": "Voices of Motown Christmas Show",
+    "category": "Music",
+    "place": "The Birchmere · Alexandria, VA",
+    "mapPlace": "3701 Mount Vernon Avenue, Alexandria, VA 22305",
+    "dates": [
+      "2026-12-26"
+    ],
+    "time": "7:30 PM",
+    "occurrences": [
+      {
+        "id": "1797741461070-1",
+        "date": "2026-12-26",
+        "start": "2026-12-26T19:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 52,
+    "priceNote": "Listed at $52–60.80; check ticketing page for final price.",
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Motown holiday soul",
+    "reason": "Live tribute to the great Motown hits, including music by The Temptations and Four Tops.",
+    "notes": "Check ticket availability and venue age policy.",
+    "source": "https://www.ticketmaster.com/Birchmere-tickets-Alexandria/venue/172043",
+    "sourceName": "Birchmere ticket calendar",
+    "links": [
+      {
+        "label": "Local listings and prices",
+        "url": "https://whattododmv.com/alexandria/live-music"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.84028,
+      -77.06139
+    ]
+  },
+  {
+    "id": 1797741461082,
+    "location": "DC/NoVA",
+    "title": "Once Upon a Time in Harlem",
+    "category": "Culture",
+    "place": "National Gallery of Art, East Building · Washington, DC",
+    "mapPlace": "National Gallery of Art East Building, 4th Street and Constitution Avenue NW, Washington, DC",
+    "dates": [
+      "2026-12-27"
+    ],
+    "time": "2–3:45 PM",
+    "occurrences": [
+      {
+        "id": "1797741461082-1",
+        "date": "2026-12-27",
+        "start": "2026-12-27T14:00:00-05:00",
+        "end": "2026-12-27T15:45:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Harlem Renaissance on film",
+    "reason": "A documentary assembled from William Greaves’s 1972 gathering of Harlem Renaissance artists and intellectuals, completed by his son in 2026.",
+    "notes": "Registration required. Check seat availability.",
+    "source": "https://www.nga.gov/calendar/vaults-recent-film-restorations/once-upon-time-harlem",
+    "sourceName": "National Gallery of Art",
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z"
+  },
+  {
+    "id": 1797741461071,
+    "location": "DC/NoVA",
+    "title": "Be'la Dona",
+    "category": "Music",
+    "place": "The Birchmere · Alexandria, VA",
+    "mapPlace": "3701 Mount Vernon Avenue, Alexandria, VA 22305",
+    "dates": [
+      "2026-12-27"
+    ],
+    "time": "7:30 PM",
+    "occurrences": [
+      {
+        "id": "1797741461071-1",
+        "date": "2026-12-27",
+        "start": "2026-12-27T19:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 46.5,
+    "priceNote": "Listed at $46.50–53.65; final ticket price may vary.",
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "DC go-go and funk",
+    "reason": "An all-female band blending the Washington go-go sound with funk, soul and R&B.",
+    "notes": "Confirm age policy and availability before booking.",
+    "source": "https://www.livenation.com/event/17A8v0G6CUiIEmB/be-la-dona",
+    "sourceName": "Live Nation",
+    "links": [
+      {
+        "label": "Local listings and prices",
+        "url": "https://whattododmv.com/alexandria/live-music"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.84028,
+      -77.06139
+    ]
+  },
+  {
+    "id": 1797741461072,
+    "location": "DC/NoVA",
+    "title": "Ben Williams' Annual Birthday and Holiday Bash",
+    "category": "Music",
+    "place": "The Hamilton Live · Washington, DC",
+    "mapPlace": "600 14th Street NW, Washington, DC",
+    "dates": [
+      "2026-12-27"
+    ],
+    "time": "8 PM (doors 6:30 PM)",
+    "occurrences": [
+      {
+        "id": "1797741461072-1",
+        "date": "2026-12-27",
+        "start": "2026-12-27T20:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 20,
+    "priceNote": "Venue lists $20–55 before fees. Seated and standing options differ.",
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Hometown jazz",
+    "reason": "Acclaimed DC jazz bassist Ben Williams returns for his annual birthday and holiday performance.",
+    "notes": "Check seating, ticket availability and any age restrictions.",
+    "source": "https://wl.eventim.us/event/ben-williams-annual-birthday-and-holiday-bash/708218",
+    "sourceName": "The Hamilton Live ticketing",
+    "links": [
+      {
+        "label": "Venue calendar",
+        "url": "https://live.thehamiltondc.com/listing/"
+      }
+    ],
+    "checked": "2026-12-19",
+    "gf": false,
+    "pushedAt": "2026-12-20T04:37:41.062Z",
+    "point": [
+      38.8976,
+      -77.0325
+    ]
   }
 ]
