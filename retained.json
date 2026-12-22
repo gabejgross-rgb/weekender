@@ -421,5 +421,226 @@
       41.6806,
       -74.881
     ]
+  },
+  {
+    "id": 109,
+    "location": "Astoria",
+    "title": "Max Pollak — The RumbaTap Jam",
+    "category": "Music",
+    "place": "Terraza 7 · 40-19 Gleane St, Elmhurst",
+    "mapPlace": "Terraza 7, 40-19 Gleane Street, Elmhurst, NY",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "7–10:30 PM",
+    "occurrences": [
+      {
+        "id": "109-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T19:00:00-05:00",
+        "end": "2026-12-20T22:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": 20.5,
+    "priceNote": "Mezzanine seating $20 + $0.50 service fee; participating jammers $15 + $0.38 fee.",
+    "travel": null,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Rhythm and movement",
+    "reason": "Live tap dance and Afro-Cuban rhythms in an intimate music venue. Dancers and students are invited to join the second-set jam.",
+    "notes": "Check ticket availability and age policy with the venue.",
+    "source": "https://www.terraza7.com/detalles-y-registro/max-pollak-the-rumbatap-jam-3",
+    "sourceName": "Terraza 7",
+    "checked": "2026-12-18",
+    "gf": false,
+    "pushedAt": "2026-12-19T03:19:44.060Z",
+    "point": [
+      40.7475,
+      -73.881955
+    ]
+  },
+  {
+    "id": 110,
+    "location": "Astoria",
+    "title": "MoMA PS1 — La promesa (The Promise) activation",
+    "category": "Culture",
+    "place": "MoMA PS1 · 22-25 Jackson Ave, Long Island City",
+    "mapPlace": "MoMA PS1, 22-25 Jackson Avenue, Long Island City, NY",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "3–4 PM",
+    "occurrences": [
+      {
+        "id": "110-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T15:00:00-05:00",
+        "end": "2026-12-20T16:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free museum admission; reserve free tickets on the museum website.",
+    "travel": null,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Art you can take part in",
+    "reason": "Join the participatory activation of Teresa Margolles’s installation on the third floor, gradually dismantling artwork made with rubble from a demolished house.",
+    "details": "Explore the other exhibitions, including Hard Art, Artists Against the Bomb, and Masao Gozu’s photographs and sculptures about New York tenement life.",
+    "source": "https://www.momaps1.org/en/post/485-this-weekend-at-mo-ma-ps1",
+    "sourceName": "MoMA PS1",
+    "checked": "2026-12-18",
+    "gf": false,
+    "pushedAt": "2026-12-19T03:19:44.060Z",
+    "point": [
+      40.745601,
+      -73.947097
+    ]
+  },
+  {
+    "id": 101,
+    "title": "Rick Rocker live",
+    "category": "Music",
+    "place": "The GAF Astoria",
+    "location": "Astoria",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "5:30 PM",
+    "occurrences": [
+      {
+        "id": "101-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T17:30:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "travel": 20,
+    "indoor": null,
+    "art": "music",
+    "symbol": "Sunday soundtrack",
+    "reason": "Acoustic pop and rock close to home.",
+    "source": "https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th",
+    "sourceName": "Astoria Live",
+    "checked": "2026-12-15",
+    "gf": false
+  },
+  {
+    "id": 103,
+    "title": "The Muppet Christmas Carol: The Uncut Version",
+    "category": "Culture",
+    "place": "Museum of the Moving Image · 36-01 35 Ave",
+    "location": "Astoria",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "12:45 PM",
+    "occurrences": [
+      {
+        "id": "103-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T12:45:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 17.5,
+    "priceNote": "Adult $17.50; $1.50 online fee per ticket. Discounts available.",
+    "travel": 20,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Movie magic",
+    "reason": "A seasonal cinema outing with Michael Caine and the Muppets.",
+    "source": "https://movingimage.org/event/the-muppet-christmas-carol-the-uncut-version/2026-12-20/",
+    "sourceName": "Museum of the Moving Image",
+    "checked": "2026-12-15",
+    "gf": false,
+    "point": [
+      40.7563,
+      -73.9239
+    ]
+  },
+  {
+    "id": 105,
+    "title": "Christmas Holiday Craft Market",
+    "category": "Festivals",
+    "place": "SingleCut Beersmiths · Astoria",
+    "location": "Astoria",
+    "dates": [
+      "2026-12-20"
+    ],
+    "time": "1 PM",
+    "occurrences": [
+      {
+        "id": "105-a",
+        "date": "2026-12-20",
+        "start": "2026-12-20T13:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "travel": 20,
+    "indoor": null,
+    "art": "food",
+    "symbol": "Neighborhood finds",
+    "reason": "A craft market with a chance to linger over a drink.",
+    "source": "https://astoria-live.kit.com/posts/this-week-in-astoria-december-14th-20th",
+    "sourceName": "Astoria Live",
+    "checked": "2026-12-15",
+    "gf": false,
+    "point": [
+      40.7787,
+      -73.9018
+    ]
+  },
+  {
+    "id": 204,
+    "title": "Mamakating Holiday Toy Train Show",
+    "category": "Culture",
+    "place": "Mamakating Town Hall · 2948 US-209, Wurtsboro",
+    "location": "Glen Spey",
+    "dates": [
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "time": "11 AM–3 PM",
+    "occurrences": [
+      {
+        "id": "204-a",
+        "date": "2026-12-19",
+        "start": "2026-12-19T11:00:00-05:00",
+        "end": "2026-12-19T15:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      },
+      {
+        "id": "204-b",
+        "date": "2026-12-20",
+        "start": "2026-12-20T11:00:00-05:00",
+        "end": "2026-12-20T15:00:00-05:00",
+        "entry": "unknown",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "travel": 45,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "A curious detour",
+    "reason": "A free model-train exhibition with a holiday feel.",
+    "source": "https://sullivancatskills.com/event/mamakating-holiday-toy-train-show/2026-12-19/",
+    "sourceName": "Sullivan Catskills",
+    "checked": "2026-12-15",
+    "gf": false,
+    "point": [
+      41.567398,
+      -74.497578
+    ]
   }
 ]
