@@ -558,40 +558,6 @@
     ]
   },
   {
-    "id": 1797741461077,
-    "location": "DC/NoVA",
-    "title": "Careful — restored film screening",
-    "category": "Culture",
-    "place": "National Gallery of Art, East Building · Washington, DC",
-    "mapPlace": "National Gallery of Art East Building, 4th Street and Constitution Avenue NW, Washington, DC",
-    "dates": [
-      "2026-12-26"
-    ],
-    "time": "2–3:45 PM",
-    "occurrences": [
-      {
-        "id": "1797741461077-1",
-        "date": "2026-12-26",
-        "start": "2026-12-26T14:00:00-05:00",
-        "end": "2026-12-26T15:45:00-05:00",
-        "entry": "timed",
-        "status": "scheduled"
-      }
-    ],
-    "price": 0,
-    "travel": null,
-    "indoor": true,
-    "art": "culture",
-    "symbol": "Surreal cinema",
-    "reason": "Guy Maddin’s 1992 Alpine village melodrama imagines residents whispering to avoid an avalanche.",
-    "notes": "Registration required; check seats and content suitability.",
-    "source": "https://www.nga.gov/calendar/vaults-recent-film-restorations/guy-maddins-careful",
-    "sourceName": "National Gallery of Art",
-    "checked": "2026-12-19",
-    "gf": false,
-    "pushedAt": "2026-12-20T04:37:41.062Z"
-  },
-  {
     "id": 1797741461078,
     "location": "DC/NoVA",
     "title": "A Midsummer Night's Dream",
@@ -651,49 +617,6 @@
     ]
   },
   {
-    "id": 1797741461069,
-    "location": "DC/NoVA",
-    "title": "The Pietasters Annual Holiday Show",
-    "category": "Music",
-    "place": "9:30 Club · Washington, DC",
-    "mapPlace": "815 V Street NW, Washington, DC",
-    "dates": [
-      "2026-12-26"
-    ],
-    "time": "Doors 7 PM",
-    "occurrences": [
-      {
-        "id": "1797741461069-1",
-        "date": "2026-12-26",
-        "start": "2026-12-26T19:00:00-05:00",
-        "entry": "timed",
-        "status": "scheduled"
-      }
-    ],
-    "price": null,
-    "travel": null,
-    "indoor": true,
-    "art": "music",
-    "symbol": "DC ska holiday tradition",
-    "reason": "The Pietasters headline a local ska and punk holiday show with The Goons, The Raging Nathans, Broke Royals and DJ Selah.",
-    "notes": "7 PM is door time; set times, price and age restrictions need confirmation.",
-    "source": "https://impconcerts.com/event/the-pietasters-annual-holiday-show/",
-    "sourceName": "I.M.P.",
-    "links": [
-      {
-        "label": "Tickets",
-        "url": "https://www.ticketmaster.com/event/1500654C98F6514E"
-      }
-    ],
-    "checked": "2026-12-19",
-    "gf": false,
-    "pushedAt": "2026-12-20T04:37:41.062Z",
-    "point": [
-      38.9179,
-      -77.0237
-    ]
-  },
-  {
     "id": 1797741461079,
     "location": "DC/NoVA",
     "title": "Tropical Secrets",
@@ -747,40 +670,6 @@
         "url": "https://www.shalomdc.org/event/theater-js-tropical-secrets/2026-12-26/"
       }
     ],
-    "checked": "2026-12-19",
-    "gf": false,
-    "pushedAt": "2026-12-20T04:37:41.062Z"
-  },
-  {
-    "id": 1797741461080,
-    "location": "DC/NoVA",
-    "title": "The Apartment — 4EYE Film Center",
-    "category": "Culture",
-    "place": "4EYE Film Center · Washington, DC",
-    "mapPlace": "340 Maple Drive SW, Washington, DC",
-    "dates": [
-      "2026-12-26"
-    ],
-    "time": "7 PM",
-    "occurrences": [
-      {
-        "id": "1797741461080-1",
-        "date": "2026-12-26",
-        "start": "2026-12-26T19:00:00-05:00",
-        "entry": "timed",
-        "status": "scheduled"
-      }
-    ],
-    "price": 8,
-    "priceNote": "Listed $8–16.",
-    "travel": null,
-    "indoor": true,
-    "art": "culture",
-    "symbol": "Alternative holiday cinema",
-    "reason": "Billy Wilder’s 1960 bittersweet comedy at a contemporary independent arthouse cinema in Southwest DC.",
-    "notes": "Check ticket availability. Validated garage parking is available.",
-    "source": "https://4eyefilmcenter.org/now-playing/",
-    "sourceName": "4EYE Film Center",
     "checked": "2026-12-19",
     "gf": false,
     "pushedAt": "2026-12-20T04:37:41.062Z"
@@ -843,50 +732,6 @@
     "point": [
       38.904685,
       -77.062161
-    ]
-  },
-  {
-    "id": 1797741461070,
-    "location": "DC/NoVA",
-    "title": "Voices of Motown Christmas Show",
-    "category": "Music",
-    "place": "The Birchmere · Alexandria, VA",
-    "mapPlace": "3701 Mount Vernon Avenue, Alexandria, VA 22305",
-    "dates": [
-      "2026-12-26"
-    ],
-    "time": "7:30 PM",
-    "occurrences": [
-      {
-        "id": "1797741461070-1",
-        "date": "2026-12-26",
-        "start": "2026-12-26T19:30:00-05:00",
-        "entry": "timed",
-        "status": "scheduled"
-      }
-    ],
-    "price": 52,
-    "priceNote": "Listed at $52–60.80; check ticketing page for final price.",
-    "travel": null,
-    "indoor": true,
-    "art": "music",
-    "symbol": "Motown holiday soul",
-    "reason": "Live tribute to the great Motown hits, including music by The Temptations and Four Tops.",
-    "notes": "Check ticket availability and venue age policy.",
-    "source": "https://www.ticketmaster.com/Birchmere-tickets-Alexandria/venue/172043",
-    "sourceName": "Birchmere ticket calendar",
-    "links": [
-      {
-        "label": "Local listings and prices",
-        "url": "https://whattododmv.com/alexandria/live-music"
-      }
-    ],
-    "checked": "2026-12-19",
-    "gf": false,
-    "pushedAt": "2026-12-20T04:37:41.062Z",
-    "point": [
-      38.84028,
-      -77.06139
     ]
   },
   {
@@ -1109,73 +954,6 @@
     "point": [
       38.93683,
       -77.41103
-    ]
-  },
-  {
-    "id": 1797778651040,
-    "location": "DC/NoVA",
-    "title": "Livingston: A Life in Color",
-    "category": "Culture",
-    "place": "Arts Herndon Gallery · Herndon, VA",
-    "mapPlace": "750 Center Street, Herndon, VA",
-    "dates": [
-      "2026-12-26"
-    ],
-    "time": "Normal Saturday gallery hours 10 AM–5 PM",
-    "price": 0,
-    "travel": 0,
-    "indoor": true,
-    "art": "culture",
-    "symbol": "Local artist exhibition",
-    "reason": "Explore the colorful, expressive paintings of local artist Livingston Rodgers in the downtown Herndon gallery.",
-    "notes": "Exhibition runs through the end of December. Christmas-weekend opening is unconfirmed; call 703-295-2926 before visiting.",
-    "source": "https://www.artsherndon.org/news-and-community-involvement/livingston-a-life-in-color-open-throughout-august-gallery-hours",
-    "sourceName": "Arts Herndon exhibition",
-    "checked": "2026-12-20",
-    "gf": false,
-    "pushedAt": "2026-12-20T14:57:31.036Z",
-    "point": [
-      38.971032,
-      -77.387598
-    ]
-  },
-  {
-    "id": 1797778651041,
-    "location": "DC/NoVA",
-    "title": "Bobbie Shore Jazz Duo",
-    "category": "Music",
-    "place": "Bourbon Boulevard · Sterling, VA",
-    "mapPlace": "21078 Dulles Town Circle, Sterling, VA",
-    "dates": [
-      "2026-12-26"
-    ],
-    "time": "6–9 PM",
-    "price": null,
-    "priceNote": "Cover charge not listed; food and drinks extra.",
-    "travel": 14,
-    "indoor": true,
-    "art": "music",
-    "symbol": "Live vocal jazz",
-    "reason": "Enjoy the Bobbie Shore Duo's Saturday evening live jazz performance in a relaxed steakhouse setting.",
-    "notes": "December 26 appears in the venue's recurring event dates. RSVP and confirm cover charge, seating and dinner availability.",
-    "source": "https://www.bbsteaks.com/event-details/jazz-music-by-bobbie-shore-duo-every-saturday-2026-12-05-18-00",
-    "sourceName": "Bourbon Boulevard event calendar",
-    "occurrences": [
-      {
-        "id": "1797778651041-1",
-        "date": "2026-12-26",
-        "start": "2026-12-26T18:00:00-05:00",
-        "end": "2026-12-26T21:00:00-05:00",
-        "entry": "unknown",
-        "status": "scheduled"
-      }
-    ],
-    "checked": "2026-12-20",
-    "gf": false,
-    "pushedAt": "2026-12-20T14:57:31.036Z",
-    "point": [
-      39.033285,
-      -77.423214
     ]
   },
   {
