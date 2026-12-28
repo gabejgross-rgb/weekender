@@ -1310,5 +1310,1074 @@
       38.956485,
       -77.374919
     ]
+  },
+  {
+    "id": 1798466187001,
+    "location": "Astoria",
+    "title": "Helio Alves Trio – Brazilian Jazz",
+    "category": "Music",
+    "place": "Terraza 7 · Elmhurst, NY",
+    "mapPlace": "40-19 Gleane Street, Elmhurst, NY",
+    "dates": [
+      "2027-01-01"
+    ],
+    "time": "Fri 7 & 9 PM",
+    "occurrences": [
+      {
+        "id": "1798466187001-1",
+        "date": "2027-01-01",
+        "start": "2027-01-01T19:00:00-05:00",
+        "end": "2027-01-01T20:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187001-2",
+        "date": "2027-01-01",
+        "start": "2027-01-01T21:00:00-05:00",
+        "end": "2027-01-01T22:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 20,
+    "priceNote": "$20 per set; $0.50 online fee.",
+    "travel": 30,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Brazilian jazz",
+    "reason": "Brazilian rhythms meet jazz piano in an intimate Queens venue.",
+    "notes": "Separate sets; check ticket availability and age admission before bringing minors. Food: venue tapas or Ayada Thai before the show; confirm gluten-free sauces and preparation. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.terraza7.com/detalles-y-registro/helio-alves-trio-brazilian-jazz-first-set-11",
+    "sourceName": "Terraza 7",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      40.7475,
+      -73.881955
+    ],
+    "links": [
+      {
+        "label": "9 PM tickets",
+        "url": "https://www.terraza7.com/detalles-y-registro/helio-alves-trio-brazilian-jazz-second-set-9"
+      },
+      {
+        "label": "Terraza 7 food menu",
+        "url": "https://www.terraza7.com/menu"
+      },
+      {
+        "label": "Ayada Thai",
+        "url": "https://www.ayadanyc.com/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187002,
+    "location": "Astoria",
+    "title": "New York Transit Museum Holiday Train Show",
+    "category": "Culture",
+    "place": "Grand Central Terminal · New York, NY",
+    "mapPlace": "89 East 42nd Street, New York, NY",
+    "dates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "time": "Sat/Sun 10 AM–6 PM; Fri Jan 8 10 AM–7:30 PM",
+    "occurrences": [
+      {
+        "id": "1798466187002-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T10:00:00-05:00",
+        "end": "2027-01-02T18:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187002-2",
+        "date": "2027-01-03",
+        "start": "2027-01-03T10:00:00-05:00",
+        "end": "2027-01-03T18:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187002-3",
+        "date": "2027-01-08",
+        "start": "2027-01-08T10:00:00-05:00",
+        "end": "2027-01-08T19:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187002-4",
+        "date": "2027-01-09",
+        "start": "2027-01-09T10:00:00-05:00",
+        "end": "2027-01-09T18:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187002-5",
+        "date": "2027-01-10",
+        "start": "2027-01-10T10:00:00-05:00",
+        "end": "2027-01-10T18:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free.",
+    "travel": 35,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Model trains",
+    "reason": "See miniature trains and vintage subway models winding through a New York-inspired landscape.",
+    "notes": "Model train exhibit, not a vintage subway ride. Located in the Shuttle Passage. Food: Doughnut Plant in Grand Central lists gluten-free cake doughnuts; confirm cross-contact and hours. Travel time is an approximate estimate from the regional base.",
+    "source": "https://grandcentralterminal.com/event/new-york-transit-museums-holiday-train-show/",
+    "sourceName": "Grand Central Terminal",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      40.7527343,
+      -73.9772562
+    ],
+    "links": [
+      {
+        "label": "Doughnut Plant",
+        "url": "https://www.doughnutplant.com/location/grand-central-terminal/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187003,
+    "location": "Astoria",
+    "title": "Cabin in the Sky (35mm)",
+    "category": "Culture",
+    "place": "Museum of the Moving Image · Astoria, NY",
+    "mapPlace": "36-01 35th Avenue, Astoria, NY",
+    "dates": [
+      "2027-01-02"
+    ],
+    "time": "Sat 3 PM",
+    "occurrences": [
+      {
+        "id": "1798466187003-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T15:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 17.5,
+    "priceNote": "$17.50 adult; $12 seniors/students; $10 youth; online fee $1.50.",
+    "travel": 15,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Classic film",
+    "reason": "A rare film screening featuring Ethel Waters, Lena Horne, Duke Ellington and Louis Armstrong.",
+    "notes": "1943 musical, 98 minutes. Check the official listing for ticket availability and suitability. Food: Arepas Cafe lists gluten-free options; confirm cross-contact. Travel time is an approximate estimate from the regional base.",
+    "source": "https://movingimage.org/event/cabin-in-the-sky/",
+    "sourceName": "Museum of the Moving Image",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      40.7563,
+      -73.9239
+    ],
+    "links": [
+      {
+        "label": "Arepas Cafe gluten-free menu",
+        "url": "https://arepascafenyc.com/food/gluten-free-food"
+      }
+    ]
+  },
+  {
+    "id": 1798466187004,
+    "location": "Astoria",
+    "title": "Sonia Boyce: Demonstrate",
+    "category": "Culture",
+    "place": "Queens Museum · Flushing Meadows, NY",
+    "mapPlace": "Queens Museum, New York City Building, Flushing Meadows Corona Park, Queens, NY",
+    "dates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "time": "Sat/Sun 11 AM–5 PM",
+    "occurrences": [
+      {
+        "id": "1798466187004-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T11:00:00-05:00",
+        "end": "2027-01-02T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187004-2",
+        "date": "2027-01-03",
+        "start": "2027-01-03T11:00:00-05:00",
+        "end": "2027-01-03T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187004-3",
+        "date": "2027-01-09",
+        "start": "2027-01-09T11:00:00-05:00",
+        "end": "2027-01-09T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187004-4",
+        "date": "2027-01-10",
+        "start": "2027-01-10T11:00:00-05:00",
+        "end": "2027-01-10T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Pay what you wish.",
+    "travel": 30,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Contemporary art",
+    "reason": "Immersive art exploring collaborative expression, sound, movement and collective participation.",
+    "notes": "Exhibition continues through February 7. Check visitor hours and reserve if desired; children under 14 accompanied by an adult. Food: Unisphere Cafe on site; gluten-free options unverified. Travel time is an approximate estimate from the regional base.",
+    "source": "https://queensmuseum.org/exhibition/sonia-boyce-demonstrate/",
+    "sourceName": "Queens Museum",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      40.74587,
+      -73.84674
+    ],
+    "links": [
+      {
+        "label": "Visit and admission",
+        "url": "https://queensmuseum.org/visit/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187005,
+    "location": "Astoria",
+    "title": "Sincere Apologies – Under the Radar",
+    "category": "Theater",
+    "place": "Samuel B. and David Rose Building · New York, NY",
+    "mapPlace": "165 West 65th Street, New York, NY",
+    "dates": [
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "time": "Fri/Sat 7 PM; Sun 2 PM",
+    "occurrences": [
+      {
+        "id": "1798466187005-1",
+        "date": "2027-01-08",
+        "start": "2027-01-08T19:00:00-05:00",
+        "end": "2027-01-08T19:55:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187005-2",
+        "date": "2027-01-09",
+        "start": "2027-01-09T19:00:00-05:00",
+        "end": "2027-01-09T19:55:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187005-3",
+        "date": "2027-01-10",
+        "start": "2027-01-10T14:00:00-05:00",
+        "end": "2027-01-10T14:55:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Choose what you pay.",
+    "travel": 40,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Participatory theater",
+    "reason": "Interactive theater about apology, responsibility and how we say sorry.",
+    "notes": "Recommended ages 12+, 55 minutes. Check official reservations for availability. Food: The Smith Lincoln Square nearby; verify gluten-free menu and kitchen practices. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.lincolncenter.org/series/lincoln-center-presents/sincere-apologies-3",
+    "sourceName": "Lincoln Center",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      40.77427,
+      -73.98347
+    ],
+    "links": [
+      {
+        "label": "The Smith Lincoln Square",
+        "url": "https://thesmithrestaurant.com/location/lincoln-square/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187006,
+    "location": "Astoria",
+    "title": "MONECO – Chicha Peruana",
+    "category": "Music",
+    "place": "Terraza 7 · Elmhurst, NY",
+    "mapPlace": "40-19 Gleane Street, Elmhurst, NY",
+    "dates": [
+      "2027-01-09"
+    ],
+    "time": "Sat 8:30 & 10:30 PM",
+    "occurrences": [
+      {
+        "id": "1798466187006-1",
+        "date": "2027-01-09",
+        "start": "2027-01-09T20:30:00-05:00",
+        "end": "2027-01-09T21:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187006-2",
+        "date": "2027-01-09",
+        "start": "2027-01-09T22:30:00-05:00",
+        "end": "2027-01-09T23:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 20,
+    "priceNote": "$20 per set; $0.50 online fee.",
+    "travel": 30,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Peruvian chicha",
+    "reason": "Peruvian chicha blends cumbia, psychedelic rock and Latin dance rhythms.",
+    "notes": "Separate sets; calendar lists Jan 9, 2027, though first-set description has a year typo. Confirm ticket availability and age policy. Food: venue tapas or nearby Ayada Thai; gluten-free preparation unverified. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.terraza7.com/detalles-y-registro/moneco-chicha-peruana-second-set-10",
+    "sourceName": "Terraza 7",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      40.7475,
+      -73.881955
+    ],
+    "links": [
+      {
+        "label": "8:30 PM tickets",
+        "url": "https://www.terraza7.com/detalles-y-registro/moneco-chicha-peruana-first-set-9"
+      },
+      {
+        "label": "Terraza 7 food menu",
+        "url": "https://www.terraza7.com/menu"
+      },
+      {
+        "label": "Ayada Thai",
+        "url": "https://www.ayadanyc.com/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187007,
+    "location": "Glen Spey",
+    "title": "First Day Hike – Conservation Island",
+    "category": "Ideas",
+    "place": "Promised Land State Park · Greentown, PA",
+    "mapPlace": "Conservation Island, Promised Land State Park, Greentown, PA",
+    "dates": [
+      "2027-01-01"
+    ],
+    "time": "Fri 10–11:30 AM",
+    "occurrences": [
+      {
+        "id": "1798466187007-1",
+        "date": "2027-01-01",
+        "start": "2027-01-01T10:00:00-05:00",
+        "end": "2027-01-01T11:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free.",
+    "travel": 60,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Winter hike",
+    "reason": "Start the new year with a guided, approximately one-mile woodland loop.",
+    "notes": "New Year's Day daytime outing. Check park announcement and trail conditions; wear winter footwear and bring a warm drink or packed snack. Farther drive; group registration details not confirmed. Travel time is an approximate estimate from the regional base.",
+    "source": "https://events.dcnr.pa.gov/promised_land_state_park",
+    "sourceName": "Pennsylvania DCNR",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z"
+  },
+  {
+    "id": 1798466187008,
+    "location": "Glen Spey",
+    "title": "Peace, Love & Lights – Final Nights",
+    "category": "Festivals",
+    "place": "Bethel Woods Center for the Arts · Bethel, NY",
+    "mapPlace": "200 Hurd Road, Bethel, NY",
+    "dates": [
+      "2027-01-01",
+      "2027-01-02"
+    ],
+    "time": "Fri/Sat 5–10 PM; last entry 9 PM",
+    "occurrences": [
+      {
+        "id": "1798466187008-1",
+        "date": "2027-01-01",
+        "start": "2027-01-01T17:00:00-05:00",
+        "end": "2027-01-01T22:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187008-2",
+        "date": "2027-01-02",
+        "start": "2027-01-02T17:00:00-05:00",
+        "end": "2027-01-02T22:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Per vehicle; check official ticket prices.",
+    "travel": 40,
+    "indoor": false,
+    "art": "culture",
+    "symbol": "Holiday lights",
+    "reason": "Drive through a mile of holiday light displays on the historic Woodstock festival grounds.",
+    "notes": "Organizer lists January 2 as the final night. Holiday Hub offers food and beverages; January 2 includes live music from Aerial Acoustics. Confirm availability and gluten-free food options. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.bethelwoodscenter.org/peace-love-lights",
+    "sourceName": "Bethel Woods",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      41.6806,
+      -74.881
+    ]
+  },
+  {
+    "id": 1798466187009,
+    "location": "Glen Spey",
+    "title": "Kevin Kinkead & Mike Seccareccia – Paintings",
+    "category": "Culture",
+    "place": "Ruffed Grouse Gallery · Narrowsburg, NY",
+    "mapPlace": "144 Main Street, Narrowsburg, NY",
+    "dates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "time": "Sat/Sun 11 AM–4 PM",
+    "occurrences": [
+      {
+        "id": "1798466187009-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T11:00:00-05:00",
+        "end": "2027-01-02T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187009-2",
+        "date": "2027-01-03",
+        "start": "2027-01-03T11:00:00-05:00",
+        "end": "2027-01-03T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187009-3",
+        "date": "2027-01-09",
+        "start": "2027-01-09T11:00:00-05:00",
+        "end": "2027-01-09T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187009-4",
+        "date": "2027-01-10",
+        "start": "2027-01-10T11:00:00-05:00",
+        "end": "2027-01-10T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Admission price not listed.",
+    "travel": 35,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Gallery visit",
+    "reason": "A small independent gallery presents two artists' abstract paintings, closing January 10.",
+    "notes": "Check gallery hours before travel. Food: The Heron on Main Street serves weekend lunch/brunch; seasonal menu, gluten-free preparation unverified. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.ruffedgrousegallery.com/exhibitions",
+    "sourceName": "Ruffed Grouse Gallery",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "links": [
+      {
+        "label": "The Heron",
+        "url": "https://www.theheronrestaurant.com/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187010,
+    "location": "Glen Spey",
+    "title": "American Bald Eagle Reintroduction Program",
+    "category": "Ideas",
+    "place": "Zane Grey Museum · Lackawaxen, PA",
+    "mapPlace": "135 Scenic Drive, Lackawaxen, PA",
+    "dates": [
+      "2027-01-09"
+    ],
+    "time": "Sat 11 AM–noon",
+    "occurrences": [
+      {
+        "id": "1798466187010-1",
+        "date": "2027-01-09",
+        "start": "2027-01-09T11:00:00-05:00",
+        "end": "2027-01-09T12:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Price not listed; reservation required.",
+    "travel": 25,
+    "indoor": true,
+    "art": "nature",
+    "symbol": "Eagle conservation",
+    "reason": "Learn how conservation efforts brought bald eagles back to the Upper Delaware.",
+    "notes": "Limited to 12 participants; confirm reservation availability. Food: Two River Junction cafe/deli nearby; winter hours and gluten-free options should be confirmed. Travel time is an approximate estimate from the regional base.",
+    "source": "https://delawarehighlands.org/events/american-bald-eagle/",
+    "sourceName": "Delaware Highlands Conservancy",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      41.485871,
+      -74.986945
+    ],
+    "links": [
+      {
+        "label": "Two River Junction",
+        "url": "https://scenicwilddelawareriver.com/entries/two-river-junction-lackawaxen-pa/7c0eeb1a-399b-4328-9617-a3e150579135"
+      }
+    ]
+  },
+  {
+    "id": 1798466187011,
+    "location": "Glen Spey",
+    "title": "New Year Wellness Market",
+    "category": "Culture",
+    "place": "Tri-State Mercantile · Port Jervis, NY",
+    "mapPlace": "85–89 Jersey Avenue, Port Jervis, NY",
+    "dates": [
+      "2027-01-09"
+    ],
+    "time": "Sat 11 AM–4 PM",
+    "occurrences": [
+      {
+        "id": "1798466187011-1",
+        "date": "2027-01-09",
+        "start": "2027-01-09T11:00:00-05:00",
+        "end": "2027-01-09T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free admission.",
+    "travel": 20,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Local makers",
+    "reason": "Browse local makers, artisan goods and community vendors at a neighborhood market.",
+    "notes": "Confirm organizer details before leaving. Food: Foundry42 on Front Street for coffee and lunch; verify gluten-free options. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.eventbrite.com/e/new-year-wellness-market-tickets-2004399442690",
+    "sourceName": "Organizer ticket listing",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "links": [
+      {
+        "label": "Organizer",
+        "url": "https://www.tristatemercantile.com/upcoming-events-workshops/new-year-wellness-market"
+      },
+      {
+        "label": "Foundry42 menu",
+        "url": "https://f42home.com/menu"
+      }
+    ]
+  },
+  {
+    "id": 1798466187012,
+    "location": "Glen Spey",
+    "title": "Funny Women of a Certain Age",
+    "category": "Theater",
+    "place": "Milford Theater · Milford, PA",
+    "mapPlace": "114 East Catharine Street, Milford, PA",
+    "dates": [
+      "2027-01-09"
+    ],
+    "time": "Sat 8 PM",
+    "occurrences": [
+      {
+        "id": "1798466187012-1",
+        "date": "2027-01-09",
+        "start": "2027-01-09T20:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Ticket prices and availability vary.",
+    "travel": 30,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Stand-up comedy",
+    "reason": "An evening of stand-up featuring experienced women comics at the historic Milford Theater.",
+    "notes": "Ticketing lists 8 PM; confirm showtime and age admission (mature material). Food: Waterwheel Cafe dinner before the show; bar menu lists gluten-free pizza crust, cross-contact unverified. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.ticketmaster.com/funny-women-of-a-certain-age-milford-pennsylvania-01-09-2027/event/02006542D8CC5B25",
+    "sourceName": "Official ticket listing",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      41.32291,
+      -74.800105
+    ],
+    "links": [
+      {
+        "label": "Waterwheel Cafe menu",
+        "url": "https://www.waterwheelcafe.com/bar-restaurant-milford-pa-pike-county-pa-menu/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187013,
+    "location": "Glen Spey",
+    "title": "Eagle Watch Bus Tour – Advance Booking",
+    "category": "Ideas",
+    "place": "Zane Grey Museum · Lackawaxen, PA",
+    "mapPlace": "135 Scenic Drive, Lackawaxen, PA",
+    "dates": [
+      "2027-01-16"
+    ],
+    "time": "Sat Jan 16, 10 AM–3 PM",
+    "occurrences": [
+      {
+        "id": "1798466187013-1",
+        "date": "2027-01-16",
+        "start": "2027-01-16T10:00:00-05:00",
+        "end": "2027-01-16T15:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 35,
+    "priceNote": "$35 nonmembers, $25 members; children under 12 free.",
+    "travel": 25,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Eagle watching",
+    "reason": "Travel by heated bus with guides to observe wintering bald eagles along the Upper Delaware.",
+    "notes": "Advance-booking option beyond the next two weekends; seats limited. Snow date Sunday. Bring binoculars, layers, water, snacks and lunch; confirm availability. Travel time is an approximate estimate from the regional base.",
+    "source": "https://delawarehighlands.org/events/eagle-watch-bus-tour-2/2027-01-16/",
+    "sourceName": "Delaware Highlands Conservancy",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      41.485871,
+      -74.986945
+    ]
+  },
+  {
+    "id": 1798466187014,
+    "location": "DC/NoVA",
+    "title": "Sweet Yonder – Bluegrass Brunch",
+    "category": "Music",
+    "place": "Mr. Henry’s · Washington, DC",
+    "mapPlace": "601 Pennsylvania Avenue SE, Washington, DC",
+    "dates": [
+      "2027-01-02"
+    ],
+    "time": "Sat 10:30 AM–1 PM",
+    "occurrences": [
+      {
+        "id": "1798466187014-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T10:30:00-05:00",
+        "end": "2027-01-02T13:00:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 10,
+    "priceNote": "$10 show admission; brunch additional.",
+    "travel": 45,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Bluegrass brunch",
+    "reason": "Live bluegrass and Americana with brunch at a historic Capitol Hill neighborhood pub.",
+    "notes": "Check ticket availability, age admission and brunch gluten-free options directly with venue. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.mrhenrysdc.com/event/sweet-yonder-brunch-show/",
+    "sourceName": "Mr. Henry’s",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      38.885239,
+      -76.998264
+    ]
+  },
+  {
+    "id": 1798466187015,
+    "location": "DC/NoVA",
+    "title": "Family Day – Woodland Trolley Rides",
+    "category": "Culture",
+    "place": "National Capital Trolley Museum · Colesville, MD",
+    "mapPlace": "1313 Bonifant Road, Colesville, MD",
+    "dates": [
+      "2027-01-02"
+    ],
+    "time": "Sat noon–5 PM",
+    "occurrences": [
+      {
+        "id": "1798466187015-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T12:00:00-05:00",
+        "end": "2027-01-02T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 15,
+    "priceNote": "Adult ages 14–64 $15; ages 2–13 $10; under 2 free; seniors/veterans $13.",
+    "travel": 60,
+    "indoor": false,
+    "art": "culture",
+    "symbol": "Historic trolley rides",
+    "reason": "Ride a historic Washington-area streetcar and explore the transit collection.",
+    "notes": "Maryland excursion farther from Herndon; check operating conditions and ticket availability. Bring a snack or plan a meal en route; no nearby gluten-free restaurant verified. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.dctrolley.org/calendar/family-day-featuring-woodland-rides",
+    "sourceName": "National Capital Trolley Museum",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      39.095833,
+      -77.031389
+    ]
+  },
+  {
+    "id": 1798466187016,
+    "location": "DC/NoVA",
+    "title": "Virginia and the Vietnam War – Final Weekend",
+    "category": "Culture",
+    "place": "Arlington Historical Museum · Arlington, VA",
+    "mapPlace": "1805 South Arlington Ridge Road, Arlington, VA",
+    "dates": [
+      "2027-01-02",
+      "2027-01-03"
+    ],
+    "time": "Sat 10 AM–4 PM; Sun 1–4 PM",
+    "occurrences": [
+      {
+        "id": "1798466187016-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T10:00:00-05:00",
+        "end": "2027-01-02T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187016-2",
+        "date": "2027-01-03",
+        "start": "2027-01-03T13:00:00-05:00",
+        "end": "2027-01-03T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free museum admission and parking.",
+    "travel": 35,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Local history",
+    "reason": "Explore the Vietnam War through stories of local veterans, families, refugees and protesters.",
+    "notes": "Final weekend; January 3 is the safer last public visiting day based on posted museum hours. Check before travel. Travel time is an approximate estimate from the regional base.",
+    "source": "https://arlhist.org/event/museum-exhibit-virginia-and-the-vietnam-war/",
+    "sourceName": "Arlington Historical Society",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "links": [
+      {
+        "label": "Museum visitor information",
+        "url": "https://arlhist.org/visit/"
+      }
+    ]
+  },
+  {
+    "id": 1798466187017,
+    "location": "DC/NoVA",
+    "title": "Camelot",
+    "category": "Theater",
+    "place": "Workhouse Arts Center · Lorton, VA",
+    "mapPlace": "9518 Workhouse Way, Lorton, VA",
+    "dates": [
+      "2027-01-02",
+      "2027-01-03",
+      "2027-01-09",
+      "2027-01-10"
+    ],
+    "time": "Sat 2 & 8 PM; Sun 2 PM",
+    "occurrences": [
+      {
+        "id": "1798466187017-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T14:00:00-05:00",
+        "end": "2027-01-02T16:15:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187017-2",
+        "date": "2027-01-02",
+        "start": "2027-01-02T20:00:00-05:00",
+        "end": "2027-01-02T22:15:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187017-3",
+        "date": "2027-01-03",
+        "start": "2027-01-03T14:00:00-05:00",
+        "end": "2027-01-03T16:15:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187017-4",
+        "date": "2027-01-09",
+        "start": "2027-01-09T14:00:00-05:00",
+        "end": "2027-01-09T16:15:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187017-5",
+        "date": "2027-01-09",
+        "start": "2027-01-09T20:00:00-05:00",
+        "end": "2027-01-09T22:15:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      },
+      {
+        "id": "1798466187017-6",
+        "date": "2027-01-10",
+        "start": "2027-01-10T14:00:00-05:00",
+        "end": "2027-01-10T16:15:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "price": 50,
+    "priceNote": "$30–50 including fees; adult $50.",
+    "travel": 40,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Musical theater",
+    "reason": "A staged musical about Arthur's idealistic kingdom, at a former prison transformed into an arts campus.",
+    "notes": "Building W3. Check tickets and age guidance; running time approximately 2 hours 15 minutes. Consider a meal in Occoquan beforehand; food and gluten-free availability not verified. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.workhousearts.org/calendar",
+    "sourceName": "Workhouse Arts Center",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      38.69776,
+      -77.255378
+    ],
+    "links": [
+      {
+        "label": "Jan 2 tickets",
+        "url": "https://insidenovatix.arnold.evvnt.com/events/camelot-1-2-2027-235293"
+      },
+      {
+        "label": "Other performances",
+        "url": "https://insidenovatix.arnold.evvnt.com/organizations/workhouse-arts-center"
+      }
+    ]
+  },
+  {
+    "id": 1798466187018,
+    "location": "DC/NoVA",
+    "title": "Herndon Hobby Exchange",
+    "category": "Culture",
+    "place": "Herndon Community Center · Herndon, VA",
+    "mapPlace": "814 Ferndale Avenue, Herndon, VA",
+    "dates": [
+      "2027-01-09"
+    ],
+    "time": "Sat 1–3:30 PM",
+    "occurrences": [
+      {
+        "id": "1798466187018-1",
+        "date": "2027-01-09",
+        "start": "2027-01-09T13:00:00-05:00",
+        "end": "2027-01-09T15:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free.",
+    "travel": 10,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Hobby swap",
+    "reason": "Swap craft materials, games, sports gear and hobby supplies at a community exchange.",
+    "notes": "Check event instructions and accepted items. Food: Crème de la Crop, a gluten-free bakery in the Herndon area; confirm current Saturday hours and items. Travel time is an approximate estimate from the regional base.",
+    "source": "https://linktr.ee/herndonparks",
+    "sourceName": "Herndon Parks and Recreation",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      38.971113,
+      -77.394397
+    ],
+    "links": [
+      {
+        "label": "Local event listing",
+        "url": "https://dullesmoms.com/venue/herndon-community-center/"
+      },
+      {
+        "label": "Crème de la Crop",
+        "url": "https://www.thecremedelacrop.com/homepage"
+      }
+    ]
+  },
+  {
+    "id": 1798466187019,
+    "location": "DC/NoVA",
+    "title": "Haydn Quartet Academy Marathon",
+    "category": "Music",
+    "place": "National Museum of American History · Washington, DC",
+    "mapPlace": "1300 Constitution Avenue NW, Washington, DC",
+    "dates": [
+      "2027-01-10"
+    ],
+    "time": "Sun 1–5 PM",
+    "occurrences": [
+      {
+        "id": "1798466187019-1",
+        "date": "2027-01-10",
+        "start": "2027-01-10T13:00:00-05:00",
+        "end": "2027-01-10T17:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": 0,
+    "priceNote": "Free.",
+    "travel": 45,
+    "indoor": true,
+    "art": "music",
+    "symbol": "Classical marathon",
+    "reason": "Drop in for a quartet or stay for four hours of Haydn's chamber music on the National Mall.",
+    "notes": "Check museum event details. Food: Eat at America's Table cafe and Jazz Cafe in the museum; posted food service closes earlier than the concert, so eat beforehand; confirm gluten-free options. Travel time is an approximate estimate from the regional base.",
+    "source": "https://www.smithsonianchambermusic.org/concerts/2026-2027-season/haydn-marathon",
+    "sourceName": "Smithsonian Chamber Music Society",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      38.891239,
+      -77.030198
+    ],
+    "links": [
+      {
+        "label": "Museum food and stores",
+        "url": "https://americanhistory.si.edu/visit/food-stores"
+      }
+    ]
+  },
+  {
+    "id": 1798466187020,
+    "location": "DC/NoVA",
+    "title": "Echoes on the Canvas – Artist Reception",
+    "category": "Culture",
+    "place": "RCC Lake Anne, Jo Ann Rose Gallery · Reston, VA",
+    "mapPlace": "1609-A Washington Plaza North, Reston, VA",
+    "dates": [
+      "2027-01-10"
+    ],
+    "time": "Sun 2–4 PM",
+    "occurrences": [
+      {
+        "id": "1798466187020-1",
+        "date": "2027-01-10",
+        "start": "2027-01-10T14:00:00-05:00",
+        "end": "2027-01-10T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "price": null,
+    "priceNote": "Admission price not listed.",
+    "travel": 15,
+    "indoor": true,
+    "art": "culture",
+    "symbol": "Artist reception",
+    "reason": "Meet artist Gaukhar Davis and explore paintings at the intimate Lake Anne community gallery.",
+    "notes": "Food: Lake Anne Coffee House beside the gallery, normally Sunday 9 AM–3 PM; go before the reception. Menu lists a gluten-free tuna tartare; confirm availability and cross-contact. Travel time is an approximate estimate from the regional base.",
+    "source": "https://restoncommunitycenter.com/event/echoes-on-the-canvas-exhibit/",
+    "sourceName": "Reston Community Center",
+    "checked": "2026-12-28",
+    "gf": false,
+    "pushedAt": "2026-12-28T13:56:27.000Z",
+    "point": [
+      38.96918,
+      -77.34092
+    ],
+    "links": [
+      {
+        "label": "Lake Anne Coffee House",
+        "url": "https://lakeannecoffeehouse.com/"
+      },
+      {
+        "label": "Menu item",
+        "url": "https://order.toasttab.com/online/lach/item-tuna-tartare_37dd5a0f-03bd-4cac-bfac-234756d22490"
+      }
+    ]
   }
 ]
