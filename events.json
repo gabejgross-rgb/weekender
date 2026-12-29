@@ -2157,5 +2157,159 @@
         "url": "https://order.toasttab.com/online/lach/item-tuna-tartare_37dd5a0f-03bd-4cac-bfac-234756d22490"
       }
     ]
+  },
+  {
+    "id": 1798519653903,
+    "location": "Glen Spey",
+    "title": "Pocono Winter Wonderland Express",
+    "category": "Ideas",
+    "place": "The Stourbridge Line · Honesdale, PA",
+    "mapPlace": "Honesdale Station, 812 Main Street, Honesdale, PA 18431",
+    "point": [
+      41.5722195,
+      -75.2559828
+    ],
+    "time": "Sat 1–2:30 PM",
+    "price": 35,
+    "priceNote": "$35 ages 13+, $30 ages 3–12. Ages 2 and under ride free on a lap. Check fees at booking.",
+    "travel": 55,
+    "indoor": true,
+    "art": "nature",
+    "symbol": "Scenic train",
+    "reason": "Ride a heated coach along the Lackawaxen River and look for bald eagles in the bare trees. This is the last scheduled run of the holiday excursion.",
+    "details": "Choose the 1 PM Honesdale departure. Seats are assigned. Aim to arrive by 12:30 PM for free parking and check-in on the lower level of the Wayne County Visitors Center. The 90-minute round trip has restrooms on board.",
+    "notes": "Check availability before driving. Allow about 55 minutes from Glen Spey in good conditions.\nFor an early lunch around 11:30, try Camp Umpy’s at 622 Main Street, about a five-minute walk from the station. Saturday winter hours are 7 AM–2 PM. The menu lists gluten-free bread. Ask about shared surfaces and toasters.",
+    "source": "https://waynecountypa.net/event/2026/12/pocono-winter-wonderland-express",
+    "sourceName": "Wayne County",
+    "dates": [
+      "2027-01-02"
+    ],
+    "occurrences": [
+      {
+        "id": "1798519653903-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T13:00:00-05:00",
+        "end": "2027-01-02T14:30:00-05:00",
+        "entry": "timed",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-28",
+    "pushedAt": "2026-12-29T04:47:33.903Z",
+    "gf": false,
+    "links": [
+      {
+        "label": "Train tickets – select January 2",
+        "url": "https://fareharbor.com/embeds/book/thestourbridgeline/items/176842/calendar/2027/01/"
+      },
+      {
+        "label": "Station and parking",
+        "url": "https://thestourbridgeline.net/contact-1"
+      },
+      {
+        "label": "Fares by age",
+        "url": "https://www.poconomountains.com/event/pocono-winter-wonderland-express/19360/"
+      },
+      {
+        "label": "Camp Umpy’s menu",
+        "url": "https://campumpys.com/menu/"
+      }
+    ]
+  },
+  {
+    "id": 1798519653904,
+    "location": "Glen Spey",
+    "title": "Winter Melodies with Billy Spanton",
+    "category": "Music",
+    "place": "Three Hammers Winery · Hawley, PA",
+    "mapPlace": "Three Hammers Winery, 877 Welcome Lake Road, Hawley, PA 18428",
+    "point": [
+      41.504034,
+      -75.091087
+    ],
+    "time": "Sat 1–4 PM",
+    "price": 0,
+    "priceNote": "Free concert. Food and drinks sold separately.",
+    "travel": 35,
+    "indoor": false,
+    "art": "music",
+    "symbol": "Acoustic set",
+    "reason": "Catch Billy Spanton playing acoustic music in an enclosed pavilion overlooking the winery grounds. Fire tables take the edge off the cold.",
+    "details": "Dress warmly for the pavilion. Seating is first come, first served. Children are welcome with adult supervision. Wine service is 21+ with ID.",
+    "notes": "Allow about 35 minutes from Glen Spey. No outside food or drinks. Ask about the day’s cheese and charcuterie options on site, including prices and gluten-free preparation.",
+    "source": "https://threehammerswinery.com/events",
+    "sourceName": "Three Hammers Winery",
+    "dates": [
+      "2027-01-02"
+    ],
+    "occurrences": [
+      {
+        "id": "1798519653904-1",
+        "date": "2027-01-02",
+        "start": "2027-01-02T13:00:00-05:00",
+        "end": "2027-01-02T16:00:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-28",
+    "pushedAt": "2026-12-29T04:47:33.903Z",
+    "gf": false,
+    "links": [
+      {
+        "label": "Winery policies",
+        "url": "https://threehammerswinery.com/common-questions"
+      },
+      {
+        "label": "Hawley tasting room and seating",
+        "url": "https://threehammerswinery.com/winery-hawley"
+      }
+    ]
+  },
+  {
+    "id": 1798519653905,
+    "location": "Glen Spey",
+    "title": "Bald eagles at Mongaup Falls · self-guided",
+    "category": "Ideas",
+    "place": "Dr. Ted Kerpez Memorial Eagle Viewing Blind · Forestburgh, NY",
+    "mapPlace": "Mongaup Falls Reservoir Eagle Viewing Blind, County Route 43, Forestburgh, NY",
+    "point": [
+      41.55466,
+      -74.78563
+    ],
+    "time": "Sun 4–4:30 PM suggested",
+    "price": 0,
+    "priceNote": "Free public viewing blind.",
+    "travel": 20,
+    "indoor": false,
+    "art": "nature",
+    "symbol": "Eagle watching",
+    "reason": "Spend the last half hour of daylight scanning the treetops for wintering bald eagles. January is peak season, and the blind is about 20 minutes from Glen Spey.",
+    "details": "Sunday at 4 PM is a suggested visit, with no scheduled talk or guide. The state recommends 7–9 AM or 4–5 PM for eagle activity. Bring binoculars and watch the tall trees above open water. Sightings are never guaranteed.",
+    "notes": "Park at the designated County Route 43 lot. Stay inside the blind or your vehicle while watching. Respect posted winter closures and leave before dark. Bring a hot drink for the drive back.",
+    "source": "https://dec.ny.gov/places/mongaup-valley-wildlife-management-area",
+    "sourceName": "New York State DEC",
+    "dates": [
+      "2027-01-03"
+    ],
+    "occurrences": [
+      {
+        "id": "1798519653905-1",
+        "date": "2027-01-03",
+        "start": "2027-01-03T16:00:00-05:00",
+        "end": "2027-01-03T16:30:00-05:00",
+        "entry": "drop-in",
+        "status": "scheduled"
+      }
+    ],
+    "checked": "2026-12-28",
+    "pushedAt": "2026-12-29T04:47:33.903Z",
+    "gf": false,
+    "links": [
+      {
+        "label": "National Park Service guide to the blind",
+        "url": "https://www.nps.gov/places/dr-ted-kerpez-eagle-viewing-blind.htm"
+      }
+    ]
   }
 ]
